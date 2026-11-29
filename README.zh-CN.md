@@ -1,6 +1,6 @@
 # 非言语实验室 · Nonverbal Lab
 
-**面部动作单元、微表情与微动作的开源工具和图谱。第一块是 AU 与微表情图谱：52 组组合，来自 CASME II、FACS/EMFACS 和 MELAB 指南，渲染到三张不同的脸上。第二块是头/视线与手臂/手指微动作。可以浏览、对比、慢放、逐帧，也可以直接复用数据和管线。**
+**面部动作单元、微表情与微动作的开源工具和图谱。第一块是 AU 与微表情图谱：52 组组合，来自 CASME II、FACS/EMFACS 和 MELAB 指南，渲染到三张不同的脸上。第二块是头/视线、手臂/手指与单手自触微动作。可以浏览、对比、慢放、逐帧，也可以直接复用数据和管线。**
 
 [English](README.md) · **在线：** <https://tygors.github.io/nonverbal-lab/> · **仓库：** <https://github.com/Tygors/nonverbal-lab>
 
@@ -9,10 +9,10 @@
 ## 仓库里有什么
 
 - **156 段 1 秒片段**：52 组组合 × 3 个模型（`facecap`、`Avaturn`、`AvatarSDK`），24fps，600×734，无烧字标签。
-- **45 段微动作片段**：头/视线 11 条 × 3 模型，手臂/手指 6 条 × 2 avatar，1 秒 / 24fps。facecap 没有身体，手臂行显示灰色“无身体”占位。
+- **51 段微动作片段**：20 条定义：头/视线 11 条 × 3 模型、手臂/手指 6 条 × 2 avatar、单手自触 3 条 × 2 avatar，1 秒 / 24fps。facecap 没有身体，手臂/手指/自触行显示灰色“无身体”占位。
 - **中英双语交互页**：按情绪/身体部位、来源筛选，三张脸同步对比，0.1–1× 调速，逐帧查看，可复制分享链接。
 - **Live 3D**：直接加载三套 GLB，选组合、拖强度滑杆 0–1 实时改 blendshape；Pulse 走一遍 1 秒起落。头/颈/视线滑杆直接转 Mixamo 骨骼（facecap 只有头，眼睛单独转）。
-- **数据**：`data/combos.json`（55 条记录，52 条可渲，含中英字段与 AU 键）、`data/au_map.json`、`data/movements.json`（17 条微动作定义、模型支持矩阵与运动通道）。
+- **数据**：`data/combos.json`（55 条记录，52 条可渲，含中英字段与 AU 键）、`data/au_map.json`、`data/movements.json`（20 条微动作定义、模型支持矩阵、运动通道与 IK 目标）。
 - **模型**：三个 GLB 和 facecap 贴图都在 `assets/`，可以直接重渲。
 - **脚本**：Blender 渲染、ffmpeg 合成、页面生成。
 
@@ -36,7 +36,7 @@ python3 -m http.server 8010
 | **对比** | 同一组 AU、同一强度，三张脸同步播放。 |
 | **慢放** | 0.1–1×、±1 帧、统一时间轴。微表情只有 0.1–0.5 秒，这一层是必要的。 |
 | **姿态** | 头/颈/视线滑杆直接驱动 avatar 的 Mixamo 骨骼；facecap 只有头，眼睛单独转。 |
-| **微动作** | 头/视线三模型、手臂/手指两套 avatar；按身体部位/来源筛选，三列同步播放。 |
+| **微动作** | 头/视线三模型、手臂/手指与单手自触两套 avatar；按身体部位/来源筛选，三列同步播放。 |
 | **复用** | JSON 数据、Blender 脚本、ffmpeg 合成；可以接自己的模型或编码。 |
 
 ![Live 3D](screenshots/live.png)
@@ -45,15 +45,17 @@ python3 -m http.server 8010
 
 ![微动作图谱](screenshots/moves.png)
 
+![单手自触](screenshots/moves_self.png)
+
 ## 目录
 
 ```
 data/combos.json        55 条组合（52 条可渲），中英字段
 data/au_map.json        AU → ARKit 键的映射
-data/movements.json     17 条微动作定义、支持矩阵与运动通道
+data/movements.json     20 条微动作定义、支持矩阵、运动通道与 IK 目标
 media/clips/            156 段干净的 1 秒 MP4（600×734），按模型/情绪分目录
 media/stills/           峰值帧 WebP，兼作视频封面
-media/move/             45 段微动作片段与静帧（头/视线 + 手臂/手指）
+media/move/             51 段微动作片段与静帧（头/视线 + 手臂/手指 + 自触）
 media/compare/          7 个情绪的三列对比 + all.mp4
 media/keys/             两套 avatar 的基础键静帧
 media/sheets/           基础键表、静帧对比表
@@ -82,6 +84,8 @@ python3 scripts/compose.py
 blender -b -P scripts/render_move.py -- --glb assets/facecap.glb --tag facecap --slug all
 blender -b -P scripts/render_move.py -- --glb assets/avaturn.glb --tag avaturn --slug all
 blender -b -P scripts/render_move.py -- --glb assets/avatarsdk.glb --tag avatarsdk --slug all
+blender -b -P scripts/render_move_ik.py -- --glb assets/avaturn.glb --tag avaturn --slug all
+blender -b -P scripts/render_move_ik.py -- --glb assets/avatarsdk.glb --tag avatarsdk --slug all
 python3 scripts/compose_move.py
 python3 scripts/build_move_data.py
 
@@ -128,13 +132,13 @@ python3 scripts/build_site.py
 - 这是编码可视化，**不是测谎器或诊断工具**。Bond & DePaulo (2006) 的 54% 是常用基线。
 - 不包含 CASME II 原始视频，也不二次分发数据集；只复现论文里的 AU 组合。
 - 微动作全部由同一批 GLB 自渲；MA-52、iMiGUE、SMG 只引用分类学，不转发数据集视频。
-- facecap 没有身体和手，只出现在头/视线行；手臂/手指行为它显示灰色占位。
-- 自触（摸鼻、遮脸、抱臂）、坐姿动作和道具动作需要 IK 或场景，本期不包含。
+- facecap 没有身体和手，只出现在头/视线行；手臂/手指/自触行为它显示灰色占位。
+- 单手自触（摸鼻、遮嘴、托腮）已用 IK 实现；抱臂、坐姿和道具动作还需要更好的目标、碰撞体或场景，本期不包含。
 - 模型与媒体许可见 [NOTICE.md](NOTICE.md)，商用前请自行核对。
 
 ## 路线
 
-- 自触与坐姿：先做手臂 IK 原型（手目标、肘极向、脸/胸碰撞体），再扩 MA-52 的 E/F/G 类。
+- 抱臂与坐姿：继续完善手臂 IK 目标、肘极向和脸/胸碰撞体，再扩 MA-52 剩余 E/F/G 类。
 - 在安全 FK 集合里继续加身体/手部动作，以及 AU × 微动作的同一条时间轴组合。
 - 更多编码和模型，以及 AU 映射/可视化工具。
 - 保持数据优先：JSON 记录进，片段和可浏览页面出。

@@ -373,7 +373,7 @@ def place_view(framing):
 scene.render.image_settings.file_format = "PNG"
 
 # ---------- render loop ----------
-selected = [m for m in MD.MOVES if WANT in ("all", m["slug"]) and m["support"].get(TAG)]
+selected = [m for m in MD.MOVES if not m.get("ik") and WANT in ("all", m["slug"]) and m["support"].get(TAG)]
 for move in selected:
     d = os.path.join(OUT, move["group"], move["slug"])
     os.makedirs(d, exist_ok=True)

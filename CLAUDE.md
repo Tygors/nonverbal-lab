@@ -1,6 +1,6 @@
 # Nonverbal Lab · 非言语实验室
 
-一个可复现的**非言语行为工具集**。第一块是微表情 AU 图谱：把学术界/通用编码体系里的动作单元组合，渲染到三张不同的脸上，放在同一个网页里调速、逐帧、对比。第二块是微动作图谱：头/视线（三模型）和手臂/手指（两套 avatar），复用 Mixamo 骨架。
+一个可复现的**非言语行为工具集**。第一块是微表情 AU 图谱：把学术界/通用编码体系里的动作单元组合，渲染到三张不同的脸上，放在同一个网页里调速、逐帧、对比。第二块是微动作图谱：头/视线（三模型）、手臂/手指和单手自触（两套 avatar），复用 Mixamo 骨架与 IK。
 
 **定位：** 教学与研究方法参照，不是识别器，不是测谎器，不做情绪诊断。
 
@@ -8,7 +8,7 @@
 
 ## 项目边界
 
-- **做什么：** 把 AU 组合（CASME II 类、FACS/EMFACS 原型、MELAB 简化指南）以统一的强度/时长渲染成 1 秒循环片段；把头/视线、手臂/手指微动作按 1 秒循环渲染；提供按情绪/身体部位、来源筛选、慢放、逐帧、三模型并排的网页。
+- **做什么：** 把 AU 组合（CASME II 类、FACS/EMFACS 原型、MELAB 简化指南）以统一的强度/时长渲染成 1 秒循环片段；把头/视线、手臂/手指和单手自触微动作按 1 秒循环渲染；提供按情绪/身体部位、来源筛选、慢放、逐帧、三模型并排的网页。
 - **不做什么：**
   - 不声称微表情能测谎或诊断；Bond & DePaulo (2006) 的 54% 是系列引用的基线。
   - 不做真实案件、真实受害者、真实人物肖像。
@@ -19,10 +19,10 @@
 
 ```
 data/            combos.json（AU 组合）、au_map.json、movements.json（微动作定义 + 运动通道）
-scripts/         渲染、合成、建站脚本（Python + Blender）；微动作用 render_move.py/compose_move.py/build_move_data.py
+scripts/         渲染、合成、建站脚本（Python + Blender）；微动作用 render_move.py/render_move_ik.py/compose_move.py/build_move_data.py
 media/clips/     <model>/<emotion>/<slug>.mp4（600×734，无烧字）
 media/stills/    <model>/<emotion>/<slug>.webp（480 宽，峰值帧）
-media/move/      <model>/<group>/<slug>.mp4 + stills（头/视线 + 手臂/手指）
+media/move/      <model>/<group>/<slug>.mp4 + stills（头/视线 + 手臂/手指 + 单手自触）
 media/compare/   <emotion>.mp4（三列同步对比）
 media/sheets/    基础键表、静帧对比表
 docs/            research.md（文献与口径）、method.md（渲染方法）
@@ -45,7 +45,7 @@ index.html       由 scripts/build_site.py 生成，勿手改
 - 关键帧 1 秒 / 24fps：0–4 帧中性，5–10 上升，11–18 保持，19–23 回落，24 中性；只渲唯一帧，合成时展开。
 - 演示强度 **0.7**（可读）；真实微表情约 0.1–0.3、0.1–0.5 秒。页面必须说明这一点。
 - 键名：facecap 是 ARKit 风格（`mouthSmile_L`），两个 avatar 是 camelCase（`mouthSmileLeft`），且分散在 head/eyes/eyelashes/teeth/tongue 多个网格，需跨网格同步。
-- 微动作：`scripts/movements_data.py` 用语义通道（headPitch/gazeYaw/armRaise/elbowBend/fingerCurl…）定义运动；`render_move.py` 把世界轴转到骨骼父空间、按父先子后应用，每帧重置。facecap 无身体；两个 avatar 的视线改用 `eyeLook*` morph（眼骨支点不在眼球中心）。手臂从 T-pose 先落到 `armLower≈62°`。
+- 微动作：FK 片段定义在 `scripts/movements_data.py`，用语义通道（headPitch/gazeYaw/armRaise/elbowBend/fingerCurl…）定义运动；`render_move.py` 把世界轴转到骨骼父空间、按父先子后应用，每帧重置。facecap 无身体；两个 avatar 的视线改用 `eyeLook*` morph（眼骨支点不在眼球中心）。手臂从 T-pose 先落到 `armLower≈62°`；单手掌自触用 `scripts/render_move_ik.py` 的 IK 目标 + 肘 pole（angle 180）+ 手局部旋转/手指屈曲。
 
 ## 页面
 
@@ -80,6 +80,8 @@ python3 scripts/compose.py
 blender -b -P scripts/render_move.py -- --glb assets/facecap.glb --tag facecap --slug all
 blender -b -P scripts/render_move.py -- --glb assets/avaturn.glb --tag avaturn --slug all
 blender -b -P scripts/render_move.py -- --glb assets/avatarsdk.glb --tag avatarsdk --slug all
+blender -b -P scripts/render_move_ik.py -- --glb assets/avaturn.glb --tag avaturn --slug all
+blender -b -P scripts/render_move_ik.py -- --glb assets/avatarsdk.glb --tag avatarsdk --slug all
 python3 scripts/compose_move.py
 python3 scripts/build_move_data.py
 ```
@@ -87,9 +89,9 @@ python3 scripts/build_move_data.py
 ## 当前状态（2026-11-30）
 
 - AU：52 组合 × 3 模型 = 156 段 1 秒片段；7 个情绪的三列对比视频；基础键静帧两套。
-- 微动作：11 条头/视线 × 3 模型 + 6 条手臂/手指 × 2 avatar = 45 段 1 秒片段；页面 `#moves` 支持身体部位/来源筛选、同步、调速、逐帧、中英深链；facecap 手臂行是灰色“无身体”占位。
+- 微动作：20 条定义、51 段 1 秒片段——头/视线 11 条 ×3 模型 + 手臂/手指 6 条 ×2 avatar + 单手自触 3 条 ×2 avatar；页面 `#moves` 支持身体部位/来源筛选、同步、调速、逐帧、中英深链；facecap 手臂/自触行是灰色“无身体”占位。
 - Live 3D 已上线：三套 GLB 实时加载，强度 0–1 连续滑杆、Pulse、模型/组合切换；头/颈/视线滑杆直接驱动 Mixamo 骨骼，姿态可归零。
 - 已发布：<https://github.com/Tygors/nonverbal-lab> · <https://tygors.github.io/nonverbal-lab/>
 - 中英双语页面已上线（单页切换），README 中英两份。
-- 下一步：自触/坐姿/道具需要 IK/场景；先在 Blender 做手臂 IK 原型（手目标 + 肘极向 + 脸/胸碰撞体），通过后再扩 MA-52 的 E/F/G 类。
-- 已知限制：facecap 没有身体/手；自触、坐姿、道具类未做；预渲染片段强度固定 0.7，连续强度和姿态只在 Live 3D 里可调。
+- 下一步：单手自触（摸鼻/遮嘴/托腮）已用 IK 跑通；抱臂/坐姿/道具还需要更好的目标、碰撞体和场景，再扩 MA-52 剩余 E/F/G 类。
+- 已知限制：facecap 没有身体/手；抱臂、坐姿、道具类未做；预渲染片段强度固定 0.7，连续强度和姿态只在 Live 3D 里可调。
