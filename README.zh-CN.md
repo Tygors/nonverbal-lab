@@ -10,7 +10,7 @@
 
 - **156 段 1 秒片段**：52 组组合 × 3 个模型（`facecap`、`Avaturn`、`AvatarSDK`），24fps，600×734，无烧字标签。
 - **中英双语交互页**：按情绪/来源筛选，三张脸同步对比，0.1–1× 调速，逐帧查看，可复制分享链接。
-- **Live 3D**：直接加载三套 GLB，选组合、拖强度滑杆 0–1 实时改 blendshape；Pulse 走一遍 1 秒起落。
+- **Live 3D**：直接加载三套 GLB，选组合、拖强度滑杆 0–1 实时改 blendshape；Pulse 走一遍 1 秒起落。头/颈/视线滑杆直接转 Mixamo 骨骼（facecap 只有头，眼睛单独转）。
 - **数据**：`data/combos.json`（55 条记录，52 条可渲，含中英字段与 AU 键）和 `data/au_map.json`。
 - **模型**：三个 GLB 和 facecap 贴图都在 `assets/`，可以直接重渲。
 - **脚本**：Blender 渲染、ffmpeg 合成、页面生成。
@@ -34,6 +34,7 @@ python3 -m http.server 8010
 | **浏览** | 按高兴、惊讶、悲伤、害怕、生气、厌恶、负性筛选；也可只看 CASME II、FACS 或 MELAB。 |
 | **对比** | 同一组 AU、同一强度，三张脸同步播放。 |
 | **慢放** | 0.1–1×、±1 帧、统一时间轴。微表情只有 0.1–0.5 秒，这一层是必要的。 |
+| **姿态** | 头/颈/视线滑杆直接驱动 avatar 的 Mixamo 骨骼；facecap 只有头，眼睛单独转。 |
 | **复用** | JSON 数据、Blender 脚本、ffmpeg 合成；可以接自己的模型或编码。 |
 
 ![Live 3D](screenshots/live.png)
@@ -113,7 +114,7 @@ python3 scripts/build_site.py
 
 ## 路线
 
-- 微动作图谱：用两套 avatar 的 Mixamo 骨架做头、眼、手、体态的微动作。
+- 微动作图谱：用两套 avatar 的 Mixamo 骨架做手、体态的微动作。头、颈、视线已经能在 Live 3D 里调。
 - 更多编码和模型，以及 AU 映射/可视化工具。
 - 保持数据优先：JSON 记录进，片段和可浏览页面出。
 

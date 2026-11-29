@@ -34,6 +34,7 @@ The page is English by default; switch to 中文 in the top-right corner. The ch
 | **Browse** | Filter happiness, surprise, sadness, fear, anger, disgust, negative/repression; or show only CASME II, FACS or MELAB. |
 | **Compare** | The same AU set and intensity on three faces, played in sync. |
 | **Slow down** | 0.1–1× playback, ±1 frame, a shared timeline. Micro-expressions last 0.1–0.5 s; this is the point. |
+| **Pose** | Head, neck and gaze sliders drive the avatars' Mixamo bones directly; facecap has only a head, with eyes rotating separately. |
 | **Reuse** | JSON data, Blender scripts, ffmpeg compositing. Plug in your own model or encoding. |
 
 ![Live 3D viewer](screenshots/live_en.png)
@@ -113,7 +114,7 @@ Data shape:
 
 ## Roadmap
 
-- A micro-movement atlas: head, gaze, hand and posture micro-movements using the avatars' Mixamo rigs.
+- A micro-movement atlas: hand and posture micro-movements using the avatars' Mixamo rigs. Head, neck and gaze are already adjustable in Live 3D.
 - More encodings and models, plus AU mapping/visualisation tools.
 - Keep the same data-first shape: JSON records in, rendered clips and a browsable page out.
 

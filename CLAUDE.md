@@ -76,8 +76,8 @@ python3 scripts/compose.py
 ## 当前状态（2026-11-29）
 
 - 52 组合 × 3 模型 = 156 段 1 秒片段；7 个情绪的三列对比视频；基础键静帧两套。
-- Live 3D 已上线：三套 GLB 实时加载，强度 0–1 连续滑杆、Pulse、模型/组合切换。
+- Live 3D 已上线：三套 GLB 实时加载，强度 0–1 连续滑杆、Pulse、模型/组合切换；头/颈/视线滑杆直接驱动 Mixamo 骨骼（facecap 转 `grp_transform` + 独立眼骨），姿态可归零。
 - 已发布：<https://github.com/Tygors/nonverbal-lab> · <https://tygors.github.io/nonverbal-lab/>
 - 中英双语页面已上线（单页切换），README 中英两份。
-- 下一步：微动作图谱（头/眼/手/体态，Mixamo 骨架）。
-- 已知限制：facecap 没有身体/手；两个 avatar 有 Mixamo 骨架但本项目只渲脸；预渲染片段强度固定 0.7，连续强度只在 Live 3D 里可调（0–1）。
+- 下一步：微动作图谱的手/体态部分（头/眼已在 Live 3D 可调），Mixamo 骨架。
+- 已知限制：facecap 没有身体/手；两个 avatar 有 Mixamo 骨架但本项目只渲脸；预渲染片段强度固定 0.7，连续强度和姿态只在 Live 3D 里可调（强度 0–1，头/视线为角度滑杆）。

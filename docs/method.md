@@ -45,6 +45,18 @@ All combinations use **0.7** of the model's peak blendshape value. This is a rea
 - Three area lights: warm key, cool fill, white rim. Dark background.
 - No colour management beyond AgX / Medium High Contrast in Blender.
 
+## Live 3D rig
+
+The page writes blendshape weights directly, but head, neck and gaze are driven by bones rather than morph targets:
+
+| Model | Head | Neck | Eyes |
+|---|---|---|---|
+| Avaturn | `Head` | `Neck` | `LeftEye` / `RightEye` |
+| AvatarSDK | `Head` | `Neck1` | `LeftEye` / `RightEye` |
+| facecap | `grp_transform` (head, eyes and teeth together) | — | `grp_eyeLeft` / `grp_eyeRight` |
+
+World-space rotation axes are mapped into each bone's parent space at rest, then composed with the stored rest quaternion. A head slider splits its angle between neck and head (40/60) for a natural turn; a reset returns every driven bone to its exact rest pose.
+
 ## Reducing to a compact key set
 
 Each combination is a flat dictionary of blendshape weights. When two AUs write the same key (for example AU25 and AU26 both use `jawOpen`), the maximum weight wins. This is why `AU25+26` behaves like a jaw opening rather than a separate “lips part” state.
