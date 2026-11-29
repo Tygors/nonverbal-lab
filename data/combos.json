@@ -1,0 +1,1086 @@
+{
+ "title": "Nonverbal Lab",
+ "titleZh": "非言语实验室",
+ "intensity": 0.7,
+ "fps": 24,
+ "duration": 1.0,
+ "models": [
+  {
+   "key": "facecap",
+   "name": "facecap",
+   "capZh": "合成 CG 头 · 52 键",
+   "capEn": "synthetic CG head · 52 keys"
+  },
+  {
+   "key": "avaturn",
+   "name": "Avaturn",
+   "capZh": "女 · 72 键",
+   "capEn": "female · 72 keys"
+  },
+  {
+   "key": "avatarsdk",
+   "name": "AvatarSDK",
+   "capZh": "男 · 66 键",
+   "capEn": "male · 66 keys"
+  }
+ ],
+ "emotions": [
+  {
+   "key": "happiness",
+   "zh": "高兴",
+   "en": "Happiness",
+   "n": 9
+  },
+  {
+   "key": "surprise",
+   "zh": "惊讶",
+   "en": "Surprise",
+   "n": 8
+  },
+  {
+   "key": "sadness",
+   "zh": "悲伤",
+   "en": "Sadness",
+   "n": 8
+  },
+  {
+   "key": "fear",
+   "zh": "害怕",
+   "en": "Fear",
+   "n": 4
+  },
+  {
+   "key": "anger",
+   "zh": "生气",
+   "en": "Anger",
+   "n": 4
+  },
+  {
+   "key": "disgust",
+   "zh": "厌恶",
+   "en": "Disgust",
+   "n": 11
+  },
+  {
+   "key": "negative",
+   "zh": "负性/压抑",
+   "en": "Negative / repression",
+   "n": 8
+  }
+ ],
+ "combos": [
+  {
+   "emotion": "happiness",
+   "emotionZh": "高兴",
+   "emotionEn": "Happiness",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU12",
+   "slug": "casme2_AU12",
+   "noteZh": "CASME II I 类 · 该组 25 例",
+   "noteEn": "CASME II class I · 25 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "mouthSmile_L": 1.0,
+    "mouthSmile_R": 1.0
+   }
+  },
+  {
+   "emotion": "happiness",
+   "emotionZh": "高兴",
+   "emotionEn": "Happiness",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU6",
+   "slug": "casme2_AU6",
+   "noteZh": "CASME II I 类 · 该组 25 例",
+   "noteEn": "CASME II class I · 25 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "cheekSquint_L": 1.0,
+    "cheekSquint_R": 1.0
+   }
+  },
+  {
+   "emotion": "happiness",
+   "emotionZh": "高兴",
+   "emotionEn": "Happiness",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU6+12",
+   "slug": "casme2_AU6+12",
+   "noteZh": "CASME II I 类 · 该组 25 例",
+   "noteEn": "CASME II class I · 25 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "cheekSquint_L": 1.0,
+    "cheekSquint_R": 1.0,
+    "mouthSmile_L": 1.0,
+    "mouthSmile_R": 1.0
+   }
+  },
+  {
+   "emotion": "happiness",
+   "emotionZh": "高兴",
+   "emotionEn": "Happiness",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU6+7+12",
+   "slug": "casme2_AU6+7+12",
+   "noteZh": "CASME II I 类 · 该组 25 例",
+   "noteEn": "CASME II class I · 25 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "cheekSquint_L": 1.0,
+    "cheekSquint_R": 1.0,
+    "eyeSquint_L": 1.0,
+    "eyeSquint_R": 1.0,
+    "mouthSmile_L": 1.0,
+    "mouthSmile_R": 1.0
+   }
+  },
+  {
+   "emotion": "happiness",
+   "emotionZh": "高兴",
+   "emotionEn": "Happiness",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU7+12",
+   "slug": "casme2_AU7+12",
+   "noteZh": "CASME II I 类 · 该组 25 例",
+   "noteEn": "CASME II class I · 25 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "eyeSquint_L": 1.0,
+    "eyeSquint_R": 1.0,
+    "mouthSmile_L": 1.0,
+    "mouthSmile_R": 1.0
+   }
+  },
+  {
+   "emotion": "happiness",
+   "emotionZh": "高兴",
+   "emotionEn": "Happiness",
+   "source": "melab",
+   "sourceZh": "MELAB 指南",
+   "sourceEn": "MELAB simplified guide",
+   "combo": "AU12",
+   "slug": "melab_AU12",
+   "noteZh": "MELAB 简化指南",
+   "noteEn": "MELAB simplified coding guide",
+   "rendered": true,
+   "auKeys": {
+    "mouthSmile_L": 1.0,
+    "mouthSmile_R": 1.0
+   }
+  },
+  {
+   "emotion": "happiness",
+   "emotionZh": "高兴",
+   "emotionEn": "Happiness",
+   "source": "melab",
+   "sourceZh": "MELAB 指南",
+   "sourceEn": "MELAB simplified guide",
+   "combo": "AU28",
+   "slug": "melab_AU28",
+   "noteZh": "MELAB 简化指南",
+   "noteEn": "MELAB simplified coding guide",
+   "rendered": true,
+   "auKeys": {
+    "mouthRollLower": 1.0
+   }
+  },
+  {
+   "emotion": "happiness",
+   "emotionZh": "高兴",
+   "emotionEn": "Happiness",
+   "source": "melab",
+   "sourceZh": "MELAB 指南",
+   "sourceEn": "MELAB simplified guide",
+   "combo": "AU6",
+   "slug": "melab_AU6",
+   "noteZh": "MELAB 简化指南",
+   "noteEn": "MELAB simplified coding guide",
+   "rendered": true,
+   "auKeys": {
+    "cheekSquint_L": 1.0,
+    "cheekSquint_R": 1.0
+   }
+  },
+  {
+   "emotion": "happiness",
+   "emotionZh": "高兴",
+   "emotionEn": "Happiness",
+   "source": "facs",
+   "sourceZh": "FACS 原型",
+   "sourceEn": "FACS/EMFACS prototype",
+   "combo": "AU6+12",
+   "slug": "facs_AU6+12",
+   "noteZh": "FACS/EMFACS 原型（组合随手册略有出入）",
+   "noteEn": "FACS/EMFACS prototype (sets vary slightly by coding manual)",
+   "rendered": true,
+   "auKeys": {
+    "cheekSquint_L": 1.0,
+    "cheekSquint_R": 1.0,
+    "mouthSmile_L": 1.0,
+    "mouthSmile_R": 1.0
+   }
+  },
+  {
+   "emotion": "surprise",
+   "emotionZh": "惊讶",
+   "emotionEn": "Surprise",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU1+2",
+   "slug": "casme2_AU1+2",
+   "noteZh": "CASME II II 类 · 该组 15 例",
+   "noteEn": "CASME II class II · 15 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browInnerUp": 1.0,
+    "browOuterUp_L": 1.0,
+    "browOuterUp_R": 1.0
+   }
+  },
+  {
+   "emotion": "surprise",
+   "emotionZh": "惊讶",
+   "emotionEn": "Surprise",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU1+2+25",
+   "slug": "casme2_AU1+2+25",
+   "noteZh": "CASME II II 类 · 该组 15 例",
+   "noteEn": "CASME II class II · 15 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browInnerUp": 1.0,
+    "browOuterUp_L": 1.0,
+    "browOuterUp_R": 1.0,
+    "jawOpen": 0.1
+   }
+  },
+  {
+   "emotion": "surprise",
+   "emotionZh": "惊讶",
+   "emotionEn": "Surprise",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU25",
+   "slug": "casme2_AU25",
+   "noteZh": "CASME II II 类 · 该组 15 例",
+   "noteEn": "CASME II class II · 15 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "jawOpen": 0.1
+   }
+  },
+  {
+   "emotion": "surprise",
+   "emotionZh": "惊讶",
+   "emotionEn": "Surprise",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU25+26",
+   "slug": "casme2_AU25+26",
+   "noteZh": "CASME II II 类 · 该组 15 例",
+   "noteEn": "CASME II class II · 15 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "jawOpen": 1.0
+   }
+  },
+  {
+   "emotion": "surprise",
+   "emotionZh": "惊讶",
+   "emotionEn": "Surprise",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU5",
+   "slug": "casme2_AU5",
+   "noteZh": "CASME II II 类 · 该组 15 例",
+   "noteEn": "CASME II class II · 15 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "eyeWide_L": 1.0,
+    "eyeWide_R": 1.0
+   }
+  },
+  {
+   "emotion": "surprise",
+   "emotionZh": "惊讶",
+   "emotionEn": "Surprise",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU5+24",
+   "slug": "casme2_AU5+24",
+   "noteZh": "CASME II II 类 · 该组 15 例",
+   "noteEn": "CASME II class II · 15 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "eyeWide_L": 1.0,
+    "eyeWide_R": 1.0,
+    "mouthPress_L": 1.0,
+    "mouthPress_R": 1.0
+   }
+  },
+  {
+   "emotion": "surprise",
+   "emotionZh": "惊讶",
+   "emotionEn": "Surprise",
+   "source": "melab",
+   "sourceZh": "MELAB 指南",
+   "sourceEn": "MELAB simplified guide",
+   "combo": "AU2",
+   "slug": "melab_AU2",
+   "noteZh": "MELAB 简化指南",
+   "noteEn": "MELAB simplified coding guide",
+   "rendered": true,
+   "auKeys": {
+    "browOuterUp_L": 1.0,
+    "browOuterUp_R": 1.0
+   }
+  },
+  {
+   "emotion": "surprise",
+   "emotionZh": "惊讶",
+   "emotionEn": "Surprise",
+   "source": "facs",
+   "sourceZh": "FACS 原型",
+   "sourceEn": "FACS/EMFACS prototype",
+   "combo": "AU1+2+5+26",
+   "slug": "facs_AU1+2+5+26",
+   "noteZh": "FACS/EMFACS 原型（组合随手册略有出入）",
+   "noteEn": "FACS/EMFACS prototype (sets vary slightly by coding manual)",
+   "rendered": true,
+   "auKeys": {
+    "browInnerUp": 1.0,
+    "browOuterUp_L": 1.0,
+    "browOuterUp_R": 1.0,
+    "eyeWide_L": 1.0,
+    "eyeWide_R": 1.0,
+    "jawOpen": 1.0
+   }
+  },
+  {
+   "emotion": "sadness",
+   "emotionZh": "悲伤",
+   "emotionEn": "Sadness",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU1",
+   "slug": "casme2_AU1",
+   "noteZh": "CASME II V 类 · 该组 20 例",
+   "noteEn": "CASME II class V · 20 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browInnerUp": 1.0
+   }
+  },
+  {
+   "emotion": "sadness",
+   "emotionZh": "悲伤",
+   "emotionEn": "Sadness",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU1+4",
+   "slug": "casme2_AU1+4",
+   "noteZh": "CASME II V 类 · 该组 20 例",
+   "noteEn": "CASME II class V · 20 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browInnerUp": 1.0,
+    "browDown_L": 1.0,
+    "browDown_R": 1.0
+   }
+  },
+  {
+   "emotion": "sadness",
+   "emotionZh": "悲伤",
+   "emotionEn": "Sadness",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU15",
+   "slug": "casme2_AU15",
+   "noteZh": "CASME II V 类 · 该组 20 例",
+   "noteEn": "CASME II class V · 20 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "mouthFrown_L": 1.0,
+    "mouthFrown_R": 1.0
+   }
+  },
+  {
+   "emotion": "sadness",
+   "emotionZh": "悲伤",
+   "emotionEn": "Sadness",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU15+17",
+   "slug": "casme2_AU15+17",
+   "noteZh": "CASME II V 类 · 该组 20 例",
+   "noteEn": "CASME II class V · 20 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "mouthFrown_L": 1.0,
+    "mouthFrown_R": 1.0,
+    "mouthShrugLower": 1.0
+   }
+  },
+  {
+   "emotion": "sadness",
+   "emotionZh": "悲伤",
+   "emotionEn": "Sadness",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU6+15",
+   "slug": "casme2_AU6+15",
+   "noteZh": "CASME II V 类 · 该组 20 例",
+   "noteEn": "CASME II class V · 20 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "cheekSquint_L": 1.0,
+    "cheekSquint_R": 1.0,
+    "mouthFrown_L": 1.0,
+    "mouthFrown_R": 1.0
+   }
+  },
+  {
+   "emotion": "sadness",
+   "emotionZh": "悲伤",
+   "emotionEn": "Sadness",
+   "source": "melab",
+   "sourceZh": "MELAB 指南",
+   "sourceEn": "MELAB simplified guide",
+   "combo": "AU4+5",
+   "slug": "melab_AU4+5",
+   "noteZh": "MELAB 简化指南",
+   "noteEn": "MELAB simplified coding guide",
+   "rendered": true,
+   "auKeys": {
+    "browDown_L": 1.0,
+    "browDown_R": 1.0,
+    "eyeWide_L": 1.0,
+    "eyeWide_R": 1.0
+   }
+  },
+  {
+   "emotion": "sadness",
+   "emotionZh": "悲伤",
+   "emotionEn": "Sadness",
+   "source": "melab",
+   "sourceZh": "MELAB 指南",
+   "sourceEn": "MELAB simplified guide",
+   "combo": "AU43",
+   "slug": "melab_AU43",
+   "noteZh": "MELAB 简化指南",
+   "noteEn": "MELAB simplified coding guide",
+   "rendered": true,
+   "auKeys": {
+    "eyeBlink_L": 1.0,
+    "eyeBlink_R": 1.0
+   }
+  },
+  {
+   "emotion": "sadness",
+   "emotionZh": "悲伤",
+   "emotionEn": "Sadness",
+   "source": "facs",
+   "sourceZh": "FACS 原型",
+   "sourceEn": "FACS/EMFACS prototype",
+   "combo": "AU1+4+15",
+   "slug": "facs_AU1+4+15",
+   "noteZh": "FACS/EMFACS 原型（组合随手册略有出入）",
+   "noteEn": "FACS/EMFACS prototype (sets vary slightly by coding manual)",
+   "rendered": true,
+   "auKeys": {
+    "browInnerUp": 1.0,
+    "browDown_L": 1.0,
+    "browDown_R": 1.0,
+    "mouthFrown_L": 1.0,
+    "mouthFrown_R": 1.0
+   }
+  },
+  {
+   "emotion": "fear",
+   "emotionZh": "害怕",
+   "emotionEn": "Fear",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU1+2+4",
+   "slug": "casme2_AU1+2+4",
+   "noteZh": "CASME II VI 类 · 该组 1 例",
+   "noteEn": "CASME II class VI · 1 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browInnerUp": 1.0,
+    "browOuterUp_L": 1.0,
+    "browOuterUp_R": 1.0,
+    "browDown_L": 1.0,
+    "browDown_R": 1.0
+   }
+  },
+  {
+   "emotion": "fear",
+   "emotionZh": "害怕",
+   "emotionEn": "Fear",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU20",
+   "slug": "casme2_AU20",
+   "noteZh": "CASME II VI 类 · 该组 1 例",
+   "noteEn": "CASME II class VI · 1 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "mouthStretch_L": 1.0,
+    "mouthStretch_R": 1.0
+   }
+  },
+  {
+   "emotion": "fear",
+   "emotionZh": "害怕",
+   "emotionEn": "Fear",
+   "source": "melab",
+   "sourceZh": "MELAB 指南",
+   "sourceEn": "MELAB simplified guide",
+   "combo": "AU1+4+5+25",
+   "slug": "melab_AU1+4+5+25",
+   "noteZh": "MELAB 简化指南",
+   "noteEn": "MELAB simplified coding guide",
+   "rendered": true,
+   "auKeys": {
+    "browInnerUp": 1.0,
+    "browDown_L": 1.0,
+    "browDown_R": 1.0,
+    "eyeWide_L": 1.0,
+    "eyeWide_R": 1.0,
+    "jawOpen": 0.1
+   }
+  },
+  {
+   "emotion": "fear",
+   "emotionZh": "害怕",
+   "emotionEn": "Fear",
+   "source": "facs",
+   "sourceZh": "FACS 原型",
+   "sourceEn": "FACS/EMFACS prototype",
+   "combo": "AU1+2+4+5+7+20+26",
+   "slug": "facs_AU1+2+4+5+7+20+26",
+   "noteZh": "FACS/EMFACS 原型（组合随手册略有出入）",
+   "noteEn": "FACS/EMFACS prototype (sets vary slightly by coding manual)",
+   "rendered": true,
+   "auKeys": {
+    "browInnerUp": 1.0,
+    "browOuterUp_L": 1.0,
+    "browOuterUp_R": 1.0,
+    "browDown_L": 1.0,
+    "browDown_R": 1.0,
+    "eyeWide_L": 1.0,
+    "eyeWide_R": 1.0,
+    "eyeSquint_L": 1.0,
+    "eyeSquint_R": 1.0,
+    "mouthStretch_L": 1.0,
+    "mouthStretch_R": 1.0,
+    "jawOpen": 1.0
+   }
+  },
+  {
+   "emotion": "anger",
+   "emotionZh": "生气",
+   "emotionEn": "Anger",
+   "source": "melab",
+   "sourceZh": "MELAB 指南",
+   "sourceEn": "MELAB simplified guide",
+   "combo": "AU16",
+   "slug": "melab_AU16",
+   "noteZh": "MELAB 简化指南",
+   "noteEn": "MELAB simplified coding guide",
+   "rendered": true,
+   "auKeys": {
+    "mouthLowerDown_L": 1.0,
+    "mouthLowerDown_R": 1.0
+   }
+  },
+  {
+   "emotion": "anger",
+   "emotionZh": "生气",
+   "emotionEn": "Anger",
+   "source": "melab",
+   "sourceZh": "MELAB 指南",
+   "sourceEn": "MELAB simplified guide",
+   "combo": "AU22",
+   "slug": "melab_AU22",
+   "noteZh": "MELAB 简化指南",
+   "noteEn": "MELAB simplified coding guide",
+   "rendered": true,
+   "auKeys": {
+    "mouthFunnel": 1.0
+   }
+  },
+  {
+   "emotion": "anger",
+   "emotionZh": "生气",
+   "emotionEn": "Anger",
+   "source": "melab",
+   "sourceZh": "MELAB 指南",
+   "sourceEn": "MELAB simplified guide",
+   "combo": "AU23",
+   "slug": "melab_AU23",
+   "noteZh": "MELAB 简化指南",
+   "noteEn": "MELAB simplified coding guide",
+   "rendered": true,
+   "auKeys": {
+    "mouthPress_L": 0.8,
+    "mouthPress_R": 0.8,
+    "mouthShrugUpper": 0.6
+   }
+  },
+  {
+   "emotion": "anger",
+   "emotionZh": "生气",
+   "emotionEn": "Anger",
+   "source": "facs",
+   "sourceZh": "FACS 原型",
+   "sourceEn": "FACS/EMFACS prototype",
+   "combo": "AU4+5+7+23",
+   "slug": "facs_AU4+5+7+23",
+   "noteZh": "FACS/EMFACS 原型（组合随手册略有出入）",
+   "noteEn": "FACS/EMFACS prototype (sets vary slightly by coding manual)",
+   "rendered": true,
+   "auKeys": {
+    "browDown_L": 1.0,
+    "browDown_R": 1.0,
+    "eyeWide_L": 1.0,
+    "eyeWide_R": 1.0,
+    "eyeSquint_L": 1.0,
+    "eyeSquint_R": 1.0,
+    "mouthPress_L": 0.8,
+    "mouthPress_R": 0.8,
+    "mouthShrugUpper": 0.6
+   }
+  },
+  {
+   "emotion": "disgust",
+   "emotionZh": "厌恶",
+   "emotionEn": "Disgust",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU10",
+   "slug": "casme2_AU10",
+   "noteZh": "CASME II IV 类 · 该组 26 例",
+   "noteEn": "CASME II class IV · 26 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "mouthUpperUp_L": 1.0,
+    "mouthUpperUp_R": 1.0
+   }
+  },
+  {
+   "emotion": "disgust",
+   "emotionZh": "厌恶",
+   "emotionEn": "Disgust",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU4+40",
+   "slug": "casme2_AU4+40",
+   "noteZh": "CASME II IV 类 · 该组 26 例 · 无鼻翼键，无法复刻",
+   "noteEn": "CASME II class IV · 26 samples in this class · no nostril blendshapes; not renderable",
+   "rendered": false,
+   "auKeys": null
+  },
+  {
+   "emotion": "disgust",
+   "emotionZh": "厌恶",
+   "emotionEn": "Disgust",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU4+5+40",
+   "slug": "casme2_AU4+5+40",
+   "noteZh": "CASME II IV 类 · 该组 26 例 · 无鼻翼键，无法复刻",
+   "noteEn": "CASME II class IV · 26 samples in this class · no nostril blendshapes; not renderable",
+   "rendered": false,
+   "auKeys": null
+  },
+  {
+   "emotion": "disgust",
+   "emotionZh": "厌恶",
+   "emotionEn": "Disgust",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU4+5+7+9",
+   "slug": "casme2_AU4+5+7+9",
+   "noteZh": "CASME II IV 类 · 该组 26 例",
+   "noteEn": "CASME II class IV · 26 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browDown_L": 1.0,
+    "browDown_R": 1.0,
+    "eyeWide_L": 1.0,
+    "eyeWide_R": 1.0,
+    "eyeSquint_L": 1.0,
+    "eyeSquint_R": 1.0,
+    "noseSneer_L": 1.0,
+    "noseSneer_R": 1.0
+   }
+  },
+  {
+   "emotion": "disgust",
+   "emotionZh": "厌恶",
+   "emotionEn": "Disgust",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU4+7+10",
+   "slug": "casme2_AU4+7+10",
+   "noteZh": "CASME II IV 类 · 该组 26 例",
+   "noteEn": "CASME II class IV · 26 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browDown_L": 1.0,
+    "browDown_R": 1.0,
+    "eyeSquint_L": 1.0,
+    "eyeSquint_R": 1.0,
+    "mouthUpperUp_L": 1.0,
+    "mouthUpperUp_R": 1.0
+   }
+  },
+  {
+   "emotion": "disgust",
+   "emotionZh": "厌恶",
+   "emotionEn": "Disgust",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU4+7+9",
+   "slug": "casme2_AU4+7+9",
+   "noteZh": "CASME II IV 类 · 该组 26 例",
+   "noteEn": "CASME II class IV · 26 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browDown_L": 1.0,
+    "browDown_R": 1.0,
+    "eyeSquint_L": 1.0,
+    "eyeSquint_R": 1.0,
+    "noseSneer_L": 1.0,
+    "noseSneer_R": 1.0
+   }
+  },
+  {
+   "emotion": "disgust",
+   "emotionZh": "厌恶",
+   "emotionEn": "Disgust",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU4+9",
+   "slug": "casme2_AU4+9",
+   "noteZh": "CASME II IV 类 · 该组 26 例",
+   "noteEn": "CASME II class IV · 26 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browDown_L": 1.0,
+    "browDown_R": 1.0,
+    "noseSneer_L": 1.0,
+    "noseSneer_R": 1.0
+   }
+  },
+  {
+   "emotion": "disgust",
+   "emotionZh": "厌恶",
+   "emotionEn": "Disgust",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU4+9+17",
+   "slug": "casme2_AU4+9+17",
+   "noteZh": "CASME II IV 类 · 该组 26 例",
+   "noteEn": "CASME II class IV · 26 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browDown_L": 1.0,
+    "browDown_R": 1.0,
+    "noseSneer_L": 1.0,
+    "noseSneer_R": 1.0,
+    "mouthShrugLower": 1.0
+   }
+  },
+  {
+   "emotion": "disgust",
+   "emotionZh": "厌恶",
+   "emotionEn": "Disgust",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU7+10",
+   "slug": "casme2_AU7+10",
+   "noteZh": "CASME II IV 类 · 该组 26 例",
+   "noteEn": "CASME II class IV · 26 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "eyeSquint_L": 1.0,
+    "eyeSquint_R": 1.0,
+    "mouthUpperUp_L": 1.0,
+    "mouthUpperUp_R": 1.0
+   }
+  },
+  {
+   "emotion": "disgust",
+   "emotionZh": "厌恶",
+   "emotionEn": "Disgust",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU9",
+   "slug": "casme2_AU9",
+   "noteZh": "CASME II IV 类 · 该组 26 例",
+   "noteEn": "CASME II class IV · 26 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "noseSneer_L": 1.0,
+    "noseSneer_R": 1.0
+   }
+  },
+  {
+   "emotion": "disgust",
+   "emotionZh": "厌恶",
+   "emotionEn": "Disgust",
+   "source": "melab",
+   "sourceZh": "MELAB 指南",
+   "sourceEn": "MELAB simplified guide",
+   "combo": "AU24",
+   "slug": "melab_AU24",
+   "noteZh": "MELAB 简化指南",
+   "noteEn": "MELAB simplified coding guide",
+   "rendered": true,
+   "auKeys": {
+    "mouthPress_L": 1.0,
+    "mouthPress_R": 1.0
+   }
+  },
+  {
+   "emotion": "disgust",
+   "emotionZh": "厌恶",
+   "emotionEn": "Disgust",
+   "source": "melab",
+   "sourceZh": "MELAB 指南",
+   "sourceEn": "MELAB simplified guide",
+   "combo": "AU7",
+   "slug": "melab_AU7",
+   "noteZh": "MELAB 简化指南",
+   "noteEn": "MELAB simplified coding guide",
+   "rendered": true,
+   "auKeys": {
+    "eyeSquint_L": 1.0,
+    "eyeSquint_R": 1.0
+   }
+  },
+  {
+   "emotion": "disgust",
+   "emotionZh": "厌恶",
+   "emotionEn": "Disgust",
+   "source": "facs",
+   "sourceZh": "FACS 原型",
+   "sourceEn": "FACS/EMFACS prototype",
+   "combo": "AU9+15+16",
+   "slug": "facs_AU9+15+16",
+   "noteZh": "FACS/EMFACS 原型（组合随手册略有出入）",
+   "noteEn": "FACS/EMFACS prototype (sets vary slightly by coding manual)",
+   "rendered": true,
+   "auKeys": {
+    "noseSneer_L": 1.0,
+    "noseSneer_R": 1.0,
+    "mouthFrown_L": 1.0,
+    "mouthFrown_R": 1.0,
+    "mouthLowerDown_L": 1.0,
+    "mouthLowerDown_R": 1.0
+   }
+  },
+  {
+   "emotion": "negative",
+   "emotionZh": "负性/压抑",
+   "emotionEn": "Negative / repression",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU17+24",
+   "slug": "casme2_AU17+24",
+   "noteZh": "CASME II III 类 · 该组 99 例",
+   "noteEn": "CASME II class III · 99 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "mouthShrugLower": 1.0,
+    "mouthPress_L": 1.0,
+    "mouthPress_R": 1.0
+   }
+  },
+  {
+   "emotion": "negative",
+   "emotionZh": "负性/压抑",
+   "emotionEn": "Negative / repression",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU23",
+   "slug": "casme2_AU23",
+   "noteZh": "CASME II III 类 · 该组 99 例",
+   "noteEn": "CASME II class III · 99 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "mouthPress_L": 0.8,
+    "mouthPress_R": 0.8,
+    "mouthShrugUpper": 0.6
+   }
+  },
+  {
+   "emotion": "negative",
+   "emotionZh": "负性/压抑",
+   "emotionEn": "Negative / repression",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU4",
+   "slug": "casme2_AU4",
+   "noteZh": "CASME II III 类 · 该组 99 例",
+   "noteEn": "CASME II class III · 99 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browDown_L": 1.0,
+    "browDown_R": 1.0
+   }
+  },
+  {
+   "emotion": "negative",
+   "emotionZh": "负性/压抑",
+   "emotionEn": "Negative / repression",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU4+38",
+   "slug": "casme2_AU4+38",
+   "noteZh": "CASME II III 类 · 该组 99 例 · 无鼻翼键，无法复刻",
+   "noteEn": "CASME II class III · 99 samples in this class · no nostril blendshapes; not renderable",
+   "rendered": false,
+   "auKeys": null
+  },
+  {
+   "emotion": "negative",
+   "emotionZh": "负性/压抑",
+   "emotionEn": "Negative / repression",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU4+5",
+   "slug": "casme2_AU4+5",
+   "noteZh": "CASME II III 类 · 该组 99 例",
+   "noteEn": "CASME II class III · 99 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browDown_L": 1.0,
+    "browDown_R": 1.0,
+    "eyeWide_L": 1.0,
+    "eyeWide_R": 1.0
+   }
+  },
+  {
+   "emotion": "negative",
+   "emotionZh": "负性/压抑",
+   "emotionEn": "Negative / repression",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU4+5+7",
+   "slug": "casme2_AU4+5+7",
+   "noteZh": "CASME II III 类 · 该组 99 例",
+   "noteEn": "CASME II class III · 99 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browDown_L": 1.0,
+    "browDown_R": 1.0,
+    "eyeWide_L": 1.0,
+    "eyeWide_R": 1.0,
+    "eyeSquint_L": 1.0,
+    "eyeSquint_R": 1.0
+   }
+  },
+  {
+   "emotion": "negative",
+   "emotionZh": "负性/压抑",
+   "emotionEn": "Negative / repression",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU4+6+7",
+   "slug": "casme2_AU4+6+7",
+   "noteZh": "CASME II III 类 · 该组 99 例",
+   "noteEn": "CASME II class III · 99 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browDown_L": 1.0,
+    "browDown_R": 1.0,
+    "cheekSquint_L": 1.0,
+    "cheekSquint_R": 1.0,
+    "eyeSquint_L": 1.0,
+    "eyeSquint_R": 1.0
+   }
+  },
+  {
+   "emotion": "negative",
+   "emotionZh": "负性/压抑",
+   "emotionEn": "Negative / repression",
+   "source": "casme2",
+   "sourceZh": "CASME II",
+   "sourceEn": "CASME II objective classes",
+   "combo": "AU4+7",
+   "slug": "casme2_AU4+7",
+   "noteZh": "CASME II III 类 · 该组 99 例",
+   "noteEn": "CASME II class III · 99 samples in this class",
+   "rendered": true,
+   "auKeys": {
+    "browDown_L": 1.0,
+    "browDown_R": 1.0,
+    "eyeSquint_L": 1.0,
+    "eyeSquint_R": 1.0
+   }
+  },
+  {
+   "emotion": "negative",
+   "emotionZh": "负性/压抑",
+   "emotionEn": "Negative / repression",
+   "source": "melab",
+   "sourceZh": "MELAB 指南",
+   "sourceEn": "MELAB simplified guide",
+   "combo": "AU4",
+   "slug": "melab_AU4",
+   "noteZh": "MELAB 简化指南",
+   "noteEn": "MELAB simplified coding guide",
+   "rendered": true,
+   "auKeys": {
+    "browDown_L": 1.0,
+    "browDown_R": 1.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "AU1": {
+  "browInnerUp": 1.0
+ },
+ "AU2": {
+  "browOuterUp_L": 1.0,
+  "browOuterUp_R": 1.0
+ },
+ "AU4": {
+  "browDown_L": 1.0,
+  "browDown_R": 1.0
+ },
+ "AU5": {
+  "eyeWide_L": 1.0,
+  "eyeWide_R": 1.0
+ },
+ "AU6": {
+  "cheekSquint_L": 1.0,
+  "cheekSquint_R": 1.0
+ },
+ "AU7": {
+  "eyeSquint_L": 1.0,
+  "eyeSquint_R": 1.0
+ },
+ "AU9": {
+  "noseSneer_L": 1.0,
+  "noseSneer_R": 1.0
+ },
+ "AU10": {
+  "mouthUpperUp_L": 1.0,
+  "mouthUpperUp_R": 1.0
+ },
+ "AU12": {
+  "mouthSmile_L": 1.0,
+  "mouthSmile_R": 1.0
+ },
+ "AU15": {
+  "mouthFrown_L": 1.0,
+  "mouthFrown_R": 1.0
+ },
+ "AU16": {
+  "mouthLowerDown_L": 1.0,
+  "mouthLowerDown_R": 1.0
+ },
+ "AU17": {
+  "mouthShrugLower": 1.0
+ },
+ "AU20": {
+  "mouthStretch_L": 1.0,
+  "mouthStretch_R": 1.0
+ },
+ "AU22": {
+  "mouthFunnel": 1.0
+ },
+ "AU23": {
+  "mouthPress_L": 0.8,
+  "mouthPress_R": 0.8,
+  "mouthShrugUpper": 0.6
+ },
+ "AU24": {
+  "mouthPress_L": 1.0,
+  "mouthPress_R": 1.0
+ },
+ "AU25": {
+  "jawOpen": 0.1
+ },
+ "AU26": {
+  "jawOpen": 1.0
+ },
+ "AU27": {
+  "jawOpen": 0.7,
+  "mouthStretch_L": 0.45,
+  "mouthStretch_R": 0.45
+ },
+ "AU28": {
+  "mouthRollLower": 1.0
+ },
+ "AU43": {
+  "eyeBlink_L": 1.0,
+  "eyeBlink_R": 1.0
+ },
+ "AU38": null,
+ "AU40": null
+}

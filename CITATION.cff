@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this atlas in research, please cite it together with the original coding sources (CASME II objective classes, FACS/EMFACS, MELAB)."
+title: "Nonverbal Lab"
+abstract: "52 AU combinations from CASME II, FACS/EMFACS and the MELAB guide, rendered on three faces, with an interactive slow-motion browser."
+version: 0.1.0
+date-released: 2026-11-29
+license: MIT
+authors:
+  - name: "Nonverbal Lab contributors"

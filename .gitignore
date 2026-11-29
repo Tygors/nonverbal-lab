@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+media/_raw/
+*.blend1
+
+local/
