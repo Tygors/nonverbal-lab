@@ -68,11 +68,12 @@ The movement atlas uses the same 1-second / 24 fps timing and 600×734 output, b
 | `gazeYaw / gazePitch` | eye direction | degrees |
 | `blink` | eyelid closure | 0–1 |
 | `armRaise / armAbduct` | shoulder forward raise / sideways lift | degrees |
-| `elbowBend / elbowFwd` | elbow in the frontal / sagittal plane | degrees |
-| `wristRoll` | hand twist along the forearm | degrees |
-| `fingerCurl / thumbCurl / indexCurl` | finger closure | 0–1 |
+| `armTwist` | humerus twist around its own axis (orients the elbow plane) | degrees |
+| `elbowBend` | elbow flexion on the forearm's local hinge axis | degrees |
+| `wristRoll` | hand twist around the forearm axis | degrees |
+| `fingerCurl / thumbCurl / indexCurl` | finger closure on the finger's local hinge | 0–1 |
 
-The renderer (`scripts/render_move.py`) maps each channel to Blender world axes (X pitch, Y roll/arm swing, Z yaw/twist), converts the axis into the bone's current parent space and pre-multiplies a quaternion. Bones are applied parent-first, so a head turn on `Neck`/`Head`, an arm on `Arm`/`ForeArm`/`Hand`, and finger chains compose naturally. The script resets every driven bone each frame, so clips do not accumulate drift.
+The renderer (`scripts/render_move.py`) uses two kinds of rotation. Head, neck and the upper arm are rotated around Blender **world** axes and mapped into the bone's current parent space. The elbow, wrist and fingers must use the bone's **local** hinge axes (`ForeArm` local Z, `Hand` local Y, finger local X); using a world axis there makes the elbow hyperextend and the hand look broken. Bones are applied parent-first, so a head turn on `Neck`/`Head`, an arm on `Arm`/`ForeArm`/`Hand`, and finger chains compose naturally. The script resets every driven bone each frame, so clips do not accumulate drift.
 
 Model support:
 

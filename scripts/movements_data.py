@@ -191,9 +191,10 @@ MOVES = [
         "framing": "waist", "support": {"facecap": False, "avaturn": True, "avatarsdk": True},
         "spec": {"base": {"armLower": 62, "side": "right"}, "channels": {
             "armAbduct": P((0, 0), (0.12, 0), (0.3, 72), (0.78, 72), (0.94, 0), (1, 0)),
+            "armTwist": P((0, 0), (0.3, 80), (0.78, 80), (1, 0)),
             "armRaise": P((0, 0), (0.3, 10), (0.78, 10), (1, 0)),
             "elbowBend": P((0, 10), (0.3, 62), (0.42, 80), (0.55, 58), (0.68, 80), (0.8, 62), (0.94, 10), (1, 10)),
-            "wristRoll": P((0, 0), (0.3, 65), (0.78, 65), (0.94, 0), (1, 0)),
+            "wristRoll": P((0, 0), (0.3, -65), (0.78, -65), (0.94, 0), (1, 0)),
         }},
     },
     {
@@ -205,7 +206,6 @@ MOVES = [
         "spec": {"base": {"armLower": 62, "side": "right"}, "channels": {
             "armRaise": P((0, 0), (0.18, 0), (0.45, 60), (0.68, 60), (1, 0)),
             "armAbduct": P((0, 0), (0.3, 35), (0.68, 35), (1, 0)),
-            "elbowFwd": P((0, 0), (0.3, 20), (0.68, 20), (1, 0)),
         }},
     },
     {
@@ -227,10 +227,9 @@ MOVES = [
         "definitionEn": "Open the hand with the palm facing up; MA-52 upper-limb action C7.",
         "framing": "waist", "support": {"facecap": False, "avaturn": True, "avatarsdk": True},
         "spec": {"base": {"armLower": 62, "side": "right"}, "channels": {
-            "armRaise": P((0, 0), (0.2, 0), (0.45, 30), (0.7, 30), (1, 0)),
-            "armAbduct": P((0, 0), (0.45, 30), (0.7, 30), (1, 0)),
-            "elbowBend": P((0, 0), (0.3, 45), (0.7, 68), (1, 0)),
-            "wristRoll": P((0, 0), (0.3, 55), (0.7, 95), (1, 0)),
+            "armRaise": P((0, 0), (0.2, 0), (0.45, 5), (0.7, 5), (1, 0)),
+            "elbowBend": P((0, 0), (0.3, 55), (0.7, 90), (1, 0)),
+            "wristRoll": P((0, 0), (0.3, 55), (0.7, 90), (1, 0)),
         }},
     },
     {
@@ -240,9 +239,8 @@ MOVES = [
         "definitionEn": "Curl the fingers into a fist; MA-52 upper-limb action C12.",
         "framing": "waist", "support": {"facecap": False, "avaturn": True, "avatarsdk": True},
         "spec": {"base": {"armLower": 62, "side": "right"}, "channels": {
-            "armRaise": P((0, 0), (0.2, 0), (0.4, 30), (0.7, 30), (1, 0)),
-            "armAbduct": P((0, 0), (0.4, 30), (0.7, 30), (1, 0)),
-            "elbowBend": P((0, 0), (0.3, 50), (0.7, 68), (1, 0)),
+            "armRaise": P((0, 0), (0.2, 0), (0.4, 10), (0.7, 10), (1, 0)),
+            "elbowBend": P((0, 0), (0.3, 55), (0.7, 85), (1, 0)),
             "fingerCurl": P((0, 0), (0.2, 0), (0.42, 0.7), (0.7, 0.7), (1, 0)),
             "thumbCurl": P((0, 0), (0.2, 0), (0.42, 0.45), (0.7, 0.45), (1, 0)),
         }},
@@ -254,9 +252,8 @@ MOVES = [
         "definitionEn": "One finger flexes and extends slightly; MA-52 upper-limb action C2.",
         "framing": "waist", "support": {"facecap": False, "avaturn": True, "avatarsdk": True},
         "spec": {"base": {"armLower": 62, "side": "right"}, "channels": {
-            "armRaise": P((0, 0), (0.2, 0), (0.4, 30), (0.7, 30), (1, 0)),
-            "armAbduct": P((0, 0), (0.4, 30), (0.7, 30), (1, 0)),
-            "elbowBend": P((0, 0), (0.3, 50), (0.7, 68), (1, 0)),
+            "armRaise": P((0, 0), (0.2, 0), (0.4, 10), (0.7, 10), (1, 0)),
+            "elbowBend": P((0, 0), (0.3, 55), (0.7, 85), (1, 0)),
             "indexCurl": P((0, 0), (0.25, 0), (0.4, 0.55), (0.55, 0.1), (0.7, 0.55), (0.85, 0), (1, 0)),
         }},
     },

@@ -13,7 +13,7 @@ STAGE_GROUPS = {"head", "gaze", "arm", "hand"}
 KNOWN_CHANNELS = {
     "headPitch", "headYaw", "headRoll", "neckShare",
     "gazeYaw", "gazePitch", "blink",
-    "armRaise", "armAbduct", "elbowBend", "elbowFwd", "wristRoll",
+    "armRaise", "armAbduct", "armTwist", "elbowBend", "wristRoll",
     "fingerCurl", "thumbCurl", "indexCurl",
 }
 

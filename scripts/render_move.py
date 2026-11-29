@@ -198,7 +198,14 @@ def apply_blink(val):
                 ks.key_blocks[key].value = val
 
 
-def apply_arm(side, lower, raise_, abduct, elbow, elbow_fwd, wrist, finger, thumb, index):
+def apply_local(pb, axis, deg):
+    v = {"x": Vector((1, 0, 0)), "y": Vector((0, 1, 0)), "z": Vector((0, 0, 1))}[axis]
+    pb.rotation_mode = "QUATERNION"
+    pb.rotation_quaternion = Quaternion(v, math.radians(deg))
+    bpy.context.view_layer.update()
+
+
+def apply_arm(side, lower, raise_, abduct, twist, elbow, wrist, finger, thumb, index):
     if not armature or not RIG.get("arm"):
         return
     sign = RIG["side_sign"][side]
@@ -211,18 +218,17 @@ def apply_arm(side, lower, raise_, abduct, elbow, elbow_fwd, wrist, finger, thum
     bpy.context.view_layer.update()
     M = up.matrix.to_quaternion()
     q = wcompose(wq("x", -raise_), wq("y", sign * (lower - abduct)))
-    up.rotation_quaternion = M.inverted() @ q @ M
+    local = M.inverted() @ q @ M
+    if abs(twist) > 1e-6:
+        local = local @ Quaternion(Vector((0, 1, 0)), math.radians(twist))
+    up.rotation_quaternion = local
     bpy.context.view_layer.update()
     if fore:
-        M = fore.matrix.to_quaternion()
-        qf = wcompose(wq("x", -elbow_fwd), wq("y", -sign * elbow))
-        fore.rotation_quaternion = M.inverted() @ qf @ M
-        bpy.context.view_layer.update()
+        # elbow hinge = forearm local Z; the natural flexion sign mirrors per side
+        apply_local(fore, "z", sign * elbow)
     if hand and abs(wrist) > 1e-6:
-        M = hand.matrix.to_quaternion()
-        qh = wq("z", sign * wrist)
-        hand.rotation_quaternion = M.inverted() @ qh @ M
-        bpy.context.view_layer.update()
+        # hand local Y is the forearm axis: use it as a wrist/roll twist
+        apply_local(hand, "y", -sign * wrist)
     if finger or thumb or index:
         for pb in armature.pose.bones:
             if not pb.name.startswith(S + "Hand"):
@@ -235,10 +241,7 @@ def apply_arm(side, lower, raise_, abduct, elbow, elbow_fwd, wrist, finger, thum
                 amt = finger
             if amt <= 0:
                 continue
-            M = pb.matrix.to_quaternion()
-            qf = wq("y", sign * 60.0 * amt)
-            pb.rotation_quaternion = M.inverted() @ qf @ M
-            bpy.context.view_layer.update()
+            apply_local(pb, "x", -sign * 60.0 * amt)
 
 
 def apply_frame(move, t):
@@ -259,8 +262,8 @@ def apply_frame(move, t):
             side, lower,
             MD.sample(ch.get("armRaise", 0), t),
             MD.sample(ch.get("armAbduct", 0), t),
+            MD.sample(ch.get("armTwist", 0), t),
             MD.sample(ch.get("elbowBend", 0), t),
-            MD.sample(ch.get("elbowFwd", 0), t),
             MD.sample(ch.get("wristRoll", 0), t),
             MD.sample(ch.get("fingerCurl", 0), t),
             MD.sample(ch.get("thumbCurl", 0), t),
