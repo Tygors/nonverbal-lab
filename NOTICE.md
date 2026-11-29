@@ -21,7 +21,7 @@ The live 3D viewer uses a vendored copy of [three.js](https://threejs.org) r160 
 
 ## Rendered media (`media/`)
 
-The clips, stills, comparison videos and sheets are renders of the models above, produced by the scripts in this repository. They are distributed as a research/demo artifact together with this notice. If a rights holder objects, open an issue and the affected files will be removed.
+The clips, stills, comparison videos, sheets and micro-movement media (`media/move/`) are renders of the models above, produced by the scripts in this repository. They are distributed as a research/demo artifact together with this notice. If a rights holder objects, open an issue and the affected files will be removed.
 
 ## Research sources
 
@@ -29,6 +29,11 @@ The clips, stills, comparison videos and sheets are renders of the models above,
 - **FACS / EMFACS** — Ekman & Friesen. Prototype AU combinations.
 - **MELAB simplified guide** — <http://melab.psych.ac.cn/en/au.html>. Used as a comparison source; no page text is reproduced beyond short AU/emotion facts.
 - **ARKit blendshapes** — Apple `ARFaceAnchor.BlendShapeLocation` documentation. Movement descriptors only; no emotion labels.
+- **MA-52** — Guo et al. (2024), IEEE TCSVT, arXiv:2403.05234. Only the published taxonomy (7 body-level / 52 action-level labels) is used as an external coding reference. The dataset is application-based, non-commercial research only; no MA-52 video, frame or annotation file is included.
+- **iMiGUE** — Liu et al. (2021), CVPR. Cited as related micro-gesture research; no dataset media is redistributed.
+- **SMG** — Chen et al. (2023), IJCV. Cited as related micro-gesture research; no dataset media is redistributed.
+- **MUMIN** — Allwood et al. (2007), *Language Resources and Evaluation*. Head/gaze coding values used as labels; no corpus media is redistributed.
+- **McNeill gesture types and phases** — cited as a coding vocabulary; no third-party media is included.
 
 ## What this is not
 

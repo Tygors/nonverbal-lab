@@ -5,11 +5,16 @@ DATA = json.load(open(os.path.join(ROOT, "data/combos.json")))
 combos = json.dumps(DATA["combos"], ensure_ascii=False)
 emos = json.dumps(DATA["emotions"], ensure_ascii=False)
 models = json.dumps(DATA["models"], ensure_ascii=False)
+MDATA = json.load(open(os.path.join(ROOT, "data/movements.json")))
+moves = json.dumps(MDATA["items"], ensure_ascii=False)
+mgroups = json.dumps(MDATA["groups"], ensure_ascii=False)
+msources = json.dumps(MDATA["sources"], ensure_ascii=False)
+mmodels = json.dumps(MDATA["models"], ensure_ascii=False)
 
 STR = {
 "zh": {
- "brand_sub": "非言语实验室 · v0.1",
- "nav_atlas": "图谱", "nav_live": "实时", "nav_use": "用法", "nav_contents": "内容", "nav_run": "运行", "nav_extend": "扩展", "nav_license": "许可",
+ "brand_sub": "非言语实验室 · v0.2",
+ "nav_atlas": "图谱", "nav_moves": "微动作", "nav_live": "实时", "nav_use": "用法", "nav_contents": "内容", "nav_run": "运行", "nav_extend": "扩展", "nav_license": "许可",
  "eyebrow": "OPEN-SOURCE · 可复现",
  "title_sub": "AU 与微表情图谱",
  "lede": "52 组 AU 组合，来自 <b>CASME II</b>、<b>FACS/EMFACS</b> 和 <b>MELAB</b>；渲染到三张不同的脸上。浏览器里按情绪浏览、三列对比、<b>0.1–1× 调速</b>和逐帧查看。数据、片段、模型和渲染脚本都在仓库里。",
@@ -28,11 +33,16 @@ STR = {
  "live_head": "头 / 颈", "live_gaze": "视线", "live_yaw": "左右", "live_pitch": "上下", "live_pose_reset": "姿态归零",
  "live_loading": "加载模型…", "live_ready": "就绪", "live_error": "模型加载失败，请检查网络或 assets/ 路径",
  "hero_cap": "Avaturn · 高兴", "license_title": "许可", "live_badge": "实时 · WEBGL", "live_hint": "拖动旋转", "live_note": "实时权重直接改 GLB 的 morph target；强度 0–1 连续。头颈与视线转 Mixamo 骨骼（facecap 只有头，眼睛单独转）。Pulse 只演示起落，不改变你的目标强度。",
+ "moves_kicker": "04 / micro-movements", "moves_title": "微动作图谱",
+ "moves_sub": "17 条微动作、45 段片段：头/视线 11 条（三模型）+ 手臂/手指 6 条（两套 avatar）；1 秒循环、0.1–1× 调速、逐帧。",
+ "mg_all": "全部", "mg_head": "头", "mg_gaze": "视线", "mg_arm": "手臂", "mg_hand": "手指",
+ "m_src": "来源", "m_view": "视图", "m_clip": "动画", "m_still": "静帧", "m_no_body": "此模型只有头，无身体/手", "m_missing": "尚未渲染",
+ "m_replay": "重播本行", "m_copy": "复制本行链接", "m_one_sec": "1 秒 · 24fps", "m_peak": "峰值帧",
  "lab_kicker": "03 / the atlas", "lab_title": "52 组 · 三张脸 · 可调速",
  "lab_sub": "选情绪或来源；下方三列同步。底部播放条控制速度、帧和时间轴；点卡片放大。",
  "f_src": "来源", "f_view": "视图", "f_all": "全部", "f_video": "动画", "f_still": "静帧", "f_random": "随机一组", "f_copy": "复制当前链接",
  "reel_open": "单独打开 →",
- "contents_kicker": "04 / what's inside", "contents_title": "仓库内容",
+ "contents_kicker": "05 / what's inside", "contents_title": "仓库内容",
  "contents_sub": "演示媒体已经包含；模型文件也在 assets/，可以直接重渲。",
  "th_path": "路径", "th_desc": "内容",
  "c1d": "55 条组合记录（52 条可渲），中英字段、AU 键、来源、备注。",
@@ -43,14 +53,14 @@ STR = {
  "c6d": "两套 avatar 的基础键静帧与联系表。",
  "c7d": "数据生成、渲染、合成、建站脚本。",
  "c8d": "三套 GLB、贴图，以及 vendor 的 three.js；来源见 NOTICE.md。",
- "run_kicker": "05 / run it", "run_title": "怎么跑",
+ "run_kicker": "06 / run it", "run_title": "怎么跑",
  "run_sub": "页面不需要构建；Live 3D 需要本地服务器或 Pages（浏览器不允许 file:// 加载模块）。重新渲染需要 Blender 5.x、Python 3 和 ffmpeg。",
  "run_page": "预览页面", "run_build": "重新生成页面", "run_render": "重新渲染（示例）",
- "ext_kicker": "06 / extend it", "ext_title": "怎么加东西",
+ "ext_kicker": "07 / extend it", "ext_title": "怎么加东西",
  "x1t": "加一个模型", "x1d": "放入带 ARKit/OCulus 命名的 GLB，登记到脚本；键名同时支持 <code>mouthSmile_L</code> 与 <code>mouthSmileLeft</code> 两种写法。表情键分散在多个网格时会自动跨网格同步。",
  "x2t": "加一套编码", "x2d": "在 <code>data/combos.json</code> 增加 source / combo / noteZh / noteEn，重渲后页面会自动出现。当前 3 个不可渲组合（含 AU38/40）会在数据里标 <code>rendered:false</code>。",
  "schema": "数据形状",
- "notes_kicker": "07 / notes", "notes_title": "使用前知道这几件事",
+ "notes_kicker": "08 / notes", "notes_title": "使用前知道这几件事",
  "n1": "三张脸都是合成/虚拟角色，不对应真实人物。",
  "n2": "强度统一 0.7、1 秒放慢；真实微表情约 0.1–0.3、0.1–0.5 秒。",
  "n3": "这是编码可视化，不是测谎器或诊断工具；Bond & DePaulo (2006) 的 54% 是常用基线。",
@@ -63,7 +73,7 @@ STR = {
 },
 "en": {
  "brand_sub": "nonverbal lab · v0.1",
- "nav_atlas": "Atlas", "nav_live": "Live", "nav_use": "Use", "nav_contents": "Contents", "nav_run": "Run", "nav_extend": "Extend", "nav_license": "License",
+ "nav_atlas": "Atlas", "nav_moves": "Moves", "nav_live": "Live", "nav_use": "Use", "nav_contents": "Contents", "nav_run": "Run", "nav_extend": "Extend", "nav_license": "License",
  "eyebrow": "OPEN-SOURCE · REPRODUCIBLE",
  "title_sub": "AU & micro-expression atlas",
  "lede": "52 AU combinations from <b>CASME II</b>, <b>FACS/EMFACS</b> and the <b>MELAB</b> guide, rendered on three different faces. Browse by emotion, compare three models side by side, and scrub from <b>0.1–1×</b> frame by frame. Data, clips, models and render scripts are all in the repo.",
@@ -82,11 +92,16 @@ STR = {
  "live_head": "Head / neck", "live_gaze": "Gaze", "live_yaw": "Yaw", "live_pitch": "Pitch", "live_pose_reset": "Reset pose",
  "live_loading": "Loading model…", "live_ready": "Ready", "live_error": "Model failed to load — check the network or assets/ path",
  "hero_cap": "Avaturn · happiness", "license_title": "License", "live_badge": "REAL-TIME · WEBGL", "live_hint": "Drag to orbit", "live_note": "Real-time weights write directly into the GLB morph targets; 0–1 continuous. Head, neck and gaze rotate the Mixamo bones (facecap has only a head; its eyes rotate separately). Pulse only demonstrates the rise and fall; it does not change your target intensity.",
+ "moves_kicker": "04 / micro-movements", "moves_title": "Micro-movement atlas",
+ "moves_sub": "17 movements, 45 clips: 11 head/gaze on all three models and 6 arm/hand on the two avatars; one-second loops, 0.1–1× speed and frame stepping.",
+ "mg_all": "All", "mg_head": "Head", "mg_gaze": "Gaze", "mg_arm": "Arm", "mg_hand": "Hand",
+ "m_src": "Source", "m_view": "View", "m_clip": "Clips", "m_still": "Stills", "m_no_body": "Head-only model: no body or hands", "m_missing": "Not rendered yet",
+ "m_replay": "Replay row", "m_copy": "Copy row link", "m_one_sec": "1 s · 24fps", "m_peak": "Peak frame",
  "lab_kicker": "03 / the atlas", "lab_title": "52 combinations · three faces · adjustable speed",
  "lab_sub": "Pick an emotion or source; the three columns play in sync. The bottom bar controls speed, frames and the shared timeline. Click a card to enlarge.",
  "f_src": "Source", "f_view": "View", "f_all": "All", "f_video": "Clips", "f_still": "Stills", "f_random": "Random", "f_copy": "Copy link",
  "reel_open": "Open video →",
- "contents_kicker": "04 / what's inside", "contents_title": "Repository contents",
+ "contents_kicker": "05 / what's inside", "contents_title": "Repository contents",
  "contents_sub": "Demo media is included, and the model files are in assets/ — so you can re-render immediately.",
  "th_path": "Path", "th_desc": "Contents",
  "c1d": "55 combination records (52 renderable) with bilingual fields, AU keys, source and notes.",
@@ -97,14 +112,14 @@ STR = {
  "c6d": "Base-key stills and contact sheets for the two avatars.",
  "c7d": "Data, render, compose and site-build scripts.",
  "c8d": "Three GLBs, textures, and the vendored three.js; provenance in NOTICE.md.",
- "run_kicker": "05 / run it", "run_title": "Run it",
+ "run_kicker": "06 / run it", "run_title": "Run it",
  "run_sub": "The page needs no build. Live 3D needs a local server or Pages (browsers block module imports from file://). Re-rendering needs Blender 5.x, Python 3 and ffmpeg.",
  "run_page": "Preview the page", "run_build": "Rebuild the page", "run_render": "Re-render (example)",
- "ext_kicker": "06 / extend it", "ext_title": "Extend it",
+ "ext_kicker": "07 / extend it", "ext_title": "Extend it",
  "x1t": "Add a model", "x1d": "Drop in a GLB with ARKit/Oculus names and register it. Both <code>mouthSmile_L</code> and <code>mouthSmileLeft</code> naming schemes are supported; keys spread over multiple meshes are applied across all of them.",
  "x2t": "Add an encoding", "x2d": "Add source / combo / noteZh / noteEn to <code>data/combos.json</code>, re-render, and the page picks it up. The three non-renderable combos (AU38/40) are kept with <code>rendered:false</code>.",
  "schema": "Data shape",
- "notes_kicker": "07 / notes", "notes_title": "A few things to know",
+ "notes_kicker": "08 / notes", "notes_title": "A few things to know",
  "n1": "All three faces are synthetic/virtual characters; none corresponds to a real person.",
  "n2": "Intensity is fixed at 0.7 and slowed to 1 s; real micro-expressions are roughly 0.1–0.3 intensity and 0.1–0.5 s.",
  "n3": "This is an encoding visualisation, not a lie detector or diagnostic tool. Bond & DePaulo (2006) put lie-detection accuracy at 54%.",
@@ -169,6 +184,13 @@ h2{font-size:25px;margin:0 0 8px}
 .card video,.card img{width:100%;display:block;background:#050608}
 .card .dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:1px}
 .card.fac .dot{background:#a7aebb}.card.ava .dot{background:var(--amber)}.card.avs .dot{background:var(--blue)}
+.card.off{background:#0b0d12;border-style:dashed;cursor:default}
+.card.off .offbody{min-height:270px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:#5f6875;font-size:12px;line-height:1.6}
+.mbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 11px;margin:0 0 12px}
+.mbar button{background:#171b22;border:1px solid #2a303b;color:#d3d9e3;border-radius:9px;padding:6px 9px;font-size:12px;cursor:pointer;font-family:inherit}
+.mbar button.primary{background:var(--blue);border-color:var(--blue);color:#08090c;font-weight:650}
+.mbar input[type=range]{accent-color:var(--blue)}
+.mbar label,.mbar .pb-time{font-family:Menlo,monospace;font-size:11px;color:#aeb6c4}
 .empty{color:var(--dim);padding:46px 0;text-align:center}
 .reelWrap{margin-bottom:18px;display:none}.reelWrap video{width:100%;border:1px solid var(--line);border-radius:14px;background:#000}
 .reelLbl{color:var(--dim);font-size:12px;margin-bottom:6px;display:flex;justify-content:space-between}
@@ -242,7 +264,7 @@ h2{font-size:28px}
 <body>
 <div class="nav">
   <div class="brand">Nonverbal Lab <small data-i18n="brand_sub">非言语实验室 · v0.1</small></div>
-  <nav><a href="#live" data-i18n="nav_live">实时</a><a href="#lab" data-i18n="nav_atlas">图谱</a><a href="#use" data-i18n="nav_use">用法</a><a href="#contents" data-i18n="nav_contents">内容</a><a href="#run" data-i18n="nav_run">运行</a><a href="#extend" data-i18n="nav_extend">扩展</a><a href="#license" data-i18n="nav_license">许可</a><a href="https://github.com/Tygors/nonverbal-lab" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav><a href="#live" data-i18n="nav_live">实时</a><a href="#lab" data-i18n="nav_atlas">图谱</a><a href="#moves" data-i18n="nav_moves">微动作</a><a href="#use" data-i18n="nav_use">用法</a><a href="#contents" data-i18n="nav_contents">内容</a><a href="#run" data-i18n="nav_run">运行</a><a href="#extend" data-i18n="nav_extend">扩展</a><a href="#license" data-i18n="nav_license">许可</a><a href="https://github.com/Tygors/nonverbal-lab" target="_blank" rel="noopener">GitHub</a></nav>
   <button class="lang" id="langBtn">EN</button>
 </div>
 <main>
@@ -331,6 +353,31 @@ h2{font-size:28px}
   <div id="grid"></div>
 </section>
 
+<section id="moves">
+  <div class="kicker" data-i18n="moves_kicker">03 / micro-movements</div><h2 data-i18n="moves_title">微动作图谱</h2><p class="sub" data-i18n="moves_sub"></p>
+  <div class="lab-tools">
+    <div class="toolbar" id="mgroups"></div>
+    <div class="toolbar" id="msources">
+      <span class="src" data-i18n="m_src">来源</span>
+      <span id="msrcDyn" style="display:inline-flex;gap:8px;flex-wrap:wrap"></span>
+      <span class="sep"></span><span class="src" data-i18n="m_view">视图</span>
+      <button class="chip" data-mmode="video" data-i18n="m_clip">动画</button>
+      <button class="chip" data-mmode="still" data-i18n="m_still">静帧</button>
+    </div>
+  </div>
+  <div class="mbar">
+    <button id="mPlay" class="primary" data-i18n="pb_play">暂停</button>
+    <button id="mPrev" data-i18n="pb_prev">−1 帧</button>
+    <button id="mNext" data-i18n="pb_next">+1 帧</button>
+    <div class="pb-time" id="mFrameLbl">00 / 24</div>
+    <input id="mFrame" class="grow" type="range" min="0" max="23" step="1" value="0">
+    <div class="speed"><label data-i18n="pb_speed">速度</label><input id="mSpeed" type="range" min="10" max="100" step="5" value="50"><span class="pb-time" id="mSpeedLbl">0.50×</span></div>
+    <button id="mLoop" data-i18n="pb_loop">循环</button>
+    <button id="mSync" data-i18n="pb_sync">同步</button>
+  </div>
+  <div id="mgrid"></div>
+</section>
+
 
 
 <section id="contents">
@@ -390,7 +437,7 @@ python3 scripts/compose.py</pre></div>
   </div>
 </section>
 
-<footer><div data-i18n="footer1">Nonverbal Lab · v0.1 · 2026-11</div><div data-i18n="footer2"></div><div><a href="https://github.com/Tygors/nonverbal-lab">GitHub</a> · <a href="https://tygors.github.io/nonverbal-lab/">GitHub Pages</a></div></footer>
+<footer><div data-i18n="footer1">Nonverbal Lab · v0.2 · 2026-11</div><div data-i18n="footer2"></div><div><a href="https://github.com/Tygors/nonverbal-lab">GitHub</a> · <a href="https://tygors.github.io/nonverbal-lab/">GitHub Pages</a></div></footer>
 </main>
 
 <div class="playbar" id="playbar">
@@ -413,7 +460,9 @@ python3 scripts/compose.py</pre></div>
 <script>
 const STR=__STR__;
 const DATA=__DATA__, EMOS=__EMOS__, MODELS=__MODELS__;
+const MOVES=__MOVES__, MGROUPS=__MGROUPS__, MSOURCES=__MSOPS__, MMODELS=__MMODELS__;
 const SRC_COLOR={casme2:'#6e8bff',melab:'#e5b567',facs:'#82c8a0'};
+const MSRC_COLOR={ma52:'#82c8a0',mumin:'#e5b567',mcneill:'#6e8bff'};
 let LANG='zh';
 try{LANG=localStorage.getItem('atlas-lang-v2')||'en';}catch(e){}
 {const q=new URLSearchParams(location.search);if(q.get('lang')==='zh'||q.get('lang')==='en')LANG=q.get('lang');}
@@ -436,7 +485,7 @@ function applyLang(){
  document.querySelectorAll('[data-i18n]').forEach(e=>{e.innerHTML=t(e.dataset.i18n);});
  document.getElementById('langBtn').textContent=LANG==='zh'?'EN':'中文';
  try{localStorage.setItem('atlas-lang-v2',LANG);}catch(e){}
- buildChips(); fillLiveCombos(); render();
+ buildChips(); fillLiveCombos(); render(); buildMoveChips(); renderMoves(); updateMBar();
 }
 function bind(v,src,poster){v.muted=true;v.loop=state.loop;v.playsInline=true;v.preload='none';if(poster)v.poster=poster;v.dataset.src=src;
  v.addEventListener('loadeddata',()=>{v.playbackRate=state.speed;try{v.currentTime=state.frame/24;}catch(e){}if(state.playing)v.play().catch(()=>{});});}
@@ -518,15 +567,99 @@ document.getElementById('syncBtn').onclick=()=>{setAllFrame(0,false);if(state.pl
 function setHash(combo){const p=new URLSearchParams();p.set('emo',state.emo);p.set('src',state.src);p.set('mode',state.mode);if(combo)p.set('combo',combo);history.replaceState(null,'','#'+p.toString());}
 function copyLink(combo){setHash(combo);const url=location.href;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>toast(url));}
 function toast(x){const n=document.getElementById('toast');n.textContent=x;n.classList.add('show');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('show'),1800);}
-function init(){const p=new URLSearchParams(location.hash.slice(1));if(p.get('emo'))state.emo=p.get('emo');if(p.get('src'))state.src=p.get('src');if(p.get('mode')==='still')state.mode='still';const combo=p.get('combo');speedRange.value=Math.round(state.speed*100);applyLang();if(combo){setTimeout(()=>{const row=document.getElementById('row-'+combo);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500);}},120);}requestAnimationFrame(tick);}
+function init(){const p=new URLSearchParams(location.hash.slice(1));if(p.get('emo'))state.emo=p.get('emo');if(p.get('src'))state.src=p.get('src');if(p.get('mode')==='still')state.mode='still';if(p.get('mgroup'))mstate.group=p.get('mgroup');if(p.get('msrc'))mstate.src=p.get('msrc');if(p.get('mmode')==='still')mstate.mode='still';const combo=p.get('combo'),move=p.get('move');speedRange.value=Math.round(state.speed*100);document.getElementById('mSpeed').value=Math.round(mstate.speed*100);applyLang();if(combo){setTimeout(()=>{const row=document.getElementById('row-'+combo);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500);}},120);}if(move){setTimeout(()=>{const row=document.getElementById('mrow-'+move);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500);}},140);}requestAnimationFrame(tick);requestAnimationFrame(mTick);}
 function tick(){const v=visible.find(x=>!x.paused&&x.readyState>=2);if(v){const f=Math.min(23,Math.floor(v.currentTime*24));if(f!==state.frame){state.frame=f;frameRange.value=f;frameLbl.textContent=fmt(f);}}requestAnimationFrame(tick);}
 window.addEventListener('keydown',e=>{if(dlg.open)return;if(e.code==='Space'){e.preventDefault();setPlaying(!state.playing);}if(e.code==='ArrowLeft'){e.preventDefault();setAllFrame(state.frame-1);}if(e.code==='ArrowRight'){e.preventDefault();setAllFrame(state.frame+1);}if(e.key==='r'||e.key==='R'){setAllFrame(0,false);if(state.playing)setPlaying(true);}});
 {const q=new URLSearchParams(location.search);if(q.get('only')==='live'){document.querySelectorAll('section:not(#live)').forEach(e=>e.style.display='none');const h=document.querySelector('.hero');if(h)h.style.display='none';document.body.style.paddingBottom='0';}
-if(q.get('only')==='lab'){document.querySelectorAll('section:not(#lab)').forEach(e=>e.style.display='none');const h=document.querySelector('.hero');if(h)h.style.display='none';document.body.style.paddingBottom='0';}}
+if(q.get('only')==='lab'){document.querySelectorAll('section:not(#lab)').forEach(e=>e.style.display='none');const h=document.querySelector('.hero');if(h)h.style.display='none';document.body.style.paddingBottom='0';}
+if(q.get('only')==='moves'){document.querySelectorAll('section:not(#moves)').forEach(e=>e.style.display='none');const h=document.querySelector('.hero');if(h)h.style.display='none';document.body.style.paddingBottom='0';}}
 window.addEventListener('error',e=>{const st=document.getElementById('liveStatus');if(st)st.textContent='JS error: '+(e.message||'unknown');});
 window.addEventListener('unhandledrejection',e=>{const st=document.getElementById('liveStatus');if(st)st.textContent='Load error: '+((e.reason&&e.reason.message)||e.reason||'');});
 setTimeout(()=>{const st=document.getElementById('liveStatus');if(st&&(st.textContent.indexOf('加载模型')===0||st.textContent.indexOf('Loading')===0)){st.textContent=(document.documentElement.lang==='zh-CN')?'加载超时：检查网络或 WebGL':'Load timeout: check network or WebGL';}},9000);
 {const lab=document.getElementById('lab'); if(lab) new IntersectionObserver(es=>{labVisible=es[0].isIntersecting;updateBars();},{threshold:0.03}).observe(lab);}
+/* ---------- micro-movement atlas ---------- */
+const mstate={group:'all',src:'all',mode:'video',speed:0.5,playing:true,loop:true,frame:0};
+const mgrid=document.getElementById('mgrid');
+let moveVisible=[];
+window.ATLAS_MOVES=MOVES;
+const mtx=(d,k)=>d[k+(LANG==='zh'?'Zh':'En')]||d[k+'Zh']||d[k];
+const mfmt=f=>String(f).padStart(2,'0')+' / 24';
+const mSourceColor=k=>MSRC_COLOR[k]||'#8a93a2';
+const mSourceLabel=k=>{const s=MSOURCES.find(x=>x.key===k)||{};return LANG==='zh'?(s.zh||k):(s.en||k);};
+function mFiltered(){return MOVES.filter(d=>d.show!==false&&(mstate.group==='all'||d.group===mstate.group)&&(mstate.src==='all'||d.source===mstate.src));}
+function mBind(v,src,poster){v.muted=true;v.loop=mstate.loop;v.playsInline=true;v.preload='none';if(poster)v.poster=poster;v.dataset.src=src;
+ v.addEventListener('loadeddata',()=>{v.playbackRate=mstate.speed;try{v.currentTime=mstate.frame/24;}catch(e){}if(mstate.playing)v.play().catch(()=>{});});}
+function mHydrate(v){if(v.dataset.src&&!v.src){v.src=v.dataset.src;v.load();}}
+function renderMoves(){
+ mgrid.innerHTML='';moveVisible=[];
+ const list=mFiltered();
+ if(!list.length){mgrid.appendChild(el('div','empty',t('empty')));updateMBar();return;}
+ for(const d of list){
+  const row=el('div','row');row.id='mrow-'+d.slug;
+  const meta=el('div','meta');meta.appendChild(el('div','combo',mtx(d,'label')));
+  const s=el('div','src',mSourceLabel(d.source));s.style.color=mSourceColor(d.source);meta.appendChild(s);
+  meta.appendChild(el('div','note',mtx(d,'definition')));
+  const mini=el('div','mini');
+  const rp=el('button','',t('m_replay'));rp.onclick=()=>{mSetAllFrame(0,false);if(mstate.playing)mSetPlaying(true);row.querySelectorAll('video').forEach(v=>{mHydrate(v);try{v.currentTime=0;}catch(e){}v.play().catch(()=>{});});};
+  const cp=el('button','',t('m_copy'));cp.onclick=()=>mCopyLink(d.slug);
+  mini.appendChild(rp);mini.appendChild(cp);meta.appendChild(mini);row.appendChild(meta);
+  for(const m of MMODELS){
+   const cls=m.key==='facecap'?'fac':m.key==='avaturn'?'ava':'avs';
+   const ok=!!d.support[m.key]&&(!d.rendered||d.rendered[m.key]!==false);
+   const card=el('div','card '+cls+(ok?'':' off'));
+   const h=el('div','h');const left=el('span');left.appendChild(el('span','dot'));left.appendChild(document.createTextNode(m.key));
+   h.appendChild(left);h.appendChild(el('span','',mstate.mode==='video'?t('m_one_sec'):t('m_peak')));card.appendChild(h);
+   if(!ok){card.appendChild(el('div','offbody',d.support[m.key]?t('m_missing'):t('m_no_body')));}
+   else if(mstate.mode==='video'){
+    const v=document.createElement('video');mBind(v,'media/move/clips/'+m.key+'/'+d.group+'/'+d.slug+'.mp4','media/move/stills/'+m.key+'/'+d.group+'/'+d.slug+'.webp');card.appendChild(v);moveVisible.push(v);
+    card.onclick=()=>{if(v.paused)v.play().catch(()=>{});else v.pause();};
+   } else {
+    const im=el('img');im.loading='lazy';im.src='media/move/stills/'+m.key+'/'+d.group+'/'+d.slug+'.webp';im.alt=m.key;card.appendChild(im);
+   }
+   row.appendChild(card);
+  }
+  mgrid.appendChild(row);
+ }
+ const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.querySelectorAll('video[data-src]').forEach(mHydrate);io.unobserve(e.target);}}},{rootMargin:'800px'});
+ mgrid.querySelectorAll('.row').forEach(r=>io.observe(r));
+ updateMBar();
+}
+function updateMBar(){
+ const lbl=document.getElementById('mFrameLbl');if(!lbl)return;
+ lbl.textContent=mfmt(mstate.frame);document.getElementById('mFrame').value=mstate.frame;
+ document.getElementById('mSpeedLbl').textContent=mstate.speed.toFixed(2)+'×';
+ document.getElementById('mPlay').textContent=mstate.playing?t('pb_play'):t('pb_pause');
+ document.getElementById('mLoop').textContent=t('pb_loop')+'：'+(mstate.loop?t('pb_on'):t('pb_off'));
+}
+function mSetAllFrame(f,pause=true){mstate.frame=Math.max(0,Math.min(23,f));if(pause)mSetPlaying(false);for(const v of moveVisible){mHydrate(v);try{v.currentTime=mstate.frame/24;}catch(e){}}updateMBar();}
+function mSetPlaying(on){mstate.playing=on;for(const v of moveVisible){if(on)v.play().catch(()=>{});else v.pause();}updateMBar();}
+function mApplySpeed(){for(const v of moveVisible)v.playbackRate=mstate.speed;updateMBar();}
+function mSyncChips(k,v){document.querySelectorAll('[data-'+k+']').forEach(x=>x.classList.toggle('active',x.dataset[k]===v));}
+function buildMoveChips(){
+ const bar=document.getElementById('mgroups');bar.innerHTML='';
+ const shown=MOVES.filter(d=>d.show!==false);
+ const all=el('button','chip',(LANG==='zh'?'全部 ':'All ')+shown.length);all.dataset.mgroup='all';
+ all.onclick=()=>{mstate.group='all';mSyncChips('mgroup','all');renderMoves();mSetHash();};bar.appendChild(all);
+ for(const g of MGROUPS){const n=shown.filter(d=>d.group===g.key).length;if(!n)continue;const b=el('button','chip',(LANG==='zh'?g.zh:g.en)+' '+n);b.dataset.mgroup=g.key;
+  b.onclick=()=>{mstate.group=g.key;mSyncChips('mgroup',g.key);renderMoves();mSetHash();};bar.appendChild(b);}
+ const holder=document.getElementById('msrcDyn');holder.innerHTML='';
+ const sa=el('button','chip',(LANG==='zh'?'全部':'All'));sa.dataset.msrc='all';
+ sa.onclick=()=>{mstate.src='all';mSyncChips('msrc','all');renderMoves();mSetHash();};holder.appendChild(sa);
+ for(const s of MSOURCES){const b=el('button','chip',LANG==='zh'?s.zh:s.en);b.dataset.msrc=s.key;
+  b.onclick=()=>{mstate.src=s.key;mSyncChips('msrc',s.key);renderMoves();mSetHash();};holder.appendChild(b);}
+ mSyncChips('mgroup',mstate.group);mSyncChips('msrc',mstate.src);mSyncChips('mmode',mstate.mode);
+}
+document.querySelectorAll('[data-mmode]').forEach(b=>b.onclick=()=>{mstate.mode=b.dataset.mmode;mSyncChips('mmode',mstate.mode);renderMoves();mSetHash();});
+document.getElementById('mPlay').onclick=()=>mSetPlaying(!mstate.playing);
+document.getElementById('mPrev').onclick=()=>mSetAllFrame(mstate.frame-1);
+document.getElementById('mNext').onclick=()=>mSetAllFrame(mstate.frame+1);
+document.getElementById('mFrame').oninput=()=>mSetAllFrame(parseInt(document.getElementById('mFrame').value,10));
+document.getElementById('mSpeed').oninput=()=>{mstate.speed=parseInt(document.getElementById('mSpeed').value,10)/100;mApplySpeed();};
+document.getElementById('mLoop').onclick=()=>{mstate.loop=!mstate.loop;for(const v of moveVisible)v.loop=mstate.loop;updateMBar();};
+document.getElementById('mSync').onclick=()=>{mSetAllFrame(0,false);if(mstate.playing)mSetPlaying(true);};
+function mSetHash(slug){const p=new URLSearchParams();p.set('mgroup',mstate.group);p.set('msrc',mstate.src);p.set('mmode',mstate.mode);if(slug)p.set('move',slug);history.replaceState(null,'','#'+p.toString());}
+function mCopyLink(slug){mSetHash(slug);const url=location.href;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>toast(url));}
+function mTick(){const v=moveVisible.find(x=>!x.paused&&x.readyState>=2);if(v){const f=Math.min(23,Math.floor(v.currentTime*24));if(f!==mstate.frame){mstate.frame=f;document.getElementById('mFrame').value=f;document.getElementById('mFrameLbl').textContent=mfmt(f);}}requestAnimationFrame(mTick);}
 init();
 </script>
 
@@ -697,7 +830,9 @@ loadModel(startModel).catch(e=>{console.error(e);setStatus(S().live_error||'Load
 </html>"""
 
 html = (TEMPLATE.replace("__STR__", json.dumps(STR, ensure_ascii=False))
-        .replace("__DATA__", combos).replace("__EMOS__", emos).replace("__MODELS__", models))
+        .replace("__DATA__", combos).replace("__EMOS__", emos).replace("__MODELS__", models)
+        .replace("__MOVES__", moves).replace("__MGROUPS__", mgroups)
+        .replace("__MSOPS__", msources).replace("__MMODELS__", mmodels))
 p = os.path.join(ROOT, "index.html")
 with open(p, "w") as f:
     f.write(html)

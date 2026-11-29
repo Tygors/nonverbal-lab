@@ -1,6 +1,6 @@
 # Nonverbal Lab
 
-**Open tools and atlases for facial action units, micro-expressions and movement. The first release is an AU & micro-expression atlas: 52 combinations from CASME II, FACS/EMFACS and the MELAB guide, rendered on three different faces. Browse, compare, slow down, step through, and reuse the data and pipeline.**
+**Open tools and atlases for facial action units, micro-expressions and movement. The first atlas is 52 AU combinations from CASME II, FACS/EMFACS and the MELAB guide, rendered on three different faces. A second atlas adds head/gaze and arm/hand micro-movements. Browse, compare, slow down, step through, and reuse the data and pipeline.**
 
 [中文说明](README.zh-CN.md) · **Live:** <https://tygors.github.io/nonverbal-lab/> · **Repo:** <https://github.com/Tygors/nonverbal-lab>
 
@@ -9,9 +9,10 @@
 ## What's inside
 
 - **156 one-second clips** — 52 combinations × 3 models (`facecap`, `Avaturn`, `AvatarSDK`), 24 fps, 600×734, no baked-in labels.
-- **A bilingual interactive page** — filter by emotion or source, compare three faces in sync, scrub from 0.1–1×, step frame by frame, copy a permalink.
+- **45 micro-movement clips** — 11 head/gaze movements × 3 models and 6 arm/hand movements × 2 avatars, 1 second at 24 fps. Facecap has no body, so its arm cells are shown as a disabled tile.
+- **A bilingual interactive page** — filter by emotion/body part or source, compare three faces in sync, scrub from 0.1–1×, step frame by frame, copy a permalink.
 - **A live 3D viewer** — load any of the three GLBs, pick a combination, and drag intensity from 0–1 in real time; Pulse runs a one-second rise and fall.
-- **Data** — `data/combos.json` (55 records, 52 renderable, bilingual fields + AU keys) and `data/au_map.json`.
+- **Data** — `data/combos.json` (55 records, 52 renderable, bilingual fields + AU keys), `data/au_map.json` and `data/movements.json` (17 movement definitions with per-model support and motion channels).
 - **Models** — the three GLBs and facecap texture in `assets/`, so you can re-render immediately.
 - **Scripts** — Blender renderers, ffmpeg compositor, page generator.
 
@@ -35,19 +36,24 @@ The page is English by default; switch to 中文 in the top-right corner. The ch
 | **Compare** | The same AU set and intensity on three faces, played in sync. |
 | **Slow down** | 0.1–1× playback, ±1 frame, a shared timeline. Micro-expressions last 0.1–0.5 s; this is the point. |
 | **Pose** | Head, neck and gaze sliders drive the avatars' Mixamo bones directly; facecap has only a head, with eyes rotating separately. |
+| **Micro-movements** | Head/gaze on all three models and arm/hand on the two avatars; filter by body part or source and play the columns in sync. |
 | **Reuse** | JSON data, Blender scripts, ffmpeg compositing. Plug in your own model or encoding. |
 
 ![Live 3D viewer](screenshots/live_en.png)
 
 ![Atlas lab](screenshots/lab_en.png)
 
+![Micro-movement atlas](screenshots/moves_en.png)
+
 ## Repository layout
 
 ```
 data/combos.json        55 combination records (52 renderable), bilingual
 data/au_map.json        AU → ARKit key mapping
+data/movements.json     17 movement definitions, support matrix and motion channels
 media/clips/            156 clean 1-second MP4s (600×734), by model and emotion
 media/stills/           peak-frame WebP stills / video posters
+media/move/             45 micro-movement clips + stills (head/gaze + arm/hand)
 media/compare/          7 emotion comparison reels + all.mp4
 media/keys/             base-key stills for the two avatars
 media/sheets/           base-key and still-comparison sheets
@@ -71,6 +77,13 @@ blender -b -P scripts/render_avatar.py -- assets/avatarsdk.glb avatarsdk
 
 # Label, encode MP4s, stills, comparison reels
 python3 scripts/compose.py
+
+# Micro-movements (head/gaze on all three; arms/hands on the avatars)
+blender -b -P scripts/render_move.py -- --glb assets/facecap.glb --tag facecap --slug all
+blender -b -P scripts/render_move.py -- --glb assets/avaturn.glb --tag avaturn --slug all
+blender -b -P scripts/render_move.py -- --glb assets/avatarsdk.glb --tag avatarsdk --slug all
+python3 scripts/compose_move.py
+python3 scripts/build_move_data.py
 
 # Rebuild the page
 python3 scripts/build_data.py
@@ -103,6 +116,10 @@ Data shape:
 - **FACS / EMFACS** — Ekman & Friesen. Six prototype combinations; sets vary slightly by coding manual.
 - **MELAB simplified guide** — the AU → emotion table on the MELAB page, kept as a comparison source, not ground truth.
 - **ARKit blendshapes** — 52 movement descriptors, not emotions; Apple's documentation has no emotion labels.
+- **MA-52 micro-actions** — Guo et al. (2024), IEEE TCSVT, arXiv:2403.05234. 7 body-level / 52 action-level labels; used as a taxonomy only, no dataset media is redistributed.
+- **MUMIN** — Allwood et al. (2007). Head and gaze coding values; the atlas’s head/gaze labels follow this vocabulary.
+- **McNeill** — gesture types and phases (beat, deictic, iconic, metaphoric); used as a coding vocabulary for arm/hand movements.
+- **iMiGUE / SMG** — related micro-gesture datasets (CVPR 2021; IJCV 2023); cited for context, no media redistributed.
 
 ## Limitations
 
@@ -110,11 +127,15 @@ Data shape:
 - Intensity is fixed at **0.7** and slowed to 1 s. Real micro-expressions are roughly 0.1–0.3 intensity and 0.1–0.5 seconds.
 - This is an encoding visualisation, **not a lie detector or diagnostic tool**. Bond & DePaulo (2006) put lie-detection accuracy at 54%.
 - CASME II raw videos are not included and cannot be redistributed; the atlas only reproduces the published AU combinations.
+- Micro-movement media is rendered from the same three GLBs; MA-52, iMiGUE and SMG are cited as taxonomies only — no dataset video is redistributed.
+- Facecap has no body or hands, so it only appears in head/gaze rows. Arm and hand rows show a disabled tile for it.
+- Self-touch (touching the nose, covering the face, crossing arms), seated actions and prop actions need IK or scene setup and are not included yet.
 - Model/media licensing is documented in [NOTICE.md](NOTICE.md). Verify before commercial use.
 
 ## Roadmap
 
-- A micro-movement atlas: hand and posture micro-movements using the avatars' Mixamo rigs. Head, neck and gaze are already adjustable in Live 3D.
+- Self-touch and seated movements: build an arm IK prototype (hand target, elbow pole, face/chest colliders) before adding MA-52 E/F/G classes.
+- More body and hand actions from the safe FK set, plus AU × movement combinations on one timeline.
 - More encodings and models, plus AU mapping/visualisation tools.
 - Keep the same data-first shape: JSON records in, rendered clips and a browsable page out.
 

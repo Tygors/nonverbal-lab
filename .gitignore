@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 media/_raw/
+media/_raw_move/
 *.blend1
 
 local/

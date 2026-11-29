@@ -57,6 +57,31 @@ The page writes blendshape weights directly, but head, neck and gaze are driven 
 
 World-space rotation axes are mapped into each bone's parent space at rest, then composed with the stored rest quaternion. A head slider splits its angle between neck and head (40/60) for a natural turn; a reset returns every driven bone to its exact rest pose.
 
+## Micro-movement atlas
+
+The movement atlas uses the same 1-second / 24 fps timing and 600×734 output, but drives bones instead of blendshapes. Motion is stored in `data/movements.json` as semantic channels sampled over normalized time:
+
+| Channel | Meaning | Units |
+|---|---|---|
+| `headPitch / headYaw / headRoll` | head orientation | degrees |
+| `neckShare` | fraction of head rotation given to the neck | 0–1 |
+| `gazeYaw / gazePitch` | eye direction | degrees |
+| `blink` | eyelid closure | 0–1 |
+| `armRaise / armAbduct` | shoulder forward raise / sideways lift | degrees |
+| `elbowBend / elbowFwd` | elbow in the frontal / sagittal plane | degrees |
+| `wristRoll` | hand twist along the forearm | degrees |
+| `fingerCurl / thumbCurl / indexCurl` | finger closure | 0–1 |
+
+The renderer (`scripts/render_move.py`) maps each channel to Blender world axes (X pitch, Y roll/arm swing, Z yaw/twist), converts the axis into the bone's current parent space and pre-multiplies a quaternion. Bones are applied parent-first, so a head turn on `Neck`/`Head`, an arm on `Arm`/`ForeArm`/`Hand`, and finger chains compose naturally. The script resets every driven bone each frame, so clips do not accumulate drift.
+
+Model support:
+
+- **facecap** — `grp_transform` for the whole head and `grp_eyeLeft/Right` for gaze. It has no neck or body; the site shows a disabled “no body” tile in arm/hand rows.
+- **Avaturn** — `Head` + `Neck`, `Left/RightArm/ForeArm/Hand`, 3-segment fingers.
+- **AvatarSDK** — `Head` + `Neck1`, 4-segment fingers.
+
+The two avatars’ eye bones pivot above and behind the eyeball, so gaze is driven by `eyeLookUp/Down/In/Out` morphs instead. Arm clips start from a base `armLower` pose (~62°) because the GLB rest pose is a T-pose. Arm/hand clips use a three-quarter side camera so forward reaches and finger shapes stay readable.
+
 ## Reducing to a compact key set
 
 Each combination is a flat dictionary of blendshape weights. When two AUs write the same key (for example AU25 and AU26 both use `jawOpen`), the maximum weight wins. This is why `AU25+26` behaves like a jaw opening rather than a separate “lips part” state.
@@ -73,6 +98,13 @@ blender -b -P scripts/render_avatar.py -- assets/avaturn.glb avaturn
 blender -b -P scripts/render_avatar.py -- assets/avatarsdk.glb avatarsdk
 python3 scripts/compose.py
 python3 scripts/build_data.py
+
+# micro-movements
+blender -b -P scripts/render_move.py -- --glb assets/facecap.glb --tag facecap --slug all
+blender -b -P scripts/render_move.py -- --glb assets/avaturn.glb --tag avaturn --slug all
+blender -b -P scripts/render_move.py -- --glb assets/avatarsdk.glb --tag avatarsdk --slug all
+python3 scripts/compose_move.py
+python3 scripts/build_move_data.py
 python3 scripts/build_site.py
 ```
 
