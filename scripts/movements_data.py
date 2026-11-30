@@ -9,7 +9,6 @@ GROUPS = [
     {"key": "gaze", "zh": "视线", "en": "Gaze"},
     {"key": "arm", "zh": "手臂", "en": "Arm"},
     {"key": "hand", "zh": "手指", "en": "Hand"},
-    {"key": "self", "zh": "自触", "en": "Self-touch"},
 ]
 
 SOURCES = [
@@ -258,37 +257,6 @@ MOVES = [
             "indexCurl": P((0, 0), (0.25, 0), (0.4, 0.55), (0.55, 0.1), (0.7, 0.55), (0.85, 0), (1, 0)),
         }},
     },
-    # ---------- single-hand self-touch: avatars only, IK ----------
-    {
-        "slug": "self_touch_nose", "group": "self", "source": "ma52",
-        "labelZh": "摸鼻", "labelEn": "Touch nose",
-        "definitionZh": "一只手抬到鼻侧轻触；MA-52 头手动作 F1，使用 IK。",
-        "definitionEn": "One hand rises to touch the side of the nose; MA-52 head-hand action F1, driven by IK.",
-        "framing": "bust", "support": {"facecap": False, "avaturn": True, "avatarsdk": True},
-        "peakFrame": 12,
-        "ik": {"hand": "right", "target": "nose", "poleAngle": 180, "handRot": [["x", 90], ["y", 180]], "curl": {"index": 0, "middle": 0.7, "ring": 0.7, "pinky": 0.7, "thumb": 0.4}},
-        "spec": {"base": {}, "channels": {}},
-    },
-    {
-        "slug": "self_cover_mouth", "group": "self", "source": "ma52",
-        "labelZh": "遮嘴", "labelEn": "Cover mouth",
-        "definitionZh": "一只手横过来遮住嘴部；MA-52 头手动作 F9，使用 IK。",
-        "definitionEn": "One hand moves across and covers the mouth; MA-52 head-hand action F9, driven by IK.",
-        "framing": "bust", "support": {"facecap": False, "avaturn": True, "avatarsdk": True},
-        "peakFrame": 12,
-        "ik": {"hand": "right", "target": "mouth", "poleAngle": 180, "handRot": [["x", -90]]},
-        "spec": {"base": {}, "channels": {}},
-    },
-    {
-        "slug": "self_touch_chin", "group": "self", "source": "ma52",
-        "labelZh": "托腮", "labelEn": "Touch chin",
-        "definitionZh": "一只手抬到下巴/腮侧；MA-52 头手动作 F2，使用 IK。",
-        "definitionEn": "One hand rises to the chin/cheek; MA-52 head-hand action F2, driven by IK.",
-        "framing": "bust", "support": {"facecap": False, "avaturn": True, "avatarsdk": True},
-        "peakFrame": 12,
-        "ik": {"hand": "right", "target": "chin", "poleAngle": 180, "handRot": [["x", 75], ["y", 180]], "curl": {"middle": 0.35, "ring": 0.35, "pinky": 0.35, "thumb": 0.2}},
-        "spec": {"base": {}, "channels": {}},
-    },
 ]
 
 
@@ -311,9 +279,6 @@ def sample(pts, t):
 
 
 def peak_frame(move, n=24):
-    channels = move["spec"]["channels"]
-    if not any(isinstance(v, list) for v in channels.values()):
-        return max(1, n // 2)
     score_best, frame_best = -1.0, max(1, n // 2)
     for f in range(1, n + 1):
         t = (f - 1) / (n - 1)

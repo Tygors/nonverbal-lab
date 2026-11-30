@@ -77,15 +77,11 @@ The renderer (`scripts/render_move.py`) uses two kinds of rotation. Head, neck a
 
 Model support:
 
-- **facecap** — `grp_transform` for the whole head and `grp_eyeLeft/Right` for gaze. It has no neck or body; the site shows a disabled “no body” tile in arm/hand and self-touch rows.
+- **facecap** — `grp_transform` for the whole head and `grp_eyeLeft/Right` for gaze. It has no neck or body; the site shows a disabled “no body” tile in arm/hand rows.
 - **Avaturn** — `Head` + `Neck`, `Left/RightArm/ForeArm/Hand`, 3-segment fingers.
 - **AvatarSDK** — `Head` + `Neck1`, 4-segment fingers.
 
 The two avatars’ eye bones pivot above and behind the eyeball, so gaze is driven by `eyeLookUp/Down/In/Out` morphs instead. Arm clips start from a base `armLower` pose (~62°) because the GLB rest pose is a T-pose. Arm/hand clips use a three-quarter side camera so forward reaches and finger shapes stay readable.
-
-### Self-touch (IK)
-
-`scripts/render_move_ik.py` renders the single-hand self-touch clips. A two-bone IK constraint on the forearm follows a target empty; the target interpolates from the resting hand position to a face landmark derived from the head bounds and eye height. A pole empty below and in front of the shoulder keeps the elbow low, and `pole_angle=180` points it down/out. After the IK solve, hand-local rotations and per-finger curls orient the hand (nose: index up; mouth: flat hand; chin: relaxed hand). The idle arm is lowered procedurally. Facecap has no body, so these rows show a disabled tile.
 
 ## Reducing to a compact key set
 
@@ -108,8 +104,6 @@ python3 scripts/build_data.py
 blender -b -P scripts/render_move.py -- --glb assets/facecap.glb --tag facecap --slug all
 blender -b -P scripts/render_move.py -- --glb assets/avaturn.glb --tag avaturn --slug all
 blender -b -P scripts/render_move.py -- --glb assets/avatarsdk.glb --tag avatarsdk --slug all
-blender -b -P scripts/render_move_ik.py -- --glb assets/avaturn.glb --tag avaturn --slug all
-blender -b -P scripts/render_move_ik.py -- --glb assets/avatarsdk.glb --tag avatarsdk --slug all
 python3 scripts/compose_move.py
 python3 scripts/build_move_data.py
 python3 scripts/build_site.py

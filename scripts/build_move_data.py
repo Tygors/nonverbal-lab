@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import movements_data as MD
 
-STAGE_GROUPS = {"head", "gaze", "arm", "hand", "self"}
+STAGE_GROUPS = {"head", "gaze", "arm", "hand"}
 
 KNOWN_CHANNELS = {
     "headPitch", "headYaw", "headRoll", "neckShare",
@@ -48,7 +48,7 @@ def main():
         item = dict(m)
         item["duration"] = 1.0
         item["fps"] = 24
-        item["peakFrame"] = m.get("peakFrame", MD.peak_frame(m, n=24))
+        item["peakFrame"] = MD.peak_frame(m, n=24)
         rendered = {}
         for model in MD.MODELS:
             key = model["key"]
