@@ -7,14 +7,15 @@
 | `facecap_basecolor.png` | Base-colour texture for `facecap.glb` | extracted from the same three.js asset |
 | `avaturn.glb` | Female avatar, 72 face keys (ARKit + visemes), body/hair/outfit, Mixamo rig | met4citizen/TalkingHead |
 | `avatarsdk.glb` | Male avatar, 66 face keys (ARKit + visemes), body/hair/outfit, Mixamo rig | met4citizen/TalkingHead |
-| `vendor/` | three.js r160 ES modules for the live viewer (MIT; `vendor/LICENSE`) | three.js |
+
+The workbench installs three.js from npm; there is no vendored three.js copy in `assets/`.
 
 ## Replacing or adding a model
 
 1. Put a GLB in this folder.
 2. Use ARKit/Oculus blendshape names. Both `mouthSmile_L` and `mouthSmileLeft` are accepted.
-3. Register the model in `scripts/render_avatar.py` and `scripts/compose.py`.
-4. Render and compose.
+3. Register the model in the render scripts and `web/src/live/viewer.ts` (for Live 3D).
+4. Render, compose, and update the web data loaders if the model set changes.
 
 Face keys may be spread across several meshes (head, eyes, eyelashes, teeth, tongue). The renderer applies each key to every mesh that has it.
 

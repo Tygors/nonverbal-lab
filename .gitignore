@@ -8,3 +8,6 @@ media/_raw_move/
 local/
 media/_raw_mixamo/
 media/_raw_combo/
+web/node_modules/
+web/dist/
+dist/

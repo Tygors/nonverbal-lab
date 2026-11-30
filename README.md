@@ -1,103 +1,106 @@
 # Nonverbal Lab
 
-**Open tools and atlases for facial action units, micro-expressions and movement. The first atlas is 52 AU combinations from CASME II, FACS/EMFACS and the MELAB guide, rendered on three different faces. A second atlas adds head/gaze and arm/hand micro-movements, a third retargets eight Mixamo actions — seven standing gestures plus a seated baseline — onto both avatars, and a fourth puts AU expressions and head/gaze movements on one timeline. Browse, compare, slow down, step through, and reuse the data and pipeline.**
+**An open, reproducible workbench for facial action units, micro-movements and gesture combinations on synthetic faces. Four galleries, a live 3D stage, and the data and Blender/ffmpeg pipeline behind them.**
 
 [中文说明](README.zh-CN.md) · **Live:** <https://tygors.github.io/nonverbal-lab/> · **Repo:** <https://github.com/Tygors/nonverbal-lab>
 
-![Atlas hero](screenshots/hero_en.png)
+![Nonverbal Lab workbench](screenshots/hero_en.png)
 
 ## What's inside
 
-- **156 one-second clips** — 52 combinations × 3 models (`facecap`, `Avaturn`, `AvatarSDK`), 24 fps, 600×734, no baked-in labels.
-- **45 micro-movement clips** — 11 head/gaze movements × 3 models and 6 arm/hand movements × 2 avatars, 1 second at 24 fps. Facecap has no body, so its arm cells are shown as a disabled tile.
-- **16 Mixamo clips** — thinking, wave, point, talking, arguing, idle and look-around, plus a seated idle on a neutral stool, retargeted onto Avaturn and AvatarSDK at 30 fps; 3-second excerpts from longer native clips, full-body framing, single playback.
+- **156 AU clips** — 52 combinations × 3 models (`facecap`, `Avaturn`, `AvatarSDK`), 24 fps, 600×734, no baked-in labels.
+- **45 micro-movement clips** — 11 head/gaze movements × 3 models and 6 arm/hand movements × 2 avatars, 1 second at 24 fps. facecap has no body, so arm/hand cells are disabled.
+- **16 Mixamo clips** — thinking, wave, point, talking, arguing, idle and look-around, plus a seated idle on a neutral stool, retargeted onto Avaturn and AvatarSDK at 30 fps; 3-second excerpts.
 - **36 AU × movement clips** — four FACS prototypes × three head/gaze actions (nod, tilt, gaze aversion) on all three models, one second at 24 fps; facial morphs and head/gaze bones are sampled on the same timeline.
-- **A bilingual interactive page** — filter by emotion/body part or source, compare three faces in sync, scrub from 0.1–1×, step frame by frame, copy a permalink.
-- **A live 3D viewer** — load any of the three GLBs, pick a combination, and drag intensity from 0–1 in real time; Pulse runs a one-second rise and fall.
-- **Data** — `data/combos.json` (55 records, 52 renderable, bilingual fields + AU keys), `data/au_map.json`, `data/movements.json` (17 movement definitions with per-model support and motion channels), `data/mixamo.json` (8 action records, groups and native/excerpt lengths) and `data/combo_moves.json` (12 AU × movement records).
+- **A workbench UI** — six workspaces (Atlas, Micro-movements, Mixamo, AU × Moves, Live 3D, About), a filterable sidebar, one synchronized stage, a unified transport, focus/compare dialogs, a command palette, keyboard shortcuts, bilingual copy and shareable URLs.
+- **Live 3D** — load any of the three GLBs, pick a combination and drag intensity from 0–1; the head, neck and gaze sliders rotate the rig. Pulse runs a one-second rise and fall.
+- **Data** — `data/combos.json` (55 records, 52 renderable), `data/au_map.json`, `data/movements.json` (17 definitions), `data/mixamo.json` (8 actions) and `data/combo_moves.json` (12 pairs).
 - **Models** — the three GLBs and facecap texture in `assets/`, so you can re-render immediately.
-- **Scripts** — Blender renderers, ffmpeg compositor, page generator, Mixamo FBX retargeter.
 
-## Quick start
+## Workbench
 
-No build step. Open `index.html`, or serve the folder:
+The web app lives in [`web/`](web/) and is built with React 19, TypeScript, Vite, Tailwind CSS, Radix primitives and Motion. The page fetches the four JSON catalogs at runtime and serves the rendered media from the repository.
+
+- **One workspace at a time** — the top switcher and mobile bottom tabs replace the old single long page.
+- **One player** — 24 fps/24-frame loops, 30 fps/90-frame single-play Mixamo excerpts and stills share the same transport and sync logic.
+- **URL state** — `?view=atlas&item=casme2_AU6%2B12&emotion=happiness&mode=video` (and equivalents for the other views, including `view=live` with `model`, `item`, `intensity`, `headYaw`, `gazeYaw`, etc.). Old `?only=*` and `#...` links are migrated automatically.
+- **Keyboard** — Space play/pause, ←/→ step, R restart, L loop, `/` or ⌘K search, 1–6 switch workspace, `?` shortcuts.
+- **No re-render required** — the workbench reads the existing `data/` and `media/` trees.
+
+### Quick start
+
+Requires Node 24 or newer for the workbench. Python 3, Blender 5.x and ffmpeg are only needed to re-render media.
 
 ```bash
-cd nonverbal-lab
-python3 scripts/serve.py 8010
+cd web
+npm install
+npm run dev
+# http://localhost:5173/
+```
+
+Production build and local preview of the assembled site:
+
+```bash
+cd web
+npm run build:site          # Vite build + assemble data/media/assets into ../dist
+cd ..
+python3 scripts/serve.py 8010 --root dist
 # http://localhost:8010/ — Range-enabled, so frame stepping and scrubbing work
 ```
 
-The page is English by default; switch to 中文 in the top-right corner. The choice is remembered locally. **Live 3D needs to be served over HTTP** (the local server above, or GitHub Pages); browsers block module imports from `file://`.
+Deployment: push to `main`. [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the app, assembles the tracked `data/`, `media/` and `assets/`, and deploys the `dist/` artifact to GitHub Pages. The Pages source must be **GitHub Actions** (one-time repository setting). The app uses relative asset paths, so it works under `/nonverbal-lab/` and on a local server.
 
-## What you can do with it
+![Micro-movements workspace](screenshots/moves_en.png)
 
-| | |
-|---|---|
-| **Browse** | Filter happiness, surprise, sadness, fear, anger, disgust, negative/repression; or show only CASME II, FACS or MELAB. |
-| **Compare** | The same AU set and intensity on three faces, played in sync. |
-| **Slow down** | 0.1–1× playback, ±1 frame, a shared timeline. Micro-expressions last 0.1–0.5 s; this is the point. |
-| **Pose** | Head, neck and gaze sliders drive the avatars' Mixamo bones directly; facecap has only a head, with eyes rotating separately. |
-| **Micro-movements** | Head/gaze on all three models and arm/hand on the two avatars; filter by body part or source and play the columns in sync. |
-| **Mixamo gestures and seated** | Seven standing actions plus a seated idle retargeted onto both avatars; filter by gesture/speech/baseline/seated, play both columns in sync, scrub the 3-second excerpt. |
-| **AU × movement** | Four FACS prototypes × three head/gaze actions on three faces, one-second loops; filter by expression or movement, sync and step through. |
-| **Reuse** | JSON data, Blender scripts, ffmpeg compositing. Plug in your own model or encoding. |
+![Mixamo workspace](screenshots/mixamo_en.png)
 
-![Live 3D viewer](screenshots/live_en.png)
+![AU × movement workspace](screenshots/combo_en.png)
 
-![Atlas lab](screenshots/lab_en.png)
-
-![Micro-movement atlas](screenshots/moves_en.png)
-
-![Mixamo gesture library](screenshots/mixamo_en.png)
-
-![AU × movement](screenshots/combo_en.png)
+![Live 3D](screenshots/live_en.png)
 
 ## Repository layout
 
 ```
-data/combos.json        55 combination records (52 renderable), bilingual
-data/au_map.json        AU → ARKit key mapping
-data/movements.json     17 movement definitions, support matrix and motion channels
-data/mixamo.json        8 action records, groups and native/excerpt lengths
-data/combo_moves.json   12 AU × movement records, per-model support and peak frames
-media/clips/            156 clean 1-second MP4s (600×734), by model and emotion
-media/stills/           peak-frame WebP stills / video posters
-media/move/             45 micro-movement clips + stills (head/gaze + arm/hand)
-media/mixamo/           16 gesture/seated clips + stills (two avatars, 30 fps, 3 s)
-media/combo/            36 AU × movement clips + stills (three models, 24 fps, 1 s)
-media/compare/          7 emotion comparison reels + all.mp4
-media/keys/             base-key stills for the two avatars
-media/sheets/           base-key and still-comparison sheets
-scripts/                data, render, compose, site-build scripts
-assets/                 facecap / Avaturn / AvatarSDK GLBs + texture (see NOTICE.md)
-docs/                   method and references
-index.html              generated by scripts/build_site.py
+web/                       React/Vite workbench (source)
+.github/workflows/         Pages deploy + pull-request CI
+data/combos.json           55 AU combination records (52 renderable), bilingual
+data/au_map.json           AU → ARKit key mapping
+data/movements.json        17 movement definitions, support matrix and motion channels
+data/mixamo.json           8 Mixamo action records, groups and native/excerpt lengths
+data/combo_moves.json      12 AU × movement records
+media/clips/               156 clean 1-second MP4s (600×734), by model and emotion
+media/stills/              peak-frame WebP stills / video posters
+media/move/                45 micro-movement clips + stills
+media/mixamo/              16 gesture/seated clips + stills (two avatars, 30 fps, 3 s)
+media/combo/               36 AU × movement clips + stills (three models, 24 fps, 1 s)
+media/compare/             7 emotion comparison reels + all.mp4 (used by the Atlas compare dialog)
+media/keys/ · media/sheets/ base-key stills and contact sheets
+assets/                    three GLBs + texture; third-party provenance in NOTICE.md
+docs/                      method and references
+scripts/                   data, Blender, ffmpeg and Pages assembly scripts
 ```
 
-## Re-render
+## Re-render the media
 
-Requirements: Blender 5.x, Python 3 with Pillow, ffmpeg.
+Requirements: Blender 5.x, Python 3 with Pillow, ffmpeg. The workbench does not need to be rebuilt to pick up new data/media, but the Pages artifact does need a new deploy.
 
 ```bash
 # Facecap (52 keys)
 blender -b -P scripts/render_facecap.py
 
-# Avatars (72 / 66 keys, keys spread over several meshes)
+# Avatars (72 / 66 keys)
 blender -b -P scripts/render_avatar.py -- assets/avaturn.glb avaturn
 blender -b -P scripts/render_avatar.py -- assets/avatarsdk.glb avatarsdk
-
-# Label, encode MP4s, stills, comparison reels
 python3 scripts/compose.py
 
-# Micro-movements (head/gaze on all three; arms/hands on the avatars)
+# Micro-movements
 blender -b -P scripts/render_move.py -- --glb assets/facecap.glb --tag facecap --slug all
 blender -b -P scripts/render_move.py -- --glb assets/avaturn.glb --tag avaturn --slug all
 blender -b -P scripts/render_move.py -- --glb assets/avatarsdk.glb --tag avatarsdk --slug all
 python3 scripts/compose_move.py
 python3 scripts/build_move_data.py
 
-# Mixamo gestures (needs your own FBX in local/experiments/mixamo/)
+# Mixamo actions (needs your own FBX in local/experiments/mixamo/)
 blender -b -P scripts/render_mixamo.py -- --glb assets/avaturn.glb --tag avaturn --slug all
 blender -b -P scripts/render_mixamo.py -- --glb assets/avatarsdk.glb --tag avatarsdk --slug all
 python3 scripts/compose_mixamo.py
@@ -107,69 +110,43 @@ python3 scripts/build_mixamo_data.py
 blender -b -P scripts/render_move.py -- --glb assets/avaturn.glb --tag avaturn --slug head_nod --combo facs_AU6+12
 python3 scripts/compose_combo.py
 python3 scripts/build_combo_data.py
-
-# Rebuild the page
-python3 scripts/build_data.py
-python3 scripts/build_site.py
 ```
 
-## Add a model or an encoding
-
-- **Model:** drop a GLB with ARKit/Oculus blendshape names into `assets/`, register it in `scripts/render_avatar.py` / `scripts/compose.py`. Both `mouthSmile_L` and `mouthSmileLeft` naming schemes are supported; keys spread over multiple meshes are applied across all of them.
-- **Encoding:** add a record to `data/combos.json` (`source`, `combo`, `noteZh`, `noteEn`), then re-render. `rendered:false` keeps combinations that need missing keys (e.g. AU38/40 nostril movements).
-
-Data shape:
-
-```json
-{
-  "emotion": "sadness",
-  "source": "casme2",
-  "combo": "AU15",
-  "slug": "casme2_AU15",
-  "auKeys": { "mouthFrown_L": 1.0, "mouthFrown_R": 1.0 },
-  "noteZh": "CASME II V 类 · 该组 20 例",
-  "noteEn": "CASME II class V · 20 samples in this class",
-  "rendered": true
-}
-```
+Raw frames are written under `media/_raw*` and ignored by git. The original Mixamo FBX files live only in the gitignored `local/experiments/mixamo/` workspace and are not redistributed.
 
 ## Sources
 
-- **CASME II objective classes** — Wang et al., *Objective Classes for Micro-Facial Expression Recognition* (2017). 7 AU classes; 3 combinations need AU38/40 and are kept as `rendered:false`.
+- **CASME II objective classes** — Wang et al., *Objective Classes for Micro-Facial Expression Recognition* (2017). Seven AU classes; 36 combinations, 33 renderable.
 - **FACS / EMFACS** — Ekman & Friesen. Six prototype combinations; sets vary slightly by coding manual.
 - **MELAB simplified guide** — the AU → emotion table on the MELAB page, kept as a comparison source, not ground truth.
-- **ARKit blendshapes** — 52 movement descriptors, not emotions; Apple's documentation has no emotion labels.
-- **MA-52 micro-actions** — Guo et al. (2024), IEEE TCSVT, arXiv:2403.05234. 7 body-level / 52 action-level labels; used as a taxonomy only, no dataset media is redistributed.
-- **MUMIN** — Allwood et al. (2007). Head and gaze coding values; the atlas’s head/gaze labels follow this vocabulary.
-- **McNeill** — gesture types and phases (beat, deictic, iconic, metaphoric); used as a coding vocabulary for arm/hand movements.
-- **iMiGUE / SMG** — related micro-gesture datasets (CVPR 2021; IJCV 2023); cited for context, no media redistributed.
-- **Mixamo** — Adobe's animation library. Eight actions (seven standing plus a seated idle) were downloaded and retargeted onto the two avatars; raw FBX files are not redistributed. The retargeting, stool/floor setup and 3-second excerpts are this project's work.
-- **AU × movement pairs** — four FACS prototype AU sets paired with three MUMIN-style head/gaze actions (nod, tilt, gaze aversion). The pairing is a visualisation choice, not a published coding standard.
+- **ARKit blendshapes** — 52 movement descriptors, not emotions.
+- **MA-52** — Guo et al. (2024), IEEE TCSVT, arXiv:2403.05234. Used as a taxonomy only; no dataset media is redistributed.
+- **MUMIN** — Allwood et al. (2007). Head and gaze coding values.
+- **McNeill** — gesture types and phases; used as a neutral arm/hand vocabulary.
+- **Mixamo** — Adobe's animation library. Eight actions were downloaded and retargeted; raw FBX files are not redistributed.
+- **AU × movement pairs** — four FACS prototypes paired with three MUMIN-style head/gaze actions; the pairing is a visualisation choice, not a published joint coding standard.
 
 ## Limitations
 
 - All three faces are synthetic/virtual characters; none corresponds to a real person.
-- Intensity is fixed at **0.7** and slowed to 1 s. Real micro-expressions are roughly 0.1–0.3 intensity and 0.1–0.5 seconds.
+- Pre-rendered clips use intensity **0.7** and one-second timing for readability. Real micro-expressions are roughly 0.1–0.3 intensity and 0.1–0.5 seconds.
 - This is an encoding visualisation, **not a lie detector or diagnostic tool**. Bond & DePaulo (2006) put lie-detection accuracy at 54%.
-- CASME II raw videos are not included and cannot be redistributed; the atlas only reproduces the published AU combinations.
-- Micro-movement media is rendered from the same three GLBs; MA-52, iMiGUE and SMG are cited as taxonomies only — no dataset video is redistributed.
-- Facecap has no body or hands, so it only appears in head/gaze rows. Arm and hand rows show a disabled tile for it.
-- Self-touch (touching the nose, covering the face, crossing arms), seated actions and prop actions need IK or scene setup and are not included yet.
-- The Mixamo clips are 3-second excerpts from 4–21-second native clips, not seamless loops; the page plays them once with a replay control. Hips translation is ignored, so root motion is not preserved.
-- The seated clip is a static seated idle. The floor is aligned to the shoe soles and the stool seat is placed below the hips; a stand-to-sit transition would need the Hips translation and is not included yet.
-- Retargeting copies world-space bone orientations; it does not simulate cloth or contact. Raw Mixamo FBX files are not included in the repository.
-- The AU × movement set currently covers head/gaze actions; arm and body combinations are next. facecap has no body but does support these head/gaze pairs, so all three models appear in that section.
-- Model/media licensing is documented in [NOTICE.md](NOTICE.md). Verify before commercial use.
+- CASME II raw videos, MA-52, iMiGUE and SMG media are not included and cannot be redistributed.
+- facecap has no body or hands, so it appears only in head/gaze and head/gaze combination rows.
+- Self-touch, crossed arms, seated transitions and prop actions need IK or scene setup and are not included yet. The seated clip is a static seated idle.
+- The mixamo clips are 3-second excerpts from 4–21-second native clips, not seamless loops; the page plays them once with a replay control. Hips translation is ignored, so root motion is not preserved.
+- Model and media licensing is documented in [NOTICE.md](NOTICE.md). Verify before commercial use.
 
 ## Roadmap
 
 - Extend AU × movement to arm and body actions on the avatars.
-- Self-touch, crossed arms and seated transitions: build on the IK prototype (hand target, elbow pole, face/chest colliders) and copy Hips translation for stand-to-sit.
+- Self-touch, crossed arms and seated transitions: build on the IK prototype and copy Hips translation.
 - More encodings and models, plus AU mapping/visualisation tools.
-- Keep the same data-first shape: JSON records in, rendered clips and a browsable page out.
+- Keep the data-first shape: JSON in, rendered clips out, a workbench that reads both.
 
 ## License
 
 - **Code:** MIT — see [LICENSE](LICENSE).
 - **Data:** CC BY 4.0 — see [DATA-LICENSE.md](DATA-LICENSE.md).
-- **Demo media:** rendered by this project and distributed with the repo; third-party model and Mixamo animation provenance and caveats in [NOTICE.md](NOTICE.md).
+- **Demo media:** rendered by this project and distributed with the repo; third-party model and Mixamo animation provenance and caveats are in [NOTICE.md](NOTICE.md).
+- **Web dependencies:** React, Vite, Tailwind CSS, Radix, Motion, TanStack Query, three.js and the other packages are installed from npm under their respective licenses; the built Pages artifact includes the required notices where applicable.

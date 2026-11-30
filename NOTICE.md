@@ -21,9 +21,9 @@ This repository contains rendered media and 3D model files that come from third-
 - **Raw FBX/GLB animation files are not included in this repository** and must not be redistributed as standalone assets. They lived only in the gitignored local workspace used to produce the renders.
 - Mixamo animations are free to use under Adobe's terms, but those terms do not permit redistributing the raw animation files. The clips and stills in `media/mixamo/` are this project's own renders, distributed as demo media. Check the current Mixamo/Adobe terms before commercial use and credit Mixamo (Adobe).
 
-## Vendored three.js
+## Web dependencies
 
-The live 3D viewer uses a vendored copy of [three.js](https://threejs.org) r160 under `assets/vendor/` (MIT; see `assets/vendor/LICENSE`). It is not part of the model assets and is covered by its own MIT license.
+The workbench in `web/` is a React/Vite application. [three.js](https://threejs.org) is installed from npm at version 0.160.0 and bundled by Vite under its MIT license; the license text is copied into the Pages artifact at `THIRD_PARTY_LICENSES/three-LICENSE.txt`. React, Vite, Tailwind CSS, Radix primitives, Motion, TanStack Query, Zod, cmdk, sonner, fuse.js and lucide-react are installed from npm under their respective licenses. These are not model assets.
 
 ## Rendered media (`media/`)
 

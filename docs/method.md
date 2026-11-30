@@ -117,6 +117,21 @@ Each combination is a flat dictionary of blendshape weights. When two AUs write 
 
 - `AU4+38`, `AU4+40`, `AU4+5+40`: AU38 (nostril dilator) and AU40 (nostril compressor) have no ARKit blendshape. The records stay in the data with `rendered:false` so the gap is explicit.
 
+## Workbench
+
+The public page is a React 19 + Vite app in `web/`, not a generated HTML file. It fetches the four JSON catalogs at runtime, renders one workspace at a time (Atlas, Micro-movements, Mixamo, AU × Moves, Live 3D, About), and serves the existing `media/` tree with relative URLs. The player (`web/src/player/PlayerProvider.tsx`) handles 24 fps / 24-frame loops, 30 fps / 90-frame single-play Mixamo excerpts and stills; the URL state supports `?view=...&item=...&emotion=...` and migrates the old `?only=*` / hash links in `web/src/data/legacy.ts`.
+
+For local development:
+
+```bash
+cd web
+npm install
+npm run dev
+# http://localhost:5173/
+```
+
+`npm run build:site` builds the app and assembles a Pages artifact in `../dist` using only tracked `data/`, `media/`, `assets/`, `docs/` and license files. `scripts/serve.py 8010 --root dist` previews that artifact with HTTP Range support. GitHub Actions deploys the artifact; the Pages source is **GitHub Actions**.
+
 ## Reproduction
 
 ```bash
@@ -143,7 +158,9 @@ python3 scripts/build_mixamo_data.py
 blender -b -P scripts/render_move.py -- --glb assets/avaturn.glb --tag avaturn --slug head_nod --combo facs_AU6+12
 python3 scripts/compose_combo.py
 python3 scripts/build_combo_data.py
-python3 scripts/build_site.py
+
+# rebuild the web app and Pages artifact
+cd web && npm run build:site
 ```
 
-Raw frames are written under `media/_raw/`, `media/_raw_move/`, `media/_raw_mixamo/` and `media/_raw_combo/`, all ignored by git. Labels, MP4s, WebP stills and comparison reels are written into `media/`.
+Raw frames are written under `media/_raw/`, `media/_raw_move/`, `media/_raw_mixamo/` and `media/_raw_combo/`, all ignored by git. MP4s, WebP stills and comparison reels are written into `media/`.

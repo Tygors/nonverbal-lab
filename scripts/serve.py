@@ -22,7 +22,7 @@ RANGE_RE = re.compile(r"bytes=(\d*)-(\d*)")
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def _blocked(self, path):
-        rel = os.path.relpath(path, ROOT)
+        rel = os.path.relpath(path, self.directory)
         parts = rel.split(os.sep)
         return (
             rel == ".."
@@ -104,10 +104,16 @@ class Server(socketserver.ThreadingTCPServer):
 
 
 def main():
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8010
-    handler = partial(Handler, directory=ROOT)
+    args = sys.argv[1:]
+    root = ROOT
+    if "--root" in args:
+        index = args.index("--root")
+        root = os.path.abspath(args[index + 1])
+        del args[index : index + 2]
+    port = int(args[0]) if args else 8010
+    handler = partial(Handler, directory=root)
     with Server(("127.0.0.1", port), handler) as httpd:
-        print(f"Serving {ROOT} at http://localhost:{port}/ (Range enabled)")
+        print(f"Serving {root} at http://localhost:{port}/ (Range enabled)")
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
