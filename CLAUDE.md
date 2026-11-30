@@ -79,6 +79,7 @@ npm run build:site                          # 在 web/ 内；输出 ../dist
 python3 scripts/serve.py 8010 --root dist
 ```
 
+- 本地服务按需启动，不常驻；验证完关掉 5173/8010/8011。完整启动/停止命令见 `docs/local-dev.md`。
 - `.github/workflows/deploy.yml`：push main 后跑 typecheck、Vitest、Vite build、`scripts/assemble_dist.mjs`，上传 `dist/` 到 Pages。
 - `.github/workflows/ci.yml`：PR 上跑 typecheck、Vitest、build。
 - Pages Source 必须是 **GitHub Actions**（一次性设置）。站点 URL 仍是 <https://tygors.github.io/nonverbal-lab/>。

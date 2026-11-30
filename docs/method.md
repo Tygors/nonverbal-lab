@@ -130,7 +130,7 @@ npm run dev
 # http://localhost:5173/
 ```
 
-`npm run build:site` builds the app and assembles a Pages artifact in `../dist` using only tracked `data/`, `media/`, `assets/`, `docs/` and license files. `scripts/serve.py 8010 --root dist` previews that artifact with HTTP Range support. GitHub Actions deploys the artifact; the Pages source is **GitHub Actions**.
+`npm run build:site` builds the app and assembles a Pages artifact in `../dist` using only tracked `data/`, `media/`, `assets/`, `docs/` and license files. `scripts/serve.py 8010 --root dist` previews that artifact with HTTP Range support. GitHub Actions deploys the artifact; the Pages source is **GitHub Actions**. Local services are on demand only — stop them with `Ctrl-C`; see `docs/local-dev.md`.
 
 ## Reproduction
 

@@ -48,6 +48,8 @@ python3 scripts/serve.py 8010 --root dist
 # http://localhost:8010/ — Range-enabled, so frame stepping and scrubbing work
 ```
 
+These services are **on demand only** — stop them with `Ctrl-C`; nothing needs to stay running. See [docs/local-dev.md](docs/local-dev.md) for the start/stop commands.
+
 Deployment: push to `main`. [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the app, assembles the tracked `data/`, `media/` and `assets/`, and deploys the `dist/` artifact to GitHub Pages. The Pages source must be **GitHub Actions** (one-time repository setting). The app uses relative asset paths, so it works under `/nonverbal-lab/` and on a local server.
 
 ![Micro-movements workspace](screenshots/moves_en.png)

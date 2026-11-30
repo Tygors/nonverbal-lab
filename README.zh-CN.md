@@ -48,6 +48,8 @@ python3 scripts/serve.py 8010 --root dist
 # http://localhost:8010/ — 支持 Range，逐帧和拖动可用
 ```
 
+这些服务**按需启动**，`Ctrl-C` 停止，不需要常驻。详细命令见 [docs/local-dev.md](docs/local-dev.md)。
+
 部署：push 到 `main` 后，[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) 会构建应用、组装被跟踪的 `data/`、`media/`、`assets/`，并把 `dist/` 发布到 GitHub Pages。Pages 的 Source 需设为 **GitHub Actions**（一次性设置）。应用使用相对路径，所以在 `/nonverbal-lab/` 和本地服务器下都能工作。
 
 ![微动作工作区](screenshots/moves.png)
