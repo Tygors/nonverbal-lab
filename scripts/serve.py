@@ -2,10 +2,12 @@
 """Range-capable static server for local preview.
 
 `python3 -m http.server` does not implement HTTP Range requests, so browsers
-treat the MP4s as unseekable and the atlas's frame stepping / scrubbing does
-nothing. This server adds single-range support:
+treat the MP4s as unseekable and the workbench's frame stepping / scrubbing
+does nothing. This server adds single-range support:
 
-    python3 scripts/serve.py 8010
+    cd web && npm run dev              # workbench dev server on :5173
+    npm run build:site                 # Vite build + assemble ../dist
+    python3 scripts/serve.py 8010 --root dist
     # http://localhost:8010/
 """
 

@@ -64,7 +64,7 @@ docs/                      method.md（渲染方法）、research.md（文献与
 - **双语**：`src/i18n/dict.ts` 为英文/中文完整字典；数据用 `labelZh/En`、`definitionZh/En`、`noteZh/En`；默认英文，`?lang` > localStorage（兼容 `atlas-lang-v2`）> en；同步 `<html lang>`。
 - **Live 3D**：`src/live/viewer.ts` 是 imperative three.js viewer（GLB 缓存、PMREM/RoomEnvironment、OrbitControls、morph、头/颈 60/40、眼骨/视线、facecap `grp_transform`）；`LiveStage` 懒加载 three/GLB，处理 StrictMode、dispose、context loss。
 - **About**：双语 Overview/Method/Research/Run/License，承载免责声明与许可链接。
-- **页面来源**：`web/index.html` + `web/src/`；根目录不再有生成页面。改页面只改 `web/`，不要再改根 `index.html` 或 `scripts/build_site.py`（已废弃）。
+- **页面来源**：`web/index.html` + `web/src/`；旧根 `index.html` 与 `scripts/build_site.py` 已删除（Git 历史保留）。改页面只改 `web/`。
 
 ## 构建与部署
 
@@ -82,7 +82,7 @@ python3 scripts/serve.py 8010 --root dist
 - `.github/workflows/deploy.yml`：push main 后跑 typecheck、Vitest、Vite build、`scripts/assemble_dist.mjs`，上传 `dist/` 到 Pages。
 - `.github/workflows/ci.yml`：PR 上跑 typecheck、Vitest、build。
 - Pages Source 必须是 **GitHub Actions**（一次性设置）。站点 URL 仍是 <https://tygors.github.io/nonverbal-lab/>。
-- `scripts/assemble_dist.mjs` 只复制 `git ls-files` 里的 `data/ media/ assets/ docs/` 与许可文件；排除 `local/`、`media/_raw*`、`assets/vendor`、`.fbx`；发现这些直接失败。
+- `scripts/assemble_dist.mjs` 只复制 `git ls-files` 里的 `data/ media/ assets/ docs/` 与许可文件；排除 `local/`、`media/_raw*`、`.fbx`；发现这些直接失败。
 - 应用使用相对资源路径（Vite build base `./`），因此 `/nonverbal-lab/` 和本地静态服务器都能工作。
 
 ## 常用命令
