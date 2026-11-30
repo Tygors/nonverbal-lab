@@ -66,13 +66,13 @@ STR = {
  "n3": "这是编码可视化，不是测谎器或诊断工具；Bond & DePaulo (2006) 的 54% 是常用基线。",
  "n4": "模型与媒体许可见 <code>NOTICE.md</code>；商用前请自行核对。",
  "license_text": "代码 MIT；数据 CC BY 4.0；演示媒体随仓库分发。第三方模型来源与限制见 <code>NOTICE.md</code>。来源：CASME II objective classes（Wang et al., 2017）；FACS/EMFACS（Ekman &amp; Friesen）；MELAB 简化指南。",
- "footer1": "Nonverbal Lab · v0.1 · 2026-11",
+ "footer1": "Nonverbal Lab · v0.2 · 2026-11",
  "footer2": "代码 MIT · 数据 CC BY 4.0 · 演示媒体随仓库分发 · 模型来源见 NOTICE.md",
  "pb_play": "暂停", "pb_pause": "播放", "pb_prev": "−1 帧", "pb_next": "+1 帧", "pb_speed": "速度", "pb_loop": "循环", "pb_on": "开", "pb_off": "关", "pb_sync": "同步",
  "replay_row": "重播本行", "copy_row": "复制链接", "copied": "链接已复制", "peak": "峰值", "one_sec": "1s", "empty": "这个筛选下没有组合",
 },
 "en": {
- "brand_sub": "nonverbal lab · v0.1",
+ "brand_sub": "nonverbal lab · v0.2",
  "nav_atlas": "Atlas", "nav_moves": "Moves", "nav_live": "Live", "nav_use": "Use", "nav_contents": "Contents", "nav_run": "Run", "nav_extend": "Extend", "nav_license": "License",
  "eyebrow": "OPEN-SOURCE · REPRODUCIBLE",
  "title_sub": "AU & micro-expression atlas",
@@ -125,7 +125,7 @@ STR = {
  "n3": "This is an encoding visualisation, not a lie detector or diagnostic tool. Bond & DePaulo (2006) put lie-detection accuracy at 54%.",
  "n4": "Model and media licenses are documented in <code>NOTICE.md</code>; verify before commercial use.",
  "license_text": "Code: MIT. Data: CC BY 4.0. Demo media is distributed with the repo. Third-party model provenance and caveats are in <code>NOTICE.md</code>. Sources: CASME II objective classes (Wang et al., 2017); FACS/EMFACS (Ekman &amp; Friesen); MELAB simplified guide.",
- "footer1": "Nonverbal Lab · v0.1 · 2026-11",
+ "footer1": "Nonverbal Lab · v0.2 · 2026-11",
  "footer2": "Code MIT · Data CC BY 4.0 · Demo media included · Model provenance in NOTICE.md",
  "pb_play": "Pause", "pb_pause": "Play", "pb_prev": "−1 frame", "pb_next": "+1 frame", "pb_speed": "Speed", "pb_loop": "Loop", "pb_on": "on", "pb_off": "off", "pb_sync": "Sync",
  "replay_row": "Replay row", "copy_row": "Copy link", "copied": "Link copied", "peak": "peak", "one_sec": "1s", "empty": "No combinations in this filter",
@@ -263,7 +263,7 @@ h2{font-size:28px}
 </head>
 <body>
 <div class="nav">
-  <div class="brand">Nonverbal Lab <small data-i18n="brand_sub">非言语实验室 · v0.1</small></div>
+  <div class="brand">Nonverbal Lab <small data-i18n="brand_sub">非言语实验室 · v0.2</small></div>
   <nav><a href="#live" data-i18n="nav_live">实时</a><a href="#lab" data-i18n="nav_atlas">图谱</a><a href="#moves" data-i18n="nav_moves">微动作</a><a href="#use" data-i18n="nav_use">用法</a><a href="#contents" data-i18n="nav_contents">内容</a><a href="#run" data-i18n="nav_run">运行</a><a href="#extend" data-i18n="nav_extend">扩展</a><a href="#license" data-i18n="nav_license">许可</a><a href="https://github.com/Tygors/nonverbal-lab" target="_blank" rel="noopener">GitHub</a></nav>
   <button class="lang" id="langBtn">EN</button>
 </div>
