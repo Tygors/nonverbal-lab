@@ -1,8 +1,12 @@
 # Nonverbal Lab
 
-**An open, reproducible workbench for facial action units, micro-movements and gesture combinations on synthetic faces. Four galleries, a live 3D stage, and the data and Blender/ffmpeg pipeline behind them.**
+**An open atlas of facial action units: 52 FACS/AU combinations rendered as one-second loops on three synthetic heads — plus micro-movements, Mixamo actions, AU × movement combinations and a live 3D stage.**
 
-[中文说明](README.zh-CN.md) · **Live:** <https://tygors.github.io/nonverbal-lab/> · **Repo:** <https://github.com/Tygors/nonverbal-lab>
+[中文说明](README.zh-CN.md) · **[Live demo →](https://tygors.github.io/nonverbal-lab/)** · [Method](docs/method.md) · [Data](data/)
+
+![A CG head and two avatars morphing through a smile AU combination in sync](screenshots/hero_compare.gif)
+
+A CG head (facecap), a female avatar (Avaturn) and a male avatar (AvatarSDK) morphing through the same AU combination on one timeline. Every clip is a free 1-second, 24 fps loop; the [live workbench](https://tygors.github.io/nonverbal-lab/) adds filtering, slow-mo, frame stepping, side-by-side comparison and real-time 3D.
 
 ![Nonverbal Lab workbench](screenshots/hero_en.png)
 
@@ -145,6 +149,10 @@ Raw frames are written under `media/_raw*` and ignored by git. The original Mixa
 - Self-touch, crossed arms and seated transitions: build on the IK prototype and copy Hips translation.
 - More encodings and models, plus AU mapping/visualisation tools.
 - Keep the data-first shape: JSON in, rendered clips out, a workbench that reads both.
+
+## If it's useful
+
+If this saves you time in teaching, research or an avatar pipeline, a star helps other people find it. Corrections and pointers to better sources are welcome.
 
 ## License
 

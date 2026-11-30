@@ -1,8 +1,12 @@
 # 非言语实验室 · Nonverbal Lab
 
-**一个开放、可复现的面部动作单元、微动作与动作组合工作台。四个画廊、一个实时 3D 舞台，以及背后的数据与 Blender/ffmpeg 渲染管线。**
+**一个开放的面部动作单元图谱：52 组 FACS/AU 组合，在三个合成头部上渲染成 1 秒循环——外加微动作、Mixamo 动作、AU × 动作组合和一个实时 3D 舞台。**
 
-[English](README.md) · **在线：** <https://tygors.github.io/nonverbal-lab/> · **仓库：** <https://github.com/Tygors/nonverbal-lab>
+[English](README.md) · **[在线演示 →](https://tygors.github.io/nonverbal-lab/)** · [渲染方法](docs/method.md) · [数据](data/)
+
+![三个合成头部同步演示同一个 AU 组合](screenshots/hero_compare.gif)
+
+CG 头（facecap）、女 avatar（Avaturn）和男 avatar（AvatarSDK）在同一时间轴上同步演示同一个 AU 组合。每段都是免费的 1 秒 / 24fps 循环；[在线工作台](https://tygors.github.io/nonverbal-lab/) 提供筛选、慢放、逐帧、并排对比和实时 3D。
 
 ![Nonverbal Lab 工作台](screenshots/hero.png)
 
@@ -145,6 +149,10 @@ python3 scripts/build_combo_data.py
 - 自触、抱臂与坐姿过渡：在现有 IK 原型上加对侧上臂目标、肘极向和碰撞体；站起/坐下还要复制 Hips 位移。
 - 更多编码和模型，以及 AU 映射/可视化工具。
 - 保持数据优先：JSON 进，渲染片段出，工作台直接读两者。
+
+## 如果它有用
+
+如果它帮到了你的教学、研究或虚拟人管线，点个 Star 能帮更多人找到它。欢迎指正和补充更好的来源。
 
 ## 许可
 
