@@ -40,7 +40,7 @@ All combinations use **0.7** of the model's peak blendshape value. This is a rea
 
 ## Camera and lighting
 
-- Front view, 600×733 (clips) or 720×880 (stills).
+- Front view, 600×734 (clips); stills are 480 px wide WebP.
 - Camera distance is derived from the head bounding box (roughly 1.9–2.0 × head height), 85 mm lens.
 - Three area lights: warm key, cool fill, white rim. Dark background.
 - No colour management beyond AgX / Medium High Contrast in Blender.
@@ -83,6 +83,22 @@ Model support:
 
 The two avatars’ eye bones pivot above and behind the eyeball, so gaze is driven by `eyeLookUp/Down/In/Out` morphs instead. Arm clips start from a base `armLower` pose (~62°) because the GLB rest pose is a T-pose. Arm/hand clips use a three-quarter side camera so forward reaches and finger shapes stay readable.
 
+## Mixamo gesture retarget
+
+Seven everyday FBX actions (thinking, wave, pointing, talking, arguing, idle, idle look-around) are retargeted onto both avatars. The FBX files themselves are third-party assets and are not redistributed; the renderer expects them in the gitignored `local/experiments/mixamo/` folder.
+
+- **Timing** — 30 fps. The first 90 frames (3.0 s) of each native clip are rendered. Native lengths range from 4.3 s (thinking) to 20.8 s (arguing); the page labels each excerpt with its native length.
+- **Framing** — full-body three-quarter camera, 600×734, same three-light setup as the facial clips.
+- **Retarget** — each frame resets the avatar to rest, then copies each animation bone’s world orientation:
+
+  ```
+  q_target = q_current · q_rest_anim⁻¹ · q_rest_avatar
+  ```
+
+  Bones are applied parent-first. `mixamorig:` prefixes are normalised and missing bones are skipped, so the same pass drives the two Mixamo rigs. Hips translation is ignored: the preview stays in place and root motion is not preserved.
+- **Stills** — a hand-picked frame per action (for example, frame 60 for the point) is exported as the poster.
+- **Limitations** — no IK, collision or cloth simulation, so hands can pass close to the body without contact. The 3-second cut is not a loop, which is why the page defaults to single playback.
+
 ## Reducing to a compact key set
 
 Each combination is a flat dictionary of blendshape weights. When two AUs write the same key (for example AU25 and AU26 both use `jawOpen`), the maximum weight wins. This is why `AU25+26` behaves like a jaw opening rather than a separate “lips part” state.
@@ -106,7 +122,13 @@ blender -b -P scripts/render_move.py -- --glb assets/avaturn.glb --tag avaturn -
 blender -b -P scripts/render_move.py -- --glb assets/avatarsdk.glb --tag avatarsdk --slug all
 python3 scripts/compose_move.py
 python3 scripts/build_move_data.py
+
+# mixamo gestures (needs your own FBX in local/experiments/mixamo/)
+blender -b -P scripts/render_mixamo.py -- --glb assets/avaturn.glb --tag avaturn --slug all
+blender -b -P scripts/render_mixamo.py -- --glb assets/avatarsdk.glb --tag avatarsdk --slug all
+python3 scripts/compose_mixamo.py
+python3 scripts/build_mixamo_data.py
 python3 scripts/build_site.py
 ```
 
-Raw frames are written under `media/_raw/` and ignored by git. Labels, MP4s, WebP stills and comparison reels are written into `media/`.
+Raw frames are written under `media/_raw/`, `media/_raw_move/` and `media/_raw_mixamo/`, all ignored by git. Labels, MP4s, WebP stills and comparison reels are written into `media/`.
