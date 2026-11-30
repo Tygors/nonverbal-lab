@@ -16,6 +16,11 @@
       "key": "baseline",
       "zh": "基线",
       "en": "Baseline"
+    },
+    {
+      "key": "seated",
+      "zh": "坐姿",
+      "en": "Seated"
     }
   ],
   "sources": [
@@ -177,6 +182,28 @@
       "frames": 90,
       "duration": 3.0,
       "nativeDuration": 6.37,
+      "rendered": {
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "show": true
+    },
+    {
+      "slug": "sit_idle",
+      "group": "seated",
+      "source": "mixamo",
+      "file": "Sit_Idle.fbx",
+      "labelZh": "坐姿静坐",
+      "labelEn": "Seated idle",
+      "definitionZh": "坐在中性凳子上，双脚落地，双臂放松；凳子和地面由渲染脚本补上。",
+      "definitionEn": "Sits on a neutral stool with both feet on the floor and relaxed arms; the stool and floor are added by the renderer.",
+      "nativeFrames": 121,
+      "stillFrame": 60,
+      "seated": true,
+      "fps": 30,
+      "frames": 90,
+      "duration": 3.0,
+      "nativeDuration": 4.03,
       "rendered": {
         "avaturn": true,
         "avatarsdk": true

@@ -85,9 +85,9 @@ The two avatars’ eye bones pivot above and behind the eyeball, so gaze is driv
 
 ## Mixamo gesture retarget
 
-Seven everyday FBX actions (thinking, wave, pointing, talking, arguing, idle, idle look-around) are retargeted onto both avatars. The FBX files themselves are third-party assets and are not redistributed; the renderer expects them in the gitignored `local/experiments/mixamo/` folder.
+Eight FBX actions are retargeted onto both avatars: seven standing clips (thinking, wave, pointing, talking, arguing, idle, idle look-around) and one seated idle. The FBX files themselves are third-party assets and are not redistributed; the renderer expects them in the gitignored `local/experiments/mixamo/` folder.
 
-- **Timing** — 30 fps. The first 90 frames (3.0 s) of each native clip are rendered. Native lengths range from 4.3 s (thinking) to 20.8 s (arguing); the page labels each excerpt with its native length.
+- **Timing** — 30 fps. The first 90 frames (3.0 s) of each native clip are rendered. Native lengths range from 4.0 s (seated idle) to 20.8 s (arguing); the page labels each excerpt with its native length.
 - **Framing** — full-body three-quarter camera, 600×734, same three-light setup as the facial clips.
 - **Retarget** — each frame resets the avatar to rest, then copies each animation bone’s world orientation:
 
@@ -96,7 +96,8 @@ Seven everyday FBX actions (thinking, wave, pointing, talking, arguing, idle, id
   ```
 
   Bones are applied parent-first. `mixamorig:` prefixes are normalised and missing bones are skipped, so the same pass drives the two Mixamo rigs. Hips translation is ignored: the preview stays in place and root motion is not preserved.
-- **Stills** — a hand-picked frame per action (for example, frame 60 for the point) is exported as the poster.
+- **Stills** — a hand-picked frame per action (for example, frame 60 for the point or the seated idle) is exported as the poster.
+- **Seated setup** — `Sit_Idle` is rendered with rotations only and a static set. After posing frame 1, the renderer measures the lowest avatar vertex (the shoe sole) and puts the floor there, then places a neutral backless stool with its seat 0.11 m below the `Hips` bone. The seated camera targets the torso; a floor plane and stool are generated procedurally, so they are not separate assets. The sit itself is a static idle — a stand-to-sit transition would need the FBX Hips translation, which the retarget still ignores.
 - **Limitations** — no IK, collision or cloth simulation, so hands can pass close to the body without contact. The 3-second cut is not a loop, which is why the page defaults to single playback.
 
 ## Reducing to a compact key set

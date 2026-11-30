@@ -17,7 +17,7 @@ This repository contains rendered media and 3D model files that come from third-
 
 ## Mixamo animations
 
-- The gesture group uses seven actions downloaded from [Mixamo](https://www.mixamo.com/) (Adobe): thinking, wave, pointing, talking, arguing, idle and idle look-around.
+- The gesture group uses eight actions downloaded from [Mixamo](https://www.mixamo.com/) (Adobe): thinking, wave, pointing, talking, arguing, idle, idle look-around and a seated idle.
 - **Raw FBX/GLB animation files are not included in this repository** and must not be redistributed as standalone assets. They lived only in the gitignored local workspace used to produce the renders.
 - Mixamo animations are free to use under Adobe's terms, but those terms do not permit redistributing the raw animation files. The clips and stills in `media/mixamo/` are this project's own renders, distributed as demo media. Check the current Mixamo/Adobe terms before commercial use and credit Mixamo (Adobe).
 
@@ -27,7 +27,7 @@ The live 3D viewer uses a vendored copy of [three.js](https://threejs.org) r160 
 
 ## Rendered media (`media/`)
 
-The clips, stills, comparison videos, sheets, micro-movement media (`media/move/`) and Mixamo gesture media (`media/mixamo/`) are renders produced by the scripts in this repository. The facial and micro-movement media derive from the models above; the gesture media also derives from the Mixamo animations described above. They are distributed as a research/demo artifact together with this notice. If a rights holder objects, open an issue and the affected files will be removed.
+The clips, stills, comparison videos, sheets, micro-movement media (`media/move/`) and Mixamo gesture/seated media (`media/mixamo/`) are renders produced by the scripts in this repository. The facial and micro-movement media derive from the models above; the gesture media also derives from the Mixamo animations described above. The neutral stool and floor used for the seated clip are procedural geometry created by this project. All media is distributed as a research/demo artifact together with this notice. If a rights holder objects, open an issue and the affected files will be removed.
 
 ## Research sources
 
@@ -40,7 +40,7 @@ The clips, stills, comparison videos, sheets, micro-movement media (`media/move/
 - **SMG** — Chen et al. (2023), IJCV. Cited as related micro-gesture research; no dataset media is redistributed.
 - **MUMIN** — Allwood et al. (2007), *Language Resources and Evaluation*. Head/gaze coding values used as labels; no corpus media is redistributed.
 - **McNeill gesture types and phases** — cited as a coding vocabulary; no third-party media is included.
-- **Mixamo** — <https://www.mixamo.com/> (Adobe). Seven reference animations were retargeted; no raw animation files are redistributed.
+- **Mixamo** — <https://www.mixamo.com/> (Adobe). Eight reference animations were retargeted; no raw animation files are redistributed.
 
 ## What this is not
 

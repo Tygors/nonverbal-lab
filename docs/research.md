@@ -39,13 +39,13 @@ The body has no single standard equivalent to FACS. The atlas borrows a taxonomy
 
 ## Everyday gesture reference
 
-The Mixamo gesture group fills a different gap from MA-52: it provides recognizable, full-body actions (thinking, greeting, pointing, speech beats, arguing, idle) with natural shoulder and elbow motion, rather than subtle micro-actions coded from interviews. It is a production animation reference, not a research coding scheme. The seven actions are retargeted onto the two avatar rigs; raw FBX files are not redistributed. Mixamo is operated by Adobe — check its current terms before commercial reuse.
+The Mixamo gesture group fills a different gap from MA-52: it provides recognizable, full-body actions (thinking, greeting, pointing, speech beats, arguing, idle, seated) with natural shoulder and elbow motion, rather than subtle micro-actions coded from interviews. It is a production animation reference, not a research coding scheme. The eight actions are retargeted onto the two avatar rigs; raw FBX files are not redistributed. Mixamo is operated by Adobe — check its current terms before commercial reuse.
 
 ## Visualisation and tooling
 
 - **Micro-Expression Visualization for Empathy** — arXiv:2604.25505. A conceptual framework for overlaying detected micro-expressions during social interaction.
 - **MELAB AU guide** — <http://melab.psych.ac.cn/en/au.html>. AU demo videos, FACS descriptions and a simplified AU→emotion table; the table is included here as a comparison source.
-- **Mixamo** — <https://www.mixamo.com/> (Adobe). Source of the seven retargeted gesture animations; no raw animation files are redistributed.
+- **Mixamo** — <https://www.mixamo.com/> (Adobe). Source of the eight retargeted animations; no raw animation files are redistributed.
 
 ## How the atlas uses these
 

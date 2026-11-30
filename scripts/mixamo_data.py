@@ -18,6 +18,7 @@ GROUPS = [
     {"key": "gesture", "zh": "手势", "en": "Gesture"},
     {"key": "speech", "zh": "说话", "en": "Speech"},
     {"key": "baseline", "zh": "基线", "en": "Baseline"},
+    {"key": "seated", "zh": "坐姿", "en": "Seated"},
 ]
 
 SOURCES = [
@@ -108,5 +109,18 @@ MOVES = [
         "definitionEn": "The body stays in place while the head turns to scan the surroundings.",
         "nativeFrames": 191,
         "stillFrame": 45,
+    },
+    {
+        "slug": "sit_idle",
+        "group": "seated",
+        "source": "mixamo",
+        "file": "Sit_Idle.fbx",
+        "labelZh": "坐姿静坐",
+        "labelEn": "Seated idle",
+        "definitionZh": "坐在中性凳子上，双脚落地，双臂放松；凳子和地面由渲染脚本补上。",
+        "definitionEn": "Sits on a neutral stool with both feet on the floor and relaxed arms; the stool and floor are added by the renderer.",
+        "nativeFrames": 121,
+        "stillFrame": 60,
+        "seated": True,
     },
 ]

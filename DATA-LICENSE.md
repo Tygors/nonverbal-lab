@@ -16,7 +16,7 @@ Please credit this repository and the original coding sources:
 - **MA-52 micro-actions** — Guo, D., Li, K., Hu, B., Zhang, Y., & Wang, M. *Benchmarking Micro-action Recognition: Dataset, Methods, and Applications*. IEEE TCSVT 34(7):6238–6252 (2024), arXiv:2403.05234. Only the published 7 body-level / 52 action-level taxonomy is used as an external coding reference; no MA-52 media or annotations are included.
 - **MUMIN** — Allwood, J., Cerrato, L., Jokinen, K., Navarretta, C., & Paggio, P. *The MUMIN coding scheme for the annotation of feedback, turn management and sequencing phenomena*. Language Resources and Evaluation 41:273–287 (2007). Used as a head/gaze coding vocabulary.
 - **McNeill gesture types and phases** — McNeill, D. *Hand and Mind* (1992) and related work. Used as a gesture-type/phrase vocabulary for the arm/hand movements.
-- **Mixamo (Adobe)** — <https://www.mixamo.com/>. Source of the seven reference animations for the gesture group. Only action names, durations and group labels are recorded in `mixamo.json`; no animation data is included.
+- **Mixamo (Adobe)** — <https://www.mixamo.com/>. Source of the eight reference animations for the gesture and seated group. Only action names, durations and group labels are recorded in `mixamo.json`; no animation data is included.
 
 ## What is not licensed here
 
