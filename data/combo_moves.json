@@ -1,0 +1,458 @@
+{
+  "fps": 24,
+  "frames": 24,
+  "emotions": [
+    {
+      "key": "happiness",
+      "zh": "高兴",
+      "en": "Happiness"
+    },
+    {
+      "key": "surprise",
+      "zh": "惊讶",
+      "en": "Surprise"
+    },
+    {
+      "key": "sadness",
+      "zh": "悲伤",
+      "en": "Sadness"
+    },
+    {
+      "key": "anger",
+      "zh": "生气",
+      "en": "Anger"
+    }
+  ],
+  "movements": [
+    {
+      "key": "head_nod",
+      "zh": "点头",
+      "en": "Nod",
+      "group": "head"
+    },
+    {
+      "key": "head_tilt",
+      "zh": "歪头",
+      "en": "Tilt",
+      "group": "head"
+    },
+    {
+      "key": "gaze_aversion",
+      "zh": "视线回避",
+      "en": "Gaze aversion",
+      "group": "gaze"
+    }
+  ],
+  "models": [
+    {
+      "key": "facecap",
+      "name": "facecap"
+    },
+    {
+      "key": "avaturn",
+      "name": "Avaturn"
+    },
+    {
+      "key": "avatarsdk",
+      "name": "AvatarSDK"
+    }
+  ],
+  "items": [
+    {
+      "slug": "facs_AU6+12__head_nod",
+      "auSlug": "facs_AU6+12",
+      "moveSlug": "head_nod",
+      "auCombo": "AU6+12",
+      "source": "facs",
+      "sourceZh": "FACS 原型",
+      "sourceEn": "FACS/EMFACS prototype",
+      "emotion": "happiness",
+      "emotionZh": "高兴",
+      "emotionEn": "Happiness",
+      "group": "head",
+      "labelZh": "AU6+12 × 点头",
+      "labelEn": "AU6+12 × Nod",
+      "definitionZh": "一次短促的低头再回位；MA-52 头部动作 B1。",
+      "definitionEn": "A short downward head pitch and return; MA-52 head action B1.",
+      "support": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "framing": "close",
+      "duration": 1.0,
+      "fps": 24,
+      "frames": 24,
+      "peakFrame": 12,
+      "rendered": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "show": true
+    },
+    {
+      "slug": "facs_AU6+12__head_tilt",
+      "auSlug": "facs_AU6+12",
+      "moveSlug": "head_tilt",
+      "auCombo": "AU6+12",
+      "source": "facs",
+      "sourceZh": "FACS 原型",
+      "sourceEn": "FACS/EMFACS prototype",
+      "emotion": "happiness",
+      "emotionZh": "高兴",
+      "emotionEn": "Happiness",
+      "group": "head",
+      "labelZh": "AU6+12 × 歪头",
+      "labelEn": "AU6+12 × Tilt",
+      "definitionZh": "头向肩侧倾斜，区别于转头；MA-52 头部动作 B4。",
+      "definitionEn": "Head tips toward the shoulder, distinct from turning; MA-52 head action B4.",
+      "support": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "framing": "close",
+      "duration": 1.0,
+      "fps": 24,
+      "frames": 24,
+      "peakFrame": 12,
+      "rendered": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "show": true
+    },
+    {
+      "slug": "facs_AU6+12__gaze_aversion",
+      "auSlug": "facs_AU6+12",
+      "moveSlug": "gaze_aversion",
+      "auCombo": "AU6+12",
+      "source": "facs",
+      "sourceZh": "FACS 原型",
+      "sourceEn": "FACS/EMFACS prototype",
+      "emotion": "happiness",
+      "emotionZh": "高兴",
+      "emotionEn": "Happiness",
+      "group": "gaze",
+      "labelZh": "AU6+12 × 视线回避",
+      "labelEn": "AU6+12 × Gaze aversion",
+      "definitionZh": "视线移开并略向下，常见于思考、犹豫或规避。",
+      "definitionEn": "Gaze moves away and slightly down, often with thinking, hesitation or avoidance.",
+      "support": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "framing": "close",
+      "duration": 1.0,
+      "fps": 24,
+      "frames": 24,
+      "peakFrame": 12,
+      "rendered": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "show": true
+    },
+    {
+      "slug": "facs_AU1+2+5+26__head_nod",
+      "auSlug": "facs_AU1+2+5+26",
+      "moveSlug": "head_nod",
+      "auCombo": "AU1+2+5+26",
+      "source": "facs",
+      "sourceZh": "FACS 原型",
+      "sourceEn": "FACS/EMFACS prototype",
+      "emotion": "surprise",
+      "emotionZh": "惊讶",
+      "emotionEn": "Surprise",
+      "group": "head",
+      "labelZh": "AU1+2+5+26 × 点头",
+      "labelEn": "AU1+2+5+26 × Nod",
+      "definitionZh": "一次短促的低头再回位；MA-52 头部动作 B1。",
+      "definitionEn": "A short downward head pitch and return; MA-52 head action B1.",
+      "support": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "framing": "close",
+      "duration": 1.0,
+      "fps": 24,
+      "frames": 24,
+      "peakFrame": 12,
+      "rendered": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "show": true
+    },
+    {
+      "slug": "facs_AU1+2+5+26__head_tilt",
+      "auSlug": "facs_AU1+2+5+26",
+      "moveSlug": "head_tilt",
+      "auCombo": "AU1+2+5+26",
+      "source": "facs",
+      "sourceZh": "FACS 原型",
+      "sourceEn": "FACS/EMFACS prototype",
+      "emotion": "surprise",
+      "emotionZh": "惊讶",
+      "emotionEn": "Surprise",
+      "group": "head",
+      "labelZh": "AU1+2+5+26 × 歪头",
+      "labelEn": "AU1+2+5+26 × Tilt",
+      "definitionZh": "头向肩侧倾斜，区别于转头；MA-52 头部动作 B4。",
+      "definitionEn": "Head tips toward the shoulder, distinct from turning; MA-52 head action B4.",
+      "support": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "framing": "close",
+      "duration": 1.0,
+      "fps": 24,
+      "frames": 24,
+      "peakFrame": 12,
+      "rendered": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "show": true
+    },
+    {
+      "slug": "facs_AU1+2+5+26__gaze_aversion",
+      "auSlug": "facs_AU1+2+5+26",
+      "moveSlug": "gaze_aversion",
+      "auCombo": "AU1+2+5+26",
+      "source": "facs",
+      "sourceZh": "FACS 原型",
+      "sourceEn": "FACS/EMFACS prototype",
+      "emotion": "surprise",
+      "emotionZh": "惊讶",
+      "emotionEn": "Surprise",
+      "group": "gaze",
+      "labelZh": "AU1+2+5+26 × 视线回避",
+      "labelEn": "AU1+2+5+26 × Gaze aversion",
+      "definitionZh": "视线移开并略向下，常见于思考、犹豫或规避。",
+      "definitionEn": "Gaze moves away and slightly down, often with thinking, hesitation or avoidance.",
+      "support": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "framing": "close",
+      "duration": 1.0,
+      "fps": 24,
+      "frames": 24,
+      "peakFrame": 12,
+      "rendered": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "show": true
+    },
+    {
+      "slug": "facs_AU1+4+15__head_nod",
+      "auSlug": "facs_AU1+4+15",
+      "moveSlug": "head_nod",
+      "auCombo": "AU1+4+15",
+      "source": "facs",
+      "sourceZh": "FACS 原型",
+      "sourceEn": "FACS/EMFACS prototype",
+      "emotion": "sadness",
+      "emotionZh": "悲伤",
+      "emotionEn": "Sadness",
+      "group": "head",
+      "labelZh": "AU1+4+15 × 点头",
+      "labelEn": "AU1+4+15 × Nod",
+      "definitionZh": "一次短促的低头再回位；MA-52 头部动作 B1。",
+      "definitionEn": "A short downward head pitch and return; MA-52 head action B1.",
+      "support": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "framing": "close",
+      "duration": 1.0,
+      "fps": 24,
+      "frames": 24,
+      "peakFrame": 12,
+      "rendered": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "show": true
+    },
+    {
+      "slug": "facs_AU1+4+15__head_tilt",
+      "auSlug": "facs_AU1+4+15",
+      "moveSlug": "head_tilt",
+      "auCombo": "AU1+4+15",
+      "source": "facs",
+      "sourceZh": "FACS 原型",
+      "sourceEn": "FACS/EMFACS prototype",
+      "emotion": "sadness",
+      "emotionZh": "悲伤",
+      "emotionEn": "Sadness",
+      "group": "head",
+      "labelZh": "AU1+4+15 × 歪头",
+      "labelEn": "AU1+4+15 × Tilt",
+      "definitionZh": "头向肩侧倾斜，区别于转头；MA-52 头部动作 B4。",
+      "definitionEn": "Head tips toward the shoulder, distinct from turning; MA-52 head action B4.",
+      "support": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "framing": "close",
+      "duration": 1.0,
+      "fps": 24,
+      "frames": 24,
+      "peakFrame": 12,
+      "rendered": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "show": true
+    },
+    {
+      "slug": "facs_AU1+4+15__gaze_aversion",
+      "auSlug": "facs_AU1+4+15",
+      "moveSlug": "gaze_aversion",
+      "auCombo": "AU1+4+15",
+      "source": "facs",
+      "sourceZh": "FACS 原型",
+      "sourceEn": "FACS/EMFACS prototype",
+      "emotion": "sadness",
+      "emotionZh": "悲伤",
+      "emotionEn": "Sadness",
+      "group": "gaze",
+      "labelZh": "AU1+4+15 × 视线回避",
+      "labelEn": "AU1+4+15 × Gaze aversion",
+      "definitionZh": "视线移开并略向下，常见于思考、犹豫或规避。",
+      "definitionEn": "Gaze moves away and slightly down, often with thinking, hesitation or avoidance.",
+      "support": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "framing": "close",
+      "duration": 1.0,
+      "fps": 24,
+      "frames": 24,
+      "peakFrame": 12,
+      "rendered": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "show": true
+    },
+    {
+      "slug": "facs_AU4+5+7+23__head_nod",
+      "auSlug": "facs_AU4+5+7+23",
+      "moveSlug": "head_nod",
+      "auCombo": "AU4+5+7+23",
+      "source": "facs",
+      "sourceZh": "FACS 原型",
+      "sourceEn": "FACS/EMFACS prototype",
+      "emotion": "anger",
+      "emotionZh": "生气",
+      "emotionEn": "Anger",
+      "group": "head",
+      "labelZh": "AU4+5+7+23 × 点头",
+      "labelEn": "AU4+5+7+23 × Nod",
+      "definitionZh": "一次短促的低头再回位；MA-52 头部动作 B1。",
+      "definitionEn": "A short downward head pitch and return; MA-52 head action B1.",
+      "support": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "framing": "close",
+      "duration": 1.0,
+      "fps": 24,
+      "frames": 24,
+      "peakFrame": 12,
+      "rendered": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "show": true
+    },
+    {
+      "slug": "facs_AU4+5+7+23__head_tilt",
+      "auSlug": "facs_AU4+5+7+23",
+      "moveSlug": "head_tilt",
+      "auCombo": "AU4+5+7+23",
+      "source": "facs",
+      "sourceZh": "FACS 原型",
+      "sourceEn": "FACS/EMFACS prototype",
+      "emotion": "anger",
+      "emotionZh": "生气",
+      "emotionEn": "Anger",
+      "group": "head",
+      "labelZh": "AU4+5+7+23 × 歪头",
+      "labelEn": "AU4+5+7+23 × Tilt",
+      "definitionZh": "头向肩侧倾斜，区别于转头；MA-52 头部动作 B4。",
+      "definitionEn": "Head tips toward the shoulder, distinct from turning; MA-52 head action B4.",
+      "support": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "framing": "close",
+      "duration": 1.0,
+      "fps": 24,
+      "frames": 24,
+      "peakFrame": 12,
+      "rendered": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "show": true
+    },
+    {
+      "slug": "facs_AU4+5+7+23__gaze_aversion",
+      "auSlug": "facs_AU4+5+7+23",
+      "moveSlug": "gaze_aversion",
+      "auCombo": "AU4+5+7+23",
+      "source": "facs",
+      "sourceZh": "FACS 原型",
+      "sourceEn": "FACS/EMFACS prototype",
+      "emotion": "anger",
+      "emotionZh": "生气",
+      "emotionEn": "Anger",
+      "group": "gaze",
+      "labelZh": "AU4+5+7+23 × 视线回避",
+      "labelEn": "AU4+5+7+23 × Gaze aversion",
+      "definitionZh": "视线移开并略向下，常见于思考、犹豫或规避。",
+      "definitionEn": "Gaze moves away and slightly down, often with thinking, hesitation or avoidance.",
+      "support": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "framing": "close",
+      "duration": 1.0,
+      "fps": 24,
+      "frames": 24,
+      "peakFrame": 12,
+      "rendered": {
+        "facecap": true,
+        "avaturn": true,
+        "avatarsdk": true
+      },
+      "show": true
+    }
+  ]
+}

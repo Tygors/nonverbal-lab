@@ -1,6 +1,6 @@
 # Data license
 
-The contents of `data/` (`combos.json`, `au_map.json`, `movements.json`, `mixamo.json`) and the combination/movement tables in this repository are released under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
+The contents of `data/` (`combos.json`, `au_map.json`, `movements.json`, `mixamo.json`, `combo_moves.json`) and the combination/movement tables in this repository are released under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
 
 You may share and adapt the data for any purpose, including commercial use, provided you give appropriate credit, link to the license, and indicate if changes were made.
 
@@ -17,6 +17,7 @@ Please credit this repository and the original coding sources:
 - **MUMIN** — Allwood, J., Cerrato, L., Jokinen, K., Navarretta, C., & Paggio, P. *The MUMIN coding scheme for the annotation of feedback, turn management and sequencing phenomena*. Language Resources and Evaluation 41:273–287 (2007). Used as a head/gaze coding vocabulary.
 - **McNeill gesture types and phases** — McNeill, D. *Hand and Mind* (1992) and related work. Used as a gesture-type/phrase vocabulary for the arm/hand movements.
 - **Mixamo (Adobe)** — <https://www.mixamo.com/>. Source of the eight reference animations for the gesture and seated group. Only action names, durations and group labels are recorded in `mixamo.json`; no animation data is included.
+- **AU × movement pairing** — the 12 combinations in `combo_moves.json` pair the FACS prototype AU sets above with MUMIN-style head/gaze actions. The pairing is this project's selection, not a published joint coding standard.
 
 ## What is not licensed here
 

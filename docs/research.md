@@ -37,6 +37,10 @@ The body has no single standard equivalent to FACS. The atlas borrows a taxonomy
 
 **Caution:** the same body movement can serve many functions; none of these codes identifies an emotion, a lie or a clinical state. The atlas is a reference for co-occurrence and timing, not a decoder.
 
+## AU × head/gaze pairings
+
+The combination section pairs four FACS prototype AU sets with three head/gaze actions (nod, tilt, gaze aversion), using the AU combos from the facial atlas and the head/gaze values from MUMIN. The pairing is a design choice for visual comparison, not a published joint coding scheme; it does not imply that the expression and the movement form a recognised emotional display.
+
 ## Everyday gesture reference
 
 The Mixamo gesture group fills a different gap from MA-52: it provides recognizable, full-body actions (thinking, greeting, pointing, speech beats, arguing, idle, seated) with natural shoulder and elbow motion, rather than subtle micro-actions coded from interviews. It is a production animation reference, not a research coding scheme. The eight actions are retargeted onto the two avatar rigs; raw FBX files are not redistributed. Mixamo is operated by Adobe — check its current terms before commercial reuse.

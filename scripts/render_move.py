@@ -3,9 +3,11 @@
 Usage:
   blender -b -P scripts/render_move.py -- --glb assets/avaturn.glb --tag avaturn --slug head_nod
   blender -b -P scripts/render_move.py -- --glb assets/facecap.glb --tag facecap --slug all
+  blender -b -P scripts/render_move.py -- --glb assets/avaturn.glb --tag avaturn --slug head_nod --combo facs_AU6+12
 """
 
 import bpy
+import json
 import math
 import os
 import sys
@@ -30,14 +32,25 @@ def arg(name, default=None):
 SRC = arg("--glb")
 TAG = arg("--tag")
 WANT = arg("--slug", "all")
+COMBO = arg("--combo")
 FORCE = "--force" in ARGV
 if not SRC or not TAG:
-    raise SystemExit("usage: -- --glb <path> --tag <facecap|avaturn|avatarsdk> [--slug <slug|all>] [--force]")
+    raise SystemExit("usage: -- --glb <path> --tag <facecap|avaturn|avatarsdk> [--slug <slug|all>] [--combo <combo_slug>] [--force]")
 if not os.path.isabs(SRC):
     SRC = os.path.join(ROOT, SRC)
 RIG = MD.MODEL_RIGS[TAG]
-OUT = os.path.join(ROOT, "media/_raw_move", TAG)
+OUT = os.path.join(ROOT, "media/_raw_combo" if COMBO else "media/_raw_move", TAG)
 N = 24
+AU = None
+INTENSITY = 0.70
+if COMBO:
+    if WANT == "all":
+        raise SystemExit("--combo needs a single --slug")
+    rows = json.load(open(os.path.join(ROOT, "data/combos.json")))["combos"]
+    row = next((c for c in rows if c["slug"] == COMBO), None)
+    if not row or not row.get("rendered") or not row.get("auKeys"):
+        raise SystemExit(f"unknown or non-renderable combo: {COMBO}")
+    AU = row["auKeys"]
 
 AX = {"x": Vector((1, 0, 0)), "y": Vector((0, 1, 0)), "z": Vector((0, 0, 1))}
 
@@ -166,6 +179,30 @@ def set_morph(name, val):
         ks = m.data.shape_keys
         if ks and name in ks.key_blocks:
             ks.key_blocks[name].value = val
+
+
+def morph_key(k):
+    if TAG == "facecap":
+        return k
+    if k.endswith("_L"):
+        return k[:-2] + "Left"
+    if k.endswith("_R"):
+        return k[:-2] + "Right"
+    return k
+
+
+def au_factor(f):
+    if f <= 4:
+        return 0.0
+    if f <= 10:
+        t = (f - 4) / 6.0
+        return t * t * (3 - 2 * t)
+    if f <= 18:
+        return 1.0
+    if f <= 22:
+        t = (f - 18) / 4.0
+        return 1 - t * t * (3 - 2 * t)
+    return 0.0
 
 
 def apply_gaze(yaw, pitch):
@@ -375,7 +412,10 @@ scene.render.image_settings.file_format = "PNG"
 # ---------- render loop ----------
 selected = [m for m in MD.MOVES if WANT in ("all", m["slug"]) and m["support"].get(TAG)]
 for move in selected:
-    d = os.path.join(OUT, move["group"], move["slug"])
+    if COMBO:
+        d = os.path.join(OUT, move["slug"], COMBO)
+    else:
+        d = os.path.join(OUT, move["group"], move["slug"])
     os.makedirs(d, exist_ok=True)
     done = all(os.path.exists(os.path.join(d, f"f_{f:04d}.png")) for f in range(1, N + 1))
     if done and not FORCE:
@@ -385,7 +425,11 @@ for move in selected:
     for f in range(1, N + 1):
         t = (f - 1) / (N - 1)
         apply_frame(move, t)
+        if AU:
+            k = au_factor(f) * INTENSITY
+            for key, val in AU.items():
+                set_morph(morph_key(key), val * k)
         scene.render.filepath = os.path.join(d, f"f_{f:04d}.png")
         bpy.ops.render.render(write_still=True)
-    print("SEQ", TAG, move["group"], move["slug"], flush=True)
+    print("SEQ", TAG, move["group"], move["slug"], COMBO or "", flush=True)
 print("DONE")

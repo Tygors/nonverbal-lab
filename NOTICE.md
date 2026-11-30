@@ -27,7 +27,7 @@ The live 3D viewer uses a vendored copy of [three.js](https://threejs.org) r160 
 
 ## Rendered media (`media/`)
 
-The clips, stills, comparison videos, sheets, micro-movement media (`media/move/`) and Mixamo gesture/seated media (`media/mixamo/`) are renders produced by the scripts in this repository. The facial and micro-movement media derive from the models above; the gesture media also derives from the Mixamo animations described above. The neutral stool and floor used for the seated clip are procedural geometry created by this project. All media is distributed as a research/demo artifact together with this notice. If a rights holder objects, open an issue and the affected files will be removed.
+The clips, stills, comparison videos, sheets, micro-movement media (`media/move/`), Mixamo gesture/seated media (`media/mixamo/`) and AU × movement media (`media/combo/`) are renders produced by the scripts in this repository. The facial and micro-movement media derive from the models above; the gesture media also derives from the Mixamo animations described above. The neutral stool and floor used for the seated clip are procedural geometry created by this project. The AU × head/gaze pairings are this project's selection of existing FACS prototype and MUMIN-style codes, not a third-party dataset. All media is distributed as a research/demo artifact together with this notice. If a rights holder objects, open an issue and the affected files will be removed.
 
 ## Research sources
 

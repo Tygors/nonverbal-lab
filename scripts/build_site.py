@@ -14,15 +14,20 @@ XDATA = json.load(open(os.path.join(ROOT, "data/mixamo.json")))
 xmoves = json.dumps(XDATA["items"], ensure_ascii=False)
 xgroups = json.dumps(XDATA["groups"], ensure_ascii=False)
 xmodels = json.dumps(XDATA["models"], ensure_ascii=False)
+CDATA = json.load(open(os.path.join(ROOT, "data/combo_moves.json")))
+citems = json.dumps(CDATA["items"], ensure_ascii=False)
+cemos = json.dumps(CDATA["emotions"], ensure_ascii=False)
+cmovedefs = json.dumps(CDATA["movements"], ensure_ascii=False)
+cmodels = json.dumps(CDATA["models"], ensure_ascii=False)
 
 STR = {
 "zh": {
- "brand_sub": "非言语实验室 · v0.3",
- "nav_atlas": "图谱", "nav_moves": "微动作", "nav_mixamo": "动作库", "nav_live": "实时", "nav_use": "用法", "nav_contents": "内容", "nav_run": "运行", "nav_extend": "扩展", "nav_license": "许可",
+ "brand_sub": "非言语实验室 · v0.4",
+ "nav_atlas": "图谱", "nav_moves": "微动作", "nav_mixamo": "动作库", "nav_combo": "AU×动作", "nav_live": "实时", "nav_use": "用法", "nav_contents": "内容", "nav_run": "运行", "nav_extend": "扩展", "nav_license": "许可",
  "eyebrow": "OPEN-SOURCE · 可复现",
  "title_sub": "AU、微表情与微动作图谱",
- "lede": "52 组 AU 组合，来自 <b>CASME II</b>、<b>FACS/EMFACS</b> 和 <b>MELAB</b>；渲染到三张不同的脸上。浏览器里按情绪浏览、三列对比、<b>0.1–1× 调速</b>和逐帧查看。另有 8 个 Mixamo 动作（含坐姿），重定向到两套 avatar。数据、片段、模型和渲染脚本都在仓库里。",
- "stat1": "AU 组合", "stat2": "模型", "stat3": "AU 片段", "stat4": "强度 0–1", "stat5": "Mixamo 动作",
+ "lede": "52 组 AU 组合，来自 <b>CASME II</b>、<b>FACS/EMFACS</b> 和 <b>MELAB</b>；渲染到三张不同的脸上。浏览器里按情绪浏览、三列对比、<b>0.1–1× 调速</b>和逐帧查看。另有 8 个 Mixamo 动作（含坐姿）和 12 组 AU × 头/视线组合。数据、片段、模型和渲染脚本都在仓库里。",
+ "stat1": "AU 组合", "stat2": "模型", "stat3": "AU 片段", "stat4": "强度 0–1", "stat5": "Mixamo 动作", "stat6": "AU × 动作",
  "cta_live": "试试实时 3D", "cta_atlas": "浏览图谱", "cta_mixamo": "看 Mixamo 动作", "cta_contents": "仓库里有什么", "cta_extend": "扩展它",
  "use_kicker": "01 / what you can do", "use_title": "拿到之后能做什么",
  "use_sub": "不是论文，是一套可以直接浏览、对比和继续加工的材料。",
@@ -45,11 +50,14 @@ STR = {
  "mx_kicker": "05 / mixamo gestures", "mx_title": "Mixamo 动作库",
  "mx_sub": "7 个站立动作 + 1 个坐姿基线（中性凳子、双脚落地），从 Mixamo 骨架重定向到两套 avatar；30fps、每段 3 秒、全身机位、单次播放（可重播）。原始 FBX 不入库，许可见 NOTICE.md。",
  "mx_replay_all": "重播全部", "mx_excerpt": "3 秒节选", "mx_fps": "30fps · 3s", "mx_native": "原片", "mx_sec": "秒", "mx_missing": "尚未渲染",
+ "combo_kicker": "06 / au × movement", "combo_title": "AU × 微动作",
+ "combo_sub": "4 个 FACS 原型 × 3 个头/视线动作，三模型同一时间轴：表情 morph 与头/视线骨骼一起渲染，1 秒循环。组合是可视化，不是情绪判断。",
+ "c_au": "表情", "c_move": "动作",
  "lab_kicker": "03 / the atlas", "lab_title": "52 组 · 三张脸 · 可调速",
  "lab_sub": "选情绪或来源；下方三列同步。底部播放条控制速度、帧和时间轴；点卡片放大。",
  "f_src": "来源", "f_view": "视图", "f_all": "全部", "f_video": "动画", "f_still": "静帧", "f_random": "随机一组", "f_copy": "复制当前链接",
  "reel_open": "单独打开 →",
- "contents_kicker": "06 / what's inside", "contents_title": "仓库内容",
+ "contents_kicker": "07 / what's inside", "contents_title": "仓库内容",
  "contents_sub": "演示媒体已经包含；模型文件也在 assets/，可以直接重渲。",
  "th_path": "路径", "th_desc": "内容",
  "c1d": "55 条组合记录（52 条可渲），中英字段、AU 键、来源、备注。",
@@ -62,31 +70,33 @@ STR = {
  "c8d": "三套 GLB、贴图，以及 vendor 的 three.js；来源见 NOTICE.md。",
  "c9d": "8 个 Mixamo 动作 × 2 套 avatar，30fps、3 秒节选、600×734；坐姿带中性凳子与地面，原始 FBX 不入库。",
  "c10d": "Mixamo 动作清单、分组、原片长度与节选长度。",
- "run_kicker": "07 / run it", "run_title": "怎么跑",
+ "c11d": "4 个 FACS 原型 × 3 个头/视线动作 × 3 模型，1 秒 MP4 与静帧。",
+ "c12d": "12 组 AU × 动作组合的数据记录、支持矩阵与峰值帧。",
+ "run_kicker": "08 / run it", "run_title": "怎么跑",
  "run_sub": "页面不需要构建；Live 3D 需要本地服务器或 Pages（浏览器不允许 file:// 加载模块）。重新渲染需要 Blender 5.x、Python 3 和 ffmpeg。",
  "run_page": "预览页面", "run_build": "重新生成页面", "run_render": "重新渲染（示例）",
- "ext_kicker": "08 / extend it", "ext_title": "怎么加东西",
+ "ext_kicker": "09 / extend it", "ext_title": "怎么加东西",
  "x1t": "加一个模型", "x1d": "放入带 ARKit/OCulus 命名的 GLB，登记到脚本；键名同时支持 <code>mouthSmile_L</code> 与 <code>mouthSmileLeft</code> 两种写法。表情键分散在多个网格时会自动跨网格同步。",
  "x2t": "加一套编码", "x2d": "在 <code>data/combos.json</code> 增加 source / combo / noteZh / noteEn，重渲后页面会自动出现。当前 3 个不可渲组合（含 AU38/40）会在数据里标 <code>rendered:false</code>。",
  "schema": "数据形状",
- "notes_kicker": "09 / notes", "notes_title": "使用前知道这几件事",
+ "notes_kicker": "10 / notes", "notes_title": "使用前知道这几件事",
  "n1": "三张脸都是合成/虚拟角色，不对应真实人物。",
  "n2": "强度统一 0.7、1 秒放慢；真实微表情约 0.1–0.3、0.1–0.5 秒。",
  "n3": "这是编码可视化，不是测谎器或诊断工具；Bond & DePaulo (2006) 的 54% 是常用基线。",
  "n4": "模型与媒体许可见 <code>NOTICE.md</code>；商用前请自行核对。",
  "license_text": "代码 MIT；数据 CC BY 4.0；演示媒体随仓库分发。第三方模型与 Mixamo 动画来源和限制见 <code>NOTICE.md</code>。来源：CASME II objective classes（Wang et al., 2017）；FACS/EMFACS（Ekman &amp; Friesen）；MELAB 简化指南；Mixamo（Adobe）。",
- "footer1": "Nonverbal Lab · v0.3 · 2026-11",
+ "footer1": "Nonverbal Lab · v0.4 · 2026-11",
  "footer2": "代码 MIT · 数据 CC BY 4.0 · 演示媒体随仓库分发 · 模型来源见 NOTICE.md",
  "pb_play": "暂停", "pb_pause": "播放", "pb_prev": "−1 帧", "pb_next": "+1 帧", "pb_speed": "速度", "pb_loop": "循环", "pb_on": "开", "pb_off": "关", "pb_sync": "同步",
  "replay_row": "重播本行", "copy_row": "复制链接", "copied": "链接已复制", "peak": "峰值", "one_sec": "1s", "empty": "这个筛选下没有组合",
 },
 "en": {
- "brand_sub": "nonverbal lab · v0.3",
- "nav_atlas": "Atlas", "nav_moves": "Moves", "nav_mixamo": "Gestures", "nav_live": "Live", "nav_use": "Use", "nav_contents": "Contents", "nav_run": "Run", "nav_extend": "Extend", "nav_license": "License",
+ "brand_sub": "nonverbal lab · v0.4",
+ "nav_atlas": "Atlas", "nav_moves": "Moves", "nav_mixamo": "Gestures", "nav_combo": "AU×Moves", "nav_live": "Live", "nav_use": "Use", "nav_contents": "Contents", "nav_run": "Run", "nav_extend": "Extend", "nav_license": "License",
  "eyebrow": "OPEN-SOURCE · REPRODUCIBLE",
  "title_sub": "AU, micro-expression & movement atlas",
- "lede": "52 AU combinations from <b>CASME II</b>, <b>FACS/EMFACS</b> and the <b>MELAB</b> guide, rendered on three different faces. Browse by emotion, compare three models side by side, and scrub from <b>0.1–1×</b> frame by frame. Eight Mixamo actions, including a seated idle, are retargeted onto both avatars. Data, clips, models and render scripts are all in the repo.",
- "stat1": "AU combinations", "stat2": "faces", "stat3": "AU clips", "stat4": "intensity 0–1", "stat5": "Mixamo actions",
+ "lede": "52 AU combinations from <b>CASME II</b>, <b>FACS/EMFACS</b> and the <b>MELAB</b> guide, rendered on three different faces. Browse by emotion, compare three models side by side, and scrub from <b>0.1–1×</b> frame by frame. Eight Mixamo actions, including a seated idle, and 12 AU × head/gaze combinations are also in the repo. Data, clips, models and render scripts are all here.",
+ "stat1": "AU combinations", "stat2": "faces", "stat3": "AU clips", "stat4": "intensity 0–1", "stat5": "Mixamo actions", "stat6": "AU × moves",
  "cta_live": "Try live 3D", "cta_atlas": "Browse the atlas", "cta_mixamo": "Mixamo gestures", "cta_contents": "What's inside", "cta_extend": "Extend it",
  "use_kicker": "01 / what you can do", "use_title": "What you can do with it",
  "use_sub": "Not a paper — a set of materials you can browse, compare and build on.",
@@ -109,11 +119,14 @@ STR = {
  "mx_kicker": "05 / mixamo gestures", "mx_title": "Mixamo gesture library",
  "mx_sub": "Seven standing actions plus a seated baseline (neutral stool, feet on the floor), retargeted from Mixamo FBX onto both avatars: 30 fps, 3-second excerpts, full-body framing, single playback with replay. Raw FBX files are not redistributed; see NOTICE.md.",
  "mx_replay_all": "Replay all", "mx_excerpt": "3 s excerpt", "mx_fps": "30fps · 3s", "mx_native": "native", "mx_sec": "s", "mx_missing": "Not rendered yet",
+ "combo_kicker": "06 / au × movement", "combo_title": "AU × movement",
+ "combo_sub": "Four FACS prototypes × three head/gaze actions on all three models: facial morphs and head/gaze bones rendered on one timeline, one-second loops. The pairing is a visualisation, not an emotion judgment.",
+ "c_au": "Expression", "c_move": "Movement",
  "lab_kicker": "03 / the atlas", "lab_title": "52 combinations · three faces · adjustable speed",
  "lab_sub": "Pick an emotion or source; the three columns play in sync. The bottom bar controls speed, frames and the shared timeline. Click a card to enlarge.",
  "f_src": "Source", "f_view": "View", "f_all": "All", "f_video": "Clips", "f_still": "Stills", "f_random": "Random", "f_copy": "Copy link",
  "reel_open": "Open video →",
- "contents_kicker": "06 / what's inside", "contents_title": "Repository contents",
+ "contents_kicker": "07 / what's inside", "contents_title": "Repository contents",
  "contents_sub": "Demo media is included, and the model files are in assets/ — so you can re-render immediately.",
  "th_path": "Path", "th_desc": "Contents",
  "c1d": "55 combination records (52 renderable) with bilingual fields, AU keys, source and notes.",
@@ -126,20 +139,22 @@ STR = {
  "c8d": "Three GLBs, textures, and the vendored three.js; provenance in NOTICE.md.",
  "c9d": "Eight Mixamo actions × two avatars at 30 fps, 3-second excerpts, 600×734; the seated clip includes a neutral stool and floor. Raw FBX files are not redistributed.",
  "c10d": "Mixamo action list, groups, native lengths and excerpt lengths.",
- "run_kicker": "07 / run it", "run_title": "Run it",
+ "c11d": "Four FACS prototypes × three head/gaze actions on all three models, one-second MP4s and stills.",
+ "c12d": "Twelve AU × movement records with per-model support and peak frames.",
+ "run_kicker": "08 / run it", "run_title": "Run it",
  "run_sub": "The page needs no build. Live 3D needs a local server or Pages (browsers block module imports from file://). Re-rendering needs Blender 5.x, Python 3 and ffmpeg.",
  "run_page": "Preview the page", "run_build": "Rebuild the page", "run_render": "Re-render (example)",
- "ext_kicker": "08 / extend it", "ext_title": "Extend it",
+ "ext_kicker": "09 / extend it", "ext_title": "Extend it",
  "x1t": "Add a model", "x1d": "Drop in a GLB with ARKit/Oculus names and register it. Both <code>mouthSmile_L</code> and <code>mouthSmileLeft</code> naming schemes are supported; keys spread over multiple meshes are applied across all of them.",
  "x2t": "Add an encoding", "x2d": "Add source / combo / noteZh / noteEn to <code>data/combos.json</code>, re-render, and the page picks it up. The three non-renderable combos (AU38/40) are kept with <code>rendered:false</code>.",
  "schema": "Data shape",
- "notes_kicker": "09 / notes", "notes_title": "A few things to know",
+ "notes_kicker": "10 / notes", "notes_title": "A few things to know",
  "n1": "All three faces are synthetic/virtual characters; none corresponds to a real person.",
  "n2": "Intensity is fixed at 0.7 and slowed to 1 s; real micro-expressions are roughly 0.1–0.3 intensity and 0.1–0.5 s.",
  "n3": "This is an encoding visualisation, not a lie detector or diagnostic tool. Bond & DePaulo (2006) put lie-detection accuracy at 54%.",
  "n4": "Model and media licenses are documented in <code>NOTICE.md</code>; verify before commercial use.",
  "license_text": "Code: MIT. Data: CC BY 4.0. Demo media is distributed with the repo. Third-party model and Mixamo animation provenance and caveats are in <code>NOTICE.md</code>. Sources: CASME II objective classes (Wang et al., 2017); FACS/EMFACS (Ekman &amp; Friesen); MELAB simplified guide; Mixamo (Adobe).",
- "footer1": "Nonverbal Lab · v0.3 · 2026-11",
+ "footer1": "Nonverbal Lab · v0.4 · 2026-11",
  "footer2": "Code MIT · Data CC BY 4.0 · Demo media included · Model provenance in NOTICE.md",
  "pb_play": "Pause", "pb_pause": "Play", "pb_prev": "−1 frame", "pb_next": "+1 frame", "pb_speed": "Speed", "pb_loop": "Loop", "pb_on": "on", "pb_off": "off", "pb_sync": "Sync",
  "replay_row": "Replay row", "copy_row": "Copy link", "copied": "Link copied", "peak": "peak", "one_sec": "1s", "empty": "No combinations in this filter",
@@ -278,8 +293,8 @@ h2{font-size:28px}
 </head>
 <body>
 <div class="nav">
-  <div class="brand">Nonverbal Lab <small data-i18n="brand_sub">非言语实验室 · v0.3</small></div>
-  <nav><a href="#live" data-i18n="nav_live">实时</a><a href="#lab" data-i18n="nav_atlas">图谱</a><a href="#moves" data-i18n="nav_moves">微动作</a><a href="#mixamo" data-i18n="nav_mixamo">动作库</a><a href="#use" data-i18n="nav_use">用法</a><a href="#contents" data-i18n="nav_contents">内容</a><a href="#run" data-i18n="nav_run">运行</a><a href="#extend" data-i18n="nav_extend">扩展</a><a href="#license" data-i18n="nav_license">许可</a><a href="https://github.com/Tygors/nonverbal-lab" target="_blank" rel="noopener">GitHub</a></nav>
+  <div class="brand">Nonverbal Lab <small data-i18n="brand_sub">非言语实验室 · v0.4</small></div>
+  <nav><a href="#live" data-i18n="nav_live">实时</a><a href="#lab" data-i18n="nav_atlas">图谱</a><a href="#moves" data-i18n="nav_moves">微动作</a><a href="#mixamo" data-i18n="nav_mixamo">动作库</a><a href="#combo" data-i18n="nav_combo">AU×动作</a><a href="#use" data-i18n="nav_use">用法</a><a href="#contents" data-i18n="nav_contents">内容</a><a href="#run" data-i18n="nav_run">运行</a><a href="#extend" data-i18n="nav_extend">扩展</a><a href="#license" data-i18n="nav_license">许可</a><a href="https://github.com/Tygors/nonverbal-lab" target="_blank" rel="noopener">GitHub</a></nav>
   <button class="lang" id="langBtn">EN</button>
 </div>
 <main>
@@ -295,6 +310,7 @@ h2{font-size:28px}
         <div class="stat"><b>156</b><span data-i18n="stat3">AU 片段</span></div>
         <div class="stat"><b>0–1</b><span data-i18n="stat4">强度 0–1</span></div>
         <div class="stat"><b>8</b><span data-i18n="stat5">Mixamo 动作</span></div>
+        <div class="stat"><b>12</b><span data-i18n="stat6">AU × 动作</span></div>
       </div>
       <div class="cta"><a class="btn primary" href="#live" data-i18n="cta_live">试试实时 3D</a><a class="btn" href="#lab" data-i18n="cta_atlas">浏览图谱</a><a class="btn" href="#mixamo" data-i18n="cta_mixamo">看 Mixamo 动作</a><a class="btn" href="https://github.com/Tygors/nonverbal-lab" target="_blank" rel="noopener">GitHub</a></div>
     </div>
@@ -409,6 +425,30 @@ h2{font-size:28px}
   <div id="mxgrid"></div>
 </section>
 
+<section id="combo">
+  <div class="kicker" data-i18n="combo_kicker">06 / au × movement</div><h2 data-i18n="combo_title">AU × 微动作</h2><p class="sub" data-i18n="combo_sub"></p>
+  <div class="lab-tools">
+    <div class="toolbar" id="cemos"></div>
+    <div class="toolbar" id="cmovebar"></div>
+    <div class="toolbar">
+      <span class="src" data-i18n="m_view">视图</span>
+      <button class="chip" data-cmode="video" data-i18n="m_clip">动画</button>
+      <button class="chip" data-cmode="still" data-i18n="m_still">静帧</button>
+    </div>
+  </div>
+  <div class="mbar">
+    <button id="cPlay" class="primary" data-i18n="pb_play">暂停</button>
+    <button id="cPrev" data-i18n="pb_prev">−1 帧</button>
+    <button id="cNext" data-i18n="pb_next">+1 帧</button>
+    <div class="pb-time" id="cFrameLbl">00 / 24</div>
+    <input id="cFrame" class="grow" type="range" min="0" max="23" step="1" value="0">
+    <div class="speed"><label data-i18n="pb_speed">速度</label><input id="cSpeed" type="range" min="10" max="100" step="5" value="50"><span class="pb-time" id="cSpeedLbl">0.50×</span></div>
+    <button id="cLoop" data-i18n="pb_loop">循环</button>
+    <button id="cSync" data-i18n="pb_sync">同步</button>
+  </div>
+  <div id="cgrid"></div>
+</section>
+
 <section id="contents">
   <div class="kicker" data-i18n="contents_kicker">what's inside</div><h2 data-i18n="contents_title">仓库内容</h2><p class="sub" data-i18n="contents_sub"></p>
   <table>
@@ -423,6 +463,8 @@ h2{font-size:28px}
     <tr><td><code>assets/</code></td><td data-i18n="c8d"></td></tr>
     <tr><td><code>media/mixamo/</code></td><td data-i18n="c9d"></td></tr>
     <tr><td><code>data/mixamo.json</code></td><td data-i18n="c10d"></td></tr>
+    <tr><td><code>media/combo/</code></td><td data-i18n="c11d"></td></tr>
+    <tr><td><code>data/combo_moves.json</code></td><td data-i18n="c12d"></td></tr>
   </table>
 </section>
 
@@ -442,7 +484,12 @@ python3 scripts/compose.py
 
 # Mixamo clips need your own FBX in local/experiments/mixamo/
 blender -b -P scripts/render_mixamo.py -- --glb assets/avaturn.glb --tag avaturn --slug all
-python3 scripts/compose_mixamo.py</pre></div>
+python3 scripts/compose_mixamo.py
+
+# AU × head/gaze (one pair; loop over combo_pairs_data.py for the set)
+blender -b -P scripts/render_move.py -- --glb assets/avaturn.glb --tag avaturn --slug head_nod --combo facs_AU6+12
+python3 scripts/compose_combo.py
+python3 scripts/build_combo_data.py</pre></div>
 </section>
 
 <section id="extend">
@@ -472,7 +519,7 @@ python3 scripts/compose_mixamo.py</pre></div>
   </div>
 </section>
 
-<footer><div data-i18n="footer1">Nonverbal Lab · v0.3 · 2026-11</div><div data-i18n="footer2"></div><div><a href="https://github.com/Tygors/nonverbal-lab">GitHub</a> · <a href="https://tygors.github.io/nonverbal-lab/">GitHub Pages</a></div></footer>
+<footer><div data-i18n="footer1">Nonverbal Lab · v0.4 · 2026-11</div><div data-i18n="footer2"></div><div><a href="https://github.com/Tygors/nonverbal-lab">GitHub</a> · <a href="https://tygors.github.io/nonverbal-lab/">GitHub Pages</a></div></footer>
 </main>
 
 <div class="playbar" id="playbar">
@@ -497,6 +544,7 @@ const STR=__STR__;
 const DATA=__DATA__, EMOS=__EMOS__, MODELS=__MODELS__;
 const MOVES=__MOVES__, MGROUPS=__MGROUPS__, MSOURCES=__MSOPS__, MMODELS=__MMODELS__;
 const XMOVES=__XMOVES__, MXGROUPS=__XGROUPS__, MXMODELS=__XMODELS__;
+const CITEMS=__CITEMS__, CEMOS=__CEMOS__, CMOVEDEFS=__CMOVEDEFS__, CMODELS=__CMODELS__;
 const SRC_COLOR={casme2:'#6e8bff',melab:'#e5b567',facs:'#82c8a0'};
 const MSRC_COLOR={ma52:'#82c8a0',mumin:'#e5b567',mcneill:'#6e8bff'};
 let LANG='zh';
@@ -523,6 +571,7 @@ function applyLang(){
  try{localStorage.setItem('atlas-lang-v2',LANG);}catch(e){}
  buildChips(); fillLiveCombos(); render(); buildMoveChips(); renderMoves(); updateMBar();
  buildMxGroups(); renderMixamo(); updateMxBar();
+ buildComboChips(); renderCombos(); updateComboBar();
 }
 function bind(v,src,poster){v.muted=true;v.loop=state.loop;v.playsInline=true;v.preload='none';if(poster)v.poster=poster;v.dataset.src=src;
  v.addEventListener('loadeddata',()=>{v.playbackRate=state.speed;try{v.currentTime=state.frame/24;}catch(e){}if(state.playing)v.play().catch(()=>{});});}
@@ -604,13 +653,14 @@ document.getElementById('syncBtn').onclick=()=>{setAllFrame(0,false);if(state.pl
 function setHash(combo){const p=new URLSearchParams();p.set('emo',state.emo);p.set('src',state.src);p.set('mode',state.mode);if(combo)p.set('combo',combo);history.replaceState(null,'','#'+p.toString());}
 function copyLink(combo){setHash(combo);const url=location.href;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>toast(url));}
 function toast(x){const n=document.getElementById('toast');n.textContent=x;n.classList.add('show');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('show'),1800);}
-function init(){const p=new URLSearchParams(location.hash.slice(1));if(p.get('emo'))state.emo=p.get('emo');if(p.get('src'))state.src=p.get('src');if(p.get('mode')==='still')state.mode='still';if(p.get('mgroup'))mstate.group=p.get('mgroup');if(p.get('msrc'))mstate.src=p.get('msrc');if(p.get('mmode')==='still')mstate.mode='still';if(p.get('mxgroup'))mxstate.group=p.get('mxgroup');const combo=p.get('combo'),move=p.get('move'),mx=p.get('mx');speedRange.value=Math.round(state.speed*100);document.getElementById('mSpeed').value=Math.round(mstate.speed*100);document.getElementById('mxSpeed').value=Math.round(mxstate.speed*100);applyLang();if(combo){setTimeout(()=>{const row=document.getElementById('row-'+combo);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500);}},120);}if(move){setTimeout(()=>{const row=document.getElementById('mrow-'+move);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500);}},140);}if(mx){setTimeout(()=>{const row=document.getElementById('mxrow-'+mx);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500);}},160);}requestAnimationFrame(tick);requestAnimationFrame(mTick);requestAnimationFrame(mxTick);}
+function init(){const p=new URLSearchParams(location.hash.slice(1));if(p.get('emo'))state.emo=p.get('emo');if(p.get('src'))state.src=p.get('src');if(p.get('mode')==='still')state.mode='still';if(p.get('mgroup'))mstate.group=p.get('mgroup');if(p.get('msrc'))mstate.src=p.get('msrc');if(p.get('mmode')==='still')mstate.mode='still';if(p.get('mxgroup'))mxstate.group=p.get('mxgroup');if(p.get('cemo'))cstate.emo=p.get('cemo');if(p.get('cmove'))cstate.move=p.get('cmove');if(p.get('cmode')==='still')cstate.mode='still';const combo=p.get('combo'),move=p.get('move'),mx=p.get('mx'),cau=p.get('cau');speedRange.value=Math.round(state.speed*100);document.getElementById('mSpeed').value=Math.round(mstate.speed*100);document.getElementById('mxSpeed').value=Math.round(mxstate.speed*100);document.getElementById('cSpeed').value=Math.round(cstate.speed*100);applyLang();if(combo){setTimeout(()=>{const row=document.getElementById('row-'+combo);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500);}},120);}if(move){setTimeout(()=>{const row=document.getElementById('mrow-'+move);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500);}},140);}if(mx){setTimeout(()=>{const row=document.getElementById('mxrow-'+mx);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500);}},160);}if(cau){setTimeout(()=>{const row=document.getElementById('crow-'+cau);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1500);}},180);}requestAnimationFrame(tick);requestAnimationFrame(mTick);requestAnimationFrame(mxTick);requestAnimationFrame(cTick);}
 function tick(){const v=visible.find(x=>!x.paused&&x.readyState>=2);if(v){const f=Math.min(23,Math.floor(v.currentTime*24));if(f!==state.frame){state.frame=f;frameRange.value=f;frameLbl.textContent=fmt(f);}}requestAnimationFrame(tick);}
 window.addEventListener('keydown',e=>{if(dlg.open)return;if(e.code==='Space'){e.preventDefault();setPlaying(!state.playing);}if(e.code==='ArrowLeft'){e.preventDefault();setAllFrame(state.frame-1);}if(e.code==='ArrowRight'){e.preventDefault();setAllFrame(state.frame+1);}if(e.key==='r'||e.key==='R'){setAllFrame(0,false);if(state.playing)setPlaying(true);}});
 {const q=new URLSearchParams(location.search);if(q.get('only')==='live'){document.querySelectorAll('section:not(#live)').forEach(e=>e.style.display='none');const h=document.querySelector('.hero');if(h)h.style.display='none';document.body.style.paddingBottom='0';}
 if(q.get('only')==='lab'){document.querySelectorAll('section:not(#lab)').forEach(e=>e.style.display='none');const h=document.querySelector('.hero');if(h)h.style.display='none';document.body.style.paddingBottom='0';}
 if(q.get('only')==='moves'){document.querySelectorAll('section:not(#moves)').forEach(e=>e.style.display='none');const h=document.querySelector('.hero');if(h)h.style.display='none';document.body.style.paddingBottom='0';}
-if(q.get('only')==='mixamo'){document.querySelectorAll('section:not(#mixamo)').forEach(e=>e.style.display='none');const h=document.querySelector('.hero');if(h)h.style.display='none';document.body.style.paddingBottom='0';}}
+if(q.get('only')==='mixamo'){document.querySelectorAll('section:not(#mixamo)').forEach(e=>e.style.display='none');const h=document.querySelector('.hero');if(h)h.style.display='none';document.body.style.paddingBottom='0';}
+if(q.get('only')==='combo'){document.querySelectorAll('section:not(#combo)').forEach(e=>e.style.display='none');const h=document.querySelector('.hero');if(h)h.style.display='none';document.body.style.paddingBottom='0';}}
 window.addEventListener('error',e=>{const st=document.getElementById('liveStatus');if(st)st.textContent='JS error: '+(e.message||'unknown');});
 window.addEventListener('unhandledrejection',e=>{const st=document.getElementById('liveStatus');if(st)st.textContent='Load error: '+((e.reason&&e.reason.message)||e.reason||'');});
 setTimeout(()=>{const st=document.getElementById('liveStatus');if(st&&(st.textContent.indexOf('加载模型')===0||st.textContent.indexOf('Loading')===0)){st.textContent=(document.documentElement.lang==='zh-CN')?'加载超时：检查网络或 WebGL':'Load timeout: check network or WebGL';}},9000);
@@ -774,6 +824,88 @@ document.getElementById('mxSync').onclick=()=>{mxSetAllFrame(0,false);mxSetPlayi
 function mxSetHash(slug){const p=new URLSearchParams();p.set('mxgroup',mxstate.group);if(slug)p.set('mx',slug);history.replaceState(null,'','#'+p.toString());}
 function mxCopyLink(slug){mxSetHash(slug);const url=location.href;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>toast(url));}
 function mxTick(){const v=mxVisible.find(x=>!x.paused&&x.readyState>=2);if(v){const f=Math.min(MXFRAMES-1,Math.floor(v.currentTime*MXFPS));if(f!==mxstate.frame){mxstate.frame=f;document.getElementById('mxTime').value=f;document.getElementById('mxTimeLbl').textContent=mxFmt(f);}}requestAnimationFrame(mxTick);}
+/* ---------- AU x movement ---------- */
+const cstate={emo:'all',move:'all',mode:'video',speed:0.5,playing:true,loop:true,frame:0};
+const cgrid=document.getElementById('cgrid');
+const CFPS=(CITEMS[0]&&CITEMS[0].fps)||24, CFRAMES=(CITEMS[0]&&CITEMS[0].frames)||24;
+let comboVisible=[];
+window.ATLAS_COMBOS=CITEMS;
+function cFiltered(){return CITEMS.filter(d=>d.show!==false&&(cstate.emo==='all'||d.emotion===cstate.emo)&&(cstate.move==='all'||d.moveSlug===cstate.move));}
+function cBind(v,src,poster){v.muted=true;v.loop=cstate.loop;v.playsInline=true;v.preload='none';if(poster)v.poster=poster;v.dataset.src=src;
+ v.addEventListener('loadeddata',()=>{v.playbackRate=cstate.speed;try{v.currentTime=cstate.frame/CFPS;}catch(e){}if(cstate.playing)v.play().catch(()=>{});});}
+function cHydrate(v){if(v.dataset.src&&!v.src){v.src=v.dataset.src;v.load();}}
+function renderCombos(){
+ cgrid.innerHTML='';comboVisible=[];
+ const list=cFiltered();
+ if(!list.length){cgrid.appendChild(el('div','empty',t('empty')));updateComboBar();return;}
+ for(const d of list){
+  const row=el('div','row');row.id='crow-'+d.slug;
+  const meta=el('div','meta');meta.appendChild(el('div','combo',mtx(d,'label')));
+  const s=el('div','src',tx(d,'source'));s.style.color=SRC_COLOR[d.source]||'#8a93a2';meta.appendChild(s);
+  meta.appendChild(el('div','note',tx(d,'emotion')+' · '+mtx(d,'definition')));
+  const mini=el('div','mini');
+  const rp=el('button','',t('m_replay'));rp.onclick=()=>{cSetAllFrame(0,false);if(cstate.playing)cSetPlaying(true);row.querySelectorAll('video').forEach(v=>{cHydrate(v);try{v.currentTime=0;}catch(e){}v.play().catch(()=>{});});};
+  const cp=el('button','',t('m_copy'));cp.onclick=()=>cCopyLink(d.slug);
+  mini.appendChild(rp);mini.appendChild(cp);meta.appendChild(mini);row.appendChild(meta);
+  for(const m of CMODELS){
+   const cls=m.key==='facecap'?'fac':m.key==='avaturn'?'ava':'avs';
+   const ok=!!d.support[m.key]&&(!d.rendered||d.rendered[m.key]!==false);
+   const card=el('div','card '+cls+(ok?'':' off'));
+   const h=el('div','h');const left=el('span');left.appendChild(el('span','dot'));left.appendChild(document.createTextNode(m.name));
+   h.appendChild(left);h.appendChild(el('span','',cstate.mode==='video'?t('m_one_sec'):t('m_peak')));card.appendChild(h);
+   if(!ok){card.appendChild(el('div','offbody',d.support[m.key]?t('m_missing'):t('m_no_body')));}
+   else if(cstate.mode==='video'){
+    const v=document.createElement('video');
+    cBind(v,'media/combo/clips/'+m.key+'/'+d.moveSlug+'/'+d.auSlug+'.mp4','media/combo/stills/'+m.key+'/'+d.moveSlug+'/'+d.auSlug+'.webp');
+    card.appendChild(v);comboVisible.push(v);
+    card.onclick=()=>{if(v.paused)v.play().catch(()=>{});else v.pause();};
+   } else {
+    const im=el('img');im.loading='lazy';im.src='media/combo/stills/'+m.key+'/'+d.moveSlug+'/'+d.auSlug+'.webp';im.alt=m.name;card.appendChild(im);
+   }
+   row.appendChild(card);
+  }
+  cgrid.appendChild(row);
+ }
+ const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.querySelectorAll('video[data-src]').forEach(cHydrate);io.unobserve(e.target);}}},{rootMargin:'800px'});
+ cgrid.querySelectorAll('.row').forEach(r=>io.observe(r));
+ updateComboBar();
+}
+function updateComboBar(){
+ const lbl=document.getElementById('cFrameLbl');if(!lbl)return;
+ lbl.textContent=String(cstate.frame).padStart(2,'0')+' / '+CFRAMES;document.getElementById('cFrame').value=cstate.frame;
+ document.getElementById('cSpeedLbl').textContent=cstate.speed.toFixed(2)+'×';
+ document.getElementById('cPlay').textContent=cstate.playing?t('pb_play'):t('pb_pause');
+ document.getElementById('cLoop').textContent=t('pb_loop')+'：'+(cstate.loop?t('pb_on'):t('pb_off'));
+}
+function cSetAllFrame(f,pause=true){cstate.frame=Math.max(0,Math.min(CFRAMES-1,f));if(pause)cSetPlaying(false);for(const v of comboVisible){cHydrate(v);try{v.currentTime=cstate.frame/CFPS;}catch(e){}}updateComboBar();}
+function cSetPlaying(on){cstate.playing=on;for(const v of comboVisible){if(on)v.play().catch(()=>{});else v.pause();}updateComboBar();}
+function cApplySpeed(){for(const v of comboVisible)v.playbackRate=cstate.speed;updateComboBar();}
+function cSyncChips(k,v){document.querySelectorAll('[data-'+k+']').forEach(x=>x.classList.toggle('active',x.dataset[k]===v));}
+function buildComboChips(){
+ const bar=document.getElementById('cemos');if(!bar)return;bar.innerHTML='';
+ const shown=CITEMS.filter(d=>d.show!==false);
+ const all=el('button','chip',(LANG==='zh'?'全部 ':'All ')+shown.length);all.dataset.cemo='all';
+ all.onclick=()=>{cstate.emo='all';cSyncChips('cemo','all');renderCombos();cSetHash();};bar.appendChild(all);
+ for(const e of CEMOS){const n=shown.filter(d=>d.emotion===e.key).length;if(!n)continue;const b=el('button','chip',(LANG==='zh'?e.zh:e.en)+' '+n);b.dataset.cemo=e.key;
+  b.onclick=()=>{cstate.emo=e.key;cSyncChips('cemo',e.key);renderCombos();cSetHash();};bar.appendChild(b);}
+ const mb=document.getElementById('cmovebar');if(mb){mb.innerHTML='';
+  const mAll=el('button','chip',(LANG==='zh'?'全部动作':'All moves'));mAll.dataset.cmove='all';
+  mAll.onclick=()=>{cstate.move='all';cSyncChips('cmove','all');renderCombos();cSetHash();};mb.appendChild(mAll);
+  for(const m of CMOVEDEFS){const n=shown.filter(d=>d.moveSlug===m.key).length;if(!n)continue;const b=el('button','chip',(LANG==='zh'?m.zh:m.en)+' '+n);b.dataset.cmove=m.key;
+   b.onclick=()=>{cstate.move=m.key;cSyncChips('cmove',m.key);renderCombos();cSetHash();};mb.appendChild(b);}}
+ cSyncChips('cemo',cstate.emo);cSyncChips('cmove',cstate.move);cSyncChips('cmode',cstate.mode);
+}
+document.querySelectorAll('[data-cmode]').forEach(b=>b.onclick=()=>{cstate.mode=b.dataset.cmode;cSyncChips('cmode',cstate.mode);renderCombos();cSetHash();});
+document.getElementById('cPlay').onclick=()=>cSetPlaying(!cstate.playing);
+document.getElementById('cPrev').onclick=()=>cSetAllFrame(cstate.frame-1);
+document.getElementById('cNext').onclick=()=>cSetAllFrame(cstate.frame+1);
+document.getElementById('cFrame').oninput=()=>cSetAllFrame(parseInt(document.getElementById('cFrame').value,10));
+document.getElementById('cSpeed').oninput=()=>{cstate.speed=parseInt(document.getElementById('cSpeed').value,10)/100;cApplySpeed();};
+document.getElementById('cLoop').onclick=()=>{cstate.loop=!cstate.loop;for(const v of comboVisible)v.loop=cstate.loop;updateComboBar();};
+document.getElementById('cSync').onclick=()=>{cSetAllFrame(0,false);cSetPlaying(true);};
+function cSetHash(slug){const p=new URLSearchParams();p.set('cemo',cstate.emo);p.set('cmove',cstate.move);p.set('cmode',cstate.mode);if(slug)p.set('cau',slug);history.replaceState(null,'','#'+p.toString());}
+function cCopyLink(slug){cSetHash(slug);const url=location.href;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>toast(url));}
+function cTick(){const v=comboVisible.find(x=>!x.paused&&x.readyState>=2);if(v){const f=Math.min(CFRAMES-1,Math.floor(v.currentTime*CFPS));if(f!==cstate.frame){cstate.frame=f;document.getElementById('cFrame').value=f;document.getElementById('cFrameLbl').textContent=String(f).padStart(2,'0')+' / '+CFRAMES;}}requestAnimationFrame(cTick);}
 init();
 </script>
 
@@ -948,7 +1080,9 @@ html = (TEMPLATE.replace("__STR__", json.dumps(STR, ensure_ascii=False))
         .replace("__MOVES__", moves).replace("__MGROUPS__", mgroups)
         .replace("__MSOPS__", msources).replace("__MMODELS__", mmodels)
         .replace("__XMOVES__", xmoves).replace("__XGROUPS__", xgroups)
-        .replace("__XMODELS__", xmodels).replace("__MXFRAMES__", str(XDATA["frames"] - 1)))
+        .replace("__XMODELS__", xmodels).replace("__MXFRAMES__", str(XDATA["frames"] - 1))
+        .replace("__CITEMS__", citems).replace("__CEMOS__", cemos)
+        .replace("__CMOVEDEFS__", cmovedefs).replace("__CMODELS__", cmodels))
 p = os.path.join(ROOT, "index.html")
 with open(p, "w") as f:
     f.write(html)

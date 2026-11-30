@@ -83,6 +83,15 @@ Model support:
 
 The two avatars’ eye bones pivot above and behind the eyeball, so gaze is driven by `eyeLookUp/Down/In/Out` morphs instead. Arm clips start from a base `armLower` pose (~62°) because the GLB rest pose is a T-pose. Arm/hand clips use a three-quarter side camera so forward reaches and finger shapes stay readable.
 
+## AU × movement combinations
+
+Four FACS prototype AU sets (happiness `AU6+12`, surprise `AU1+2+5+26`, sadness `AU1+4+15`, anger `AU4+5+7+23`) are paired with three head/gaze actions (nod, tilt, gaze aversion) on all three models. Each pair is a 24-frame / 1 s clip.
+
+- **Facial layer** — AU weights come from `data/combos.json` and are applied at 0.7 with the same 1 s envelope as the AU atlas: neutral for frames 1–4, a smoothstep rise over 5–10, hold over 11–18, and a fall over 19–23.
+- **Motion layer** — head/gaze channels come from `scripts/movements_data.py`. The movement renderer supplies the bone rotations, blink and gaze morphs, and the close-up camera.
+- **Combining** — `scripts/render_move.py --combo <au_slug>` resets the pose and morphs each frame, applies the movement, then writes the AU weights on top. facecap has no body but does support the head/gaze actions, so all three models appear.
+- **Output** — `media/combo/clips/<model>/<move>/<au>.mp4` plus stills; the data is `data/combo_moves.json`. The pairing is a visualisation choice, not a published coding standard.
+
 ## Mixamo gesture retarget
 
 Eight FBX actions are retargeted onto both avatars: seven standing clips (thinking, wave, pointing, talking, arguing, idle, idle look-around) and one seated idle. The FBX files themselves are third-party assets and are not redistributed; the renderer expects them in the gitignored `local/experiments/mixamo/` folder.
@@ -129,7 +138,12 @@ blender -b -P scripts/render_mixamo.py -- --glb assets/avaturn.glb --tag avaturn
 blender -b -P scripts/render_mixamo.py -- --glb assets/avatarsdk.glb --tag avatarsdk --slug all
 python3 scripts/compose_mixamo.py
 python3 scripts/build_mixamo_data.py
+
+# AU x movement (one pair; loop over scripts/combo_pairs_data.py for the set)
+blender -b -P scripts/render_move.py -- --glb assets/avaturn.glb --tag avaturn --slug head_nod --combo facs_AU6+12
+python3 scripts/compose_combo.py
+python3 scripts/build_combo_data.py
 python3 scripts/build_site.py
 ```
 
-Raw frames are written under `media/_raw/`, `media/_raw_move/` and `media/_raw_mixamo/`, all ignored by git. Labels, MP4s, WebP stills and comparison reels are written into `media/`.
+Raw frames are written under `media/_raw/`, `media/_raw_move/`, `media/_raw_mixamo/` and `media/_raw_combo/`, all ignored by git. Labels, MP4s, WebP stills and comparison reels are written into `media/`.
